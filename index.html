@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#191a2b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carnet">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="decor.css">
+<script>/* iPhone : sans manifeste, l'icône de l'écran d'accueil garde le lien complet. Android : le manifeste ouvre en plein écran, et le lien est déjà en mémoire. */
+if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.append(l); }</script>
+<title>Carnet de bord</title>
+<style>
+:root{--nuit:#191a2b;--pap:#f3e6c8;--clair:#fbf3de;--ink:#33211c;--ink2:#5a3f31;--fil:rgba(67,41,26,.4);--rubrique:#9c2f27;
+--kcal:#eab04c;--prot:#e28a69;--gluc:#b5a7dc;--lip:#93c4aa;--fec:#9dbbd8;--fruit:#a8c37a;
+--titres:'Young Serif',Georgia,serif;--texte:'Instrument Sans',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--nuit);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1rem/1.5 var(--texte);overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #1f6379;outline-offset:2px}
+
+/* En-tête : un paysage par onglet, Marcel-Marius devant. nutri = la bannière du fichier Images, les autres viennent de Bannieres. */
+body{--sc:var(--scene-auj);--mm:var(--marcel-auj)}
+body[data-o=entr]{--sc:var(--scene-entr);--mm:var(--marcel-entr)}
+body[data-o=corps]{--sc:var(--scene-corps);--mm:var(--marcel-corps)}
+body[data-o=nutri]{--sc:var(--scene);--mm:var(--marcel)}
+body[data-o=bilans]{--sc:var(--scene-bilans);--mm:var(--marcel-bilans)}
+body[data-o=lire]{--sc:var(--scene-lire);--mm:var(--marcel-lire)}
+header{position:relative;height:200px;padding:18px 20px;overflow:hidden;color:#f5eedf;background:var(--sc,none) 50% 100%/auto 100% no-repeat #2a2950}
+header::after{content:'';position:absolute;right:-12px;bottom:0;width:196px;height:176px;background:var(--mm,none) right bottom/auto 100% no-repeat}
+[data-o=entr] header::after{width:236px;right:-6px}
+[data-o=nutri] header::after{width:184px;height:190px;right:-20px}
+[data-o=lire] header::after{right:2px}
+header h1{position:relative;z-index:1;margin:0;font:400 1.75rem/1.15 var(--titres);text-shadow:0 1px 8px rgba(20,20,45,.65)}
+header p{position:relative;z-index:1;max-width:calc(100% - 165px);margin:.25rem 0 0;text-shadow:0 1px 6px rgba(20,20,45,.8)}
+
+/* Onglets */
+.onglets{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;max-width:100%;padding:.45rem 6px .3rem;background:var(--nuit);border-bottom:1px solid #3a3b57}
+.onglets button{position:relative;isolation:isolate;flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:.35rem;padding:.25rem 0 .3rem;border:0;background:none;color:#b7b4ca;font-size:.75rem;line-height:1.15}
+.onglets svg{width:1.85rem;height:1.85rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.onglets button::before{content:'';position:absolute;z-index:-1;left:50%;top:0;width:3.2rem;height:2.35rem;border-radius:99px;background:var(--t);opacity:0;transform:translateX(-50%) scaleX(.6);transition:transform .2s ease-out,opacity .15s}
+.onglets button[aria-selected=true]{color:#fff7e6;font-weight:600}
+.onglets button[aria-selected=true]::before{opacity:1;transform:translateX(-50%)}
+[data-v=auj]{--t:#7d4a06}[data-v=entr]{--t:#a5401f}[data-v=corps]{--t:#1f6379}[data-v=nutri]{--t:#5b4796}[data-v=bilans]{--t:#2f6a55}[data-v=lire]{--t:#41691f}
+
+main{display:grid;gap:1.1rem;max-width:44rem;margin:0 auto;padding:1.1rem 14px 0}
+.pan{display:grid;gap:1.1rem;min-width:0}
+
+/* Une carte = une page d'encyclopédie, avec son double filet */
+section{min-width:0;position:relative;padding:1.4rem 1.25rem 1.3rem;border-radius:3px;background:var(--papier) 0 0/384px,var(--pap);box-shadow:inset 0 0 38px rgba(140,92,40,.2),0 2px 0 #0d0e1a,0 8px 18px rgba(0,0,0,.35)}
+section::before{content:'';position:absolute;inset:7px;border:1px solid var(--fil);pointer-events:none}
+section>*{position:relative}
+h2{margin:0 0 .9rem;padding-bottom:.5rem;border-bottom:3px double var(--ink);text-align:center;font:400 1.32rem/1.2 var(--titres)}
+
+/* Noter un repas */
+.moments{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .8rem;padding:0;border:0}
+.moments button{min-height:44px;padding:.35rem .8rem;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair)}
+.moments button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--clair)}
+label{display:block;margin-bottom:.3rem;font-weight:600}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem}
+input:not([type=file]),select{display:block;width:100%;min-height:46px;padding:.4rem .7rem;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair);color:inherit;font:inherit}
+textarea{display:block;width:100%;min-height:5.5rem;padding:.65rem .75rem;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair);resize:vertical}
+textarea::placeholder{color:#7d6353;opacity:1}
+.fort{width:100%;min-height:48px;margin-top:.8rem;border:1.3px solid var(--ink);border-radius:3px;background:var(--rubrique);color:#fff7e6;font-weight:600}
+.fort:disabled{opacity:.6;cursor:default}
+.choix{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:48px;margin-top:.7rem;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair);font-weight:600}
+.choix svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.msg{margin:.7rem 0 0;color:#8a231b;font-weight:600}
+
+/* Changer de jour ou de semaine */
+.nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;color:#f0dfb8;text-align:center;font:400 1.2rem/1.2 var(--titres)}
+section .nav{margin:0 0 .9rem;padding-bottom:.4rem;border-bottom:3px double var(--ink);color:inherit;font-size:1.32rem}
+.nav h2,.nav p{margin:0;padding:0;border:0;font:inherit}
+.nav button{height:44px;border:0;background:none;font:400 1.5rem/1 var(--titres)}
+.nav button:disabled{opacity:.25;cursor:default}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.2rem,1fr));gap:.55rem;margin:0 0 1.1rem}
+.tuiles div{padding:.5rem .65rem .55rem;border:1.3px solid var(--ink);border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 2.5px rgba(243,230,200,.55)}
+.tuiles dt{font-size:.875rem}
+.tuiles dd{margin:0;font:400 1.5rem/1.2 var(--titres);font-variant-numeric:tabular-nums lining-nums}
+.tuiles small{font:400 .875rem var(--texte)}
+h3{margin:1rem 0 0;font:400 1.08rem/1.3 var(--titres);color:var(--rubrique)}
+ul{margin:0;padding:0;list-style:none}
+li{padding:.7rem 0;border-bottom:1px solid var(--fil)}
+li:last-child{border-bottom:0}
+li p{margin:0;overflow-wrap:anywhere}
+.chiffres{margin-top:.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.detail{margin-top:.15rem;color:var(--ink2);font-size:.9375rem}
+.actions{display:flex;flex-wrap:wrap;gap:0 1.1rem}
+.lien{min-height:40px;padding:0;border:0;background:none;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;font-size:.9375rem}
+.attente{color:var(--ink2);font-style:italic}
+.attente::after{content:'';display:inline-block;width:.75em;height:.75em;margin-left:.5em;border:2px solid var(--fil);border-top-color:var(--ink);border-radius:50%;vertical-align:-.05em;animation:t 1s linear infinite}
+@keyframes t{to{transform:rotate(1turn)}}
+.note{margin:0 0 .8rem;color:var(--ink2)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem}
+.deux .choix{margin:0;min-height:52px;line-height:1.2}
+blockquote{margin:0;padding-left:.9rem;border-left:3px double var(--rubrique);font:400 1.12rem/1.45 var(--titres)}
+/* Journal des repas : un moment, ses plats, les calories à droite */
+.total{margin:0 0 .7rem;font:400 1.7rem/1.1 var(--titres)}
+.incomplet{margin:.6rem 0 0;color:var(--ink2);font-size:.9375rem}
+#liste h3{display:flex;justify-content:space-between;gap:1rem;margin:1.2rem 0 0;padding-bottom:.25rem;border-bottom:1.3px solid var(--ink);font:600 1rem/1.4 inherit;font-family:inherit;color:var(--ink)}
+.plat{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:0 .6rem}
+.plat .h{font-size:1.2rem;line-height:1.3;text-align:center}.plat .k{white-space:nowrap}
+.plat p{margin:0;overflow-wrap:anywhere}.plat .detail{margin-top:.1rem}
+.sous{display:flex;gap:.5rem}.sous button{flex:1 1 0;min-height:48px;padding:.3rem .5rem;border:1.3px solid #6d6a86;border-radius:3px;background:none;color:#f0dfb8;line-height:1.2}
+.sous button[aria-pressed=true]{background:#5b4796;border-color:#a99bd6;color:#fff7e6;font-weight:600}
+.cal{position:relative;display:grid;place-items:center;min-height:44px}.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.cal:focus-within{outline:2px solid #f0dfb8;outline-offset:2px}.cal span::after{content:' ▾';font-size:.8em}
+/* Saisie : habituels, suggestions, panier */
+.rubr{margin:1.1rem 0 .45rem;font-weight:600}
+.clics{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.45rem}
+.clics button{min-height:52px;min-width:0;padding:.35rem .7rem;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair);text-align:left;line-height:1.25}
+.clics button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.clics span,.clics small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.clics small{color:var(--ink2);font-size:.8125rem;-webkit-line-clamp:1}
+.sugg button{display:flex;justify-content:space-between;align-items:center;gap:.8rem;width:100%;min-height:46px;padding:.35rem .2rem;border:0;border-bottom:1px solid var(--fil);background:none;text-align:left;line-height:1.3}
+.sugg span{min-width:0;overflow-wrap:anywhere}.sugg small{flex:0 1 auto;max-width:45%;color:var(--ink2);text-align:right}.sugg .libre{font-weight:600}
+#panier{margin-top:1rem}#panier li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.3rem .7rem;padding:.5rem 0}
+#panier li>div:first-child:not(.q){grid-column:1/3}#panier img{width:64px;height:64px;object-fit:cover;border:1.3px solid var(--ink2);border-radius:3px}
+#panier p{margin:0;overflow-wrap:anywhere}#panier label{grid-column:1/-1;font-weight:400;font-size:.9375rem}
+.q{display:flex;align-items:center;gap:.3rem}.q b{min-width:1.4rem;text-align:center}.q button{width:44px;height:44px;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair);font-size:1.2rem}
+#t1{scroll-margin-top:95px}#vers-saisie{margin:0 0 .9rem}
+/* Cibles : la part atteinte, sans couleur d'alerte au-delà */
+.part{display:block;font:400 .875rem/1.3 var(--texte)}.jauge{display:block;height:6px;margin-top:.3rem;border-radius:3px;background:rgba(67,41,26,.22);overflow:hidden}.jauge i{display:block;width:var(--h);height:100%;background:var(--ink)}
+.total .part{font-size:1rem}.total .jauge{height:9px}
+.coche{display:grid;grid-template-columns:auto 1fr;gap:.7rem;margin:1rem 0 0;font-weight:400}.coche input:not([type=file]){width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--ink)}
+.trois{grid-template-columns:repeat(3,minmax(0,1fr))}#fv .champs{align-items:end}
+/* Corriger avec Gemini */
+#fg{margin-top:1.3rem;padding-top:1.1rem;border-top:3px double var(--ink)}#fg textarea{min-height:4.2rem}#g-rep:not(:empty){margin-top:.9rem;padding:.8rem .9rem;border:1.3px solid var(--ink2);border-radius:3px;background:var(--clair)}#g-rep{overflow-wrap:anywhere}#g-rep>p{margin:0}#g-rep .deux{margin-top:.8rem}#g-rep .fort{margin:0}
+/* Cycle */
+.cyc{padding:.6rem 0}.cyc p{display:flex;justify-content:space-between;gap:1rem}.cyc .long{display:block;height:14px;margin:.3rem 0 0;border-radius:3px;background:rgba(67,41,26,.18);width:var(--h)}.cyc .long i{display:block;height:100%;width:var(--r);border-radius:3px;background:#b5493f}.cyc.ecarte .long{opacity:.4}
+#y-ou .total{margin-bottom:.3rem}#fc .moments{margin-bottom:.4rem}#fc label{margin-top:1rem}
+.courbe u{position:absolute;top:0;bottom:0;background:rgba(181,73,63,.2)}
+/* Courbes : points et moyenne sur sept jours */
+.courbe{position:relative;height:150px;border-bottom:1.3px solid var(--ink);touch-action:pan-y;cursor:pointer}
+.courbe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.courbe path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.courbe i{position:absolute;width:9px;height:9px;margin:-4.5px;border:1.3px solid var(--ink);border-radius:50%;background:var(--c)}.courbe i.la{background:var(--ink);transform:scale(1.35)}
+.bouts{display:flex;justify-content:space-between;color:var(--ink2);font-size:.8125rem}
+#g-tours{margin-top:1.1rem}
+/* Dans ton assiette */
+.lignes li{display:grid;grid-template-columns:minmax(0,11rem) 1fr auto;align-items:center;gap:.7rem;padding:.35rem 0;border:0}
+.lignes i{display:block;height:12px;border-radius:0 3px 3px 0;background:var(--c)}
+.pastilles{display:flex;flex-wrap:wrap;gap:.4rem}.pastilles li{padding:.25rem .6rem;border:1.3px solid var(--ink2);border-radius:99px;background:var(--clair);font-size:.9375rem}
+.idees li{padding:.8rem 0}.idees p{margin:0}.idees .t{display:flex;justify-content:space-between;gap:1rem;font-weight:600}.idees small{flex:none;font-weight:400;color:var(--ink2)}
+/* Exercices */
+.exo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--fil)}
+.exo>:first-child{grid-column:1/-1}
+.exo label{font-size:.9375rem}
+.exo .lien{grid-column:1/-1;justify-self:start}
+/* Graphiques : une barre par jour, la valeur touchée s'écrit au-dessus */
+.graph{margin:0 0 1.3rem}.graph:last-child{margin-bottom:0}
+.graph figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .8rem;margin-bottom:.45rem}
+.graph b{font-weight:600}.graph output{font-variant-numeric:tabular-nums}
+.barres{position:relative;display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1.3px solid var(--ink)}
+.barres button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;padding:0;border:0;background:none}
+.barres i{display:block;width:100%;height:var(--h);min-height:2px;border-radius:2px 2px 0 0;background:var(--c)}
+.barres button[aria-pressed=true] i{background:var(--ink)}
+.barres svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.barres path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.barres .rien i{height:2px;background:var(--fil)}
+.axe{display:flex;gap:3px;color:var(--ink2);font-size:.75rem;text-align:center}.axe span{flex:1 1 0;min-width:0}
+/* Bilans */
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .3rem;border-bottom:1px solid var(--fil);text-align:right;vertical-align:baseline}
+th:first-child{text-align:left}thead th{font-weight:600;font-size:.875rem;color:var(--ink2)}tbody th{font-weight:400}td:nth-child(2){font-weight:600}
+/* À lire */
+.une h3{margin:0 0 .4rem;font-size:1.35rem;line-height:1.2;color:var(--ink)}
+.une+.une{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--fil)}
+.rub{margin:0 0 .25rem;color:var(--rubrique);font-variant-caps:small-caps;font-size:1.05rem;letter-spacing:.03em}
+.une p{margin:0;overflow-wrap:anywhere}.une a{color:#1f6379}
+.phrase{margin:0;font:400 1.4rem/1.3 var(--titres)}
+.bulle{display:grid;grid-template-columns:44px 1fr;gap:.6rem;align-items:end;margin-top:.7rem}
+.bulle .tete{width:44px;height:44px;border:1.3px solid var(--ink);border-radius:50%;background:var(--av,none) center/cover #d9e4e0;display:grid;place-items:center;font:400 1.2rem/1 var(--titres)}
+.bulle button{padding:.55rem .75rem;border:1.3px solid var(--ink2);border-radius:10px 10px 10px 2px;background:var(--clair);text-align:left}
+.bulle.moi{grid-template-columns:1fr 44px}.bulle.moi .tete{order:2}.bulle.moi button{border-radius:10px 10px 2px 10px;background:#e8d09a}
+.bulle small{display:block;margin-top:.2rem;color:var(--ink2);font-size:.9375rem}
+.vide{margin:.6rem 0 .3rem;text-align:center;color:var(--ink2)}
+footer{max-width:44rem;margin:0 auto;padding:1.2rem 14px 2rem;color:#b7b4ca;font-size:.875rem;text-align:center}
+footer p{margin:.2rem 0}
+@media (min-width:46rem){header{height:236px;padding:24px max(24px,calc(50% - 21rem))}header::after,[data-o] header::after{right:max(4px,calc(50% - 23rem));height:206px;width:230px}[data-o=entr] header::after{width:276px}
+.onglets{justify-content:center;padding-inline:max(6px,calc(50% - 22rem))}.onglets button{font-size:.875rem}}
+@media (min-width:70rem){header{background-size:100% auto}}
+@media (prefers-reduced-motion:reduce){.onglets button::before{transition:none}.attente::after{animation:none}}
+</style>
+</head>
+<body data-o="auj">
+<header><h1 id="titre">Carnet de bord</h1><p id="date"></p></header>
+<main id="porte" hidden>
+<section aria-labelledby="t0">
+  <h2 id="t0">Ton code</h2>
+  <form id="ouvrir">
+    <label for="code">Code secret du carnet</label>
+    <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="abcd-efgh-jkmn">
+    <button class="fort" id="entrer">Ouvrir mon carnet</button>
+    <p class="msg" id="msg0" role="alert" hidden></p>
+  </form>
+</section>
+</main>
+<div id="carnet" hidden>
+<nav class="onglets" role="tablist" aria-label="Parties du carnet">
+  <button type="button" role="tab" data-v="auj" id="o-auj" aria-controls="p-auj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5v3"/><path d="m5.6 9.6 1.8 1.6"/><path d="m18.4 9.6-1.8 1.6M2.5 14H4M20 14h1.5M9 21.5h6"/></svg>Aujourd’hui</button>
+  <button type="button" role="tab" data-v="entr" id="o-entr" aria-controls="p-entr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Sport</button>
+  <button type="button" role="tab" data-v="corps" id="o-corps" aria-controls="p-corps"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1"/><path d="M8.6 21v-6.3L6.6 13V9.6A2.4 2.4 0 0 1 9 7.2h6a2.4 2.4 0 0 1 2.4 2.4V13l-2 1.7V21M12 14.5V21"/></svg>Mesures</button>
+  <button type="button" role="tab" data-v="nutri" id="o-nutri" aria-controls="p-nutri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.6A8 8 0 0 1 4 11zM9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3"/></svg>Nutrition</button>
+  <button type="button" role="tab" data-v="bilans" id="o-bilans" aria-controls="p-bilans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17v-4.5M12 17V9.5M17.5 17V6"/><path d="m4.5 8 4.5-3.5 3 1.5 5-3.5"/></svg>Bilans</button>
+  <button type="button" role="tab" data-v="lire" id="o-lire" aria-controls="p-lire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h13v13.5a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3.5v9a1.8 1.8 0 0 1-1.8 2M7 8h7M7 11.5h3v4H7zM12.5 11.5H14M12.5 15.5H14"/></svg>À lire</button>
+</nav>
+<main>
+<div class="nav" id="navjour"><button id="avant" type="button" aria-label="Jour précédent">‹</button><label class="cal"><span id="jour" aria-live="polite"></span><input type="date" id="cal" aria-label="Choisir un jour"></label><button id="apres" type="button" aria-label="Jour suivant">›</button></div>
+<p class="msg" id="msgjour" role="alert" style="color:#ffc9b8;margin:0;text-align:center" hidden></p>
+
+<div class="pan" id="p-auj" role="tabpanel" aria-labelledby="o-auj">
+  <section aria-labelledby="ta1"><h2 id="ta1">Ta journée</h2><dl class="tuiles" id="tuiles-auj"></dl><p class="vide" id="auj-vide">Rien de noté pour l’instant. La journée t’attend.</p>
+    <div class="deux" id="raccourcis"></div></section>
+  <section aria-labelledby="ta2"><h2 id="ta2">Le mot de Marcel-Marius</h2><blockquote id="mot"></blockquote></section>
+</div>
+
+<div class="pan" id="p-entr" role="tabpanel" aria-labelledby="o-entr" hidden>
+  <section aria-labelledby="te1"><h2 id="te1">Noter une séance</h2>
+    <form id="fs">
+      <div class="champs">
+        <div><label for="j-seance">Séance</label><select id="j-seance"></select></div>
+        <div><label for="j-duree">Durée (minutes)</label><input id="j-duree" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div id="exos"></div>
+      <datalist id="noms"></datalist>
+      <button class="choix" id="plusexo" type="button">Ajouter un exercice</button>
+      <button class="fort" id="gs">Enregistrer la séance</button>
+      <p class="msg" id="msgs" role="alert" hidden></p>
+    </form></section>
+  <section aria-labelledby="te2"><h2 id="te2">Tes dernières séances</h2><div id="seances"></div></section>
+  <section aria-labelledby="te3" id="c-prog"><h2 id="te3">Tes exercices</h2><p class="note">La dernière fois que tu as fait chacun, pour savoir d’où repartir.</p><ul id="progres"></ul></section>
+</div>
+
+<div class="pan" id="p-corps" role="tabpanel" aria-labelledby="o-corps" hidden>
+  <div class="sous" id="s-corps" role="group" aria-label="Partie de l’onglet Mesures"><button type="button" id="s-mes" aria-pressed="true">Mesures</button><button type="button" id="s-cyc" aria-pressed="false">Cycle</button></div>
+  <div class="pan" id="m-corps">
+  <section aria-labelledby="tc1"><h2 id="tc1">Noter une mesure</h2>
+    <form id="fm">
+      <div class="champs">
+        <div data-k="poids"><label for="j-poids">Poids (kg)</label><input id="j-poids" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="ventre"><label for="j-ventre">Ventre (cm)</label><input id="j-ventre" inputmode="decimal" autocomplete="off" placeholder=""></div>
+        <div data-k="sommeil"><label for="j-sommeil">Sommeil</label><input id="j-sommeil" autocomplete="off" placeholder="7h30"></div>
+        <div data-k="pas"><label for="j-pas">Pas</label><input id="j-pas" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div id="c-tours"><p class="rubr">Une fois par mois (cm)</p><div class="champs trois">
+        <div data-k="bras"><label for="j-bras">Bras</label><input id="j-bras" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="cuisse"><label for="j-cuisse">Cuisse</label><input id="j-cuisse" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="hanches"><label for="j-hanches">Hanches</label><input id="j-hanches" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="poitrine"><label for="j-poitrine">Poitrine</label><input id="j-poitrine" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="mollet"><label for="j-mollet">Mollet</label><input id="j-mollet" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="cou"><label for="j-cou">Cou</label><input id="j-cou" inputmode="decimal" autocomplete="off" placeholder=""></div>
+      </div></div>
+      <button class="fort" id="gm">Enregistrer les mesures</button>
+      <p class="msg" id="msgm" role="alert" hidden></p>
+      <p class="note" style="margin:.8rem 0 0">Au réveil, à jeun. Remplis seulement ce que tu as mesuré.</p>
+    </form></section>
+  <div class="sous" id="durees" role="group" aria-label="Période des courbes"></div>
+  <section aria-labelledby="tc3" data-k="poids"><h2 id="tc3">Poids</h2><p class="note">Points : tes pesées. Ligne : moyenne sur 7 jours, la seule à regarder. <span id="leg-regles" hidden>Bandes rouges : tes règles. </span>D’un jour à l’autre, un kilo de plus ou de moins, c’est surtout de l’eau.</p><div id="g-poids"></div></section>
+  <section aria-labelledby="tc4" data-k="ventre"><h2 id="tc4">Tour de ventre</h2><p class="note">À hauteur du nombril, à la fin d’une expiration normale, sans serrer.</p><div id="g-ventre"></div></section>
+  <section aria-labelledby="tc5" id="c-mens"><h2 id="tc5">Mensurations</h2><p class="note">Écart depuis ta première mesure. Touche un tour pour voir sa courbe. Bras contracté et mollet au plus large, cuisse à mi-hauteur, hanches au plus large des fessiers, poitrine sous les aisselles.</p><div class="clics" id="tours"></div><div id="g-tours"></div></section>
+  <section aria-labelledby="tc2" id="c-jours"><h2 id="tc2">Tes deux dernières semaines</h2><div id="g-corps"></div></section>
+  </div>
+  <div class="pan" id="m-cycle" hidden>
+    <section aria-labelledby="ty0" id="c-horm"><h2 id="ty0">Avant de commencer</h2>
+      <p class="note">Utilises-tu une contraception hormonale (pilule, stérilet hormonal, implant, anneau, patch) ? Elle change le cycle : dans ce cas, je note tes saignements sans calculer de jour ni de prévision.</p>
+      <div class="deux" style="margin:0"><button class="choix" type="button" id="h-oui">Oui</button><button class="choix" type="button" id="h-non">Non</button></div>
+      <p class="msg" id="msgh" role="alert" hidden></p></section>
+    <section aria-labelledby="ty1" id="c-ou"><h2 id="ty1">Où tu en es</h2><div id="y-ou"></div>
+      <p class="note" style="margin:.8rem 0 0">Ce suivi ne sert ni de contraception, ni à prévoir une grossesse.</p></section>
+    <section aria-labelledby="ty2"><h2 id="ty2">Noter</h2>
+      <form id="fc"><p class="rubr" id="r-flux">Règles</p><div class="moments" id="y-flux" role="group" aria-labelledby="r-flux"></div><p class="rubr" id="r-douleur">Douleur</p><div class="moments" id="y-douleur" role="group" aria-labelledby="r-douleur"></div><p class="rubr" id="r-humeur">Humeur</p><div class="moments" id="y-humeur" role="group" aria-labelledby="r-humeur"></div><p class="rubr" id="r-energie">Énergie</p><div class="moments" id="y-energie" role="group" aria-labelledby="r-energie"></div>
+        <label for="y-note">Note</label><input id="y-note" maxlength="300" autocomplete="off" placeholder="facultatif">
+        <button class="fort" id="gc">Enregistrer</button>
+        <p class="msg" id="msgc" role="alert" hidden></p>
+      </form></section>
+    <section aria-labelledby="ty3"><h2 id="ty3">Mes cycles</h2><div id="y-liste"></div></section>
+    <section aria-labelledby="ty4"><h2 id="ty4">Ajouter des règles passées</h2>
+      <p class="note">Même approximatives, les dates des derniers mois permettent de prévoir plus tôt.</p>
+      <form id="fp"><div class="champs"><div><label for="p-de">Premier jour</label><input type="date" id="p-de"></div><div><label for="p-a">Dernier jour</label><input type="date" id="p-a"></div></div>
+        <button class="fort" id="gp">Ajouter</button><p class="msg" id="msgp" role="alert" hidden></p></form>
+      <p class="actions" style="margin:.9rem 0 0"><button class="lien" type="button" id="h-changer">Changer ma réponse sur la contraception</button><button class="lien" type="button" id="y-effacer">Effacer tout mon suivi du cycle</button></p></section>
+  </div>
+</div>
+
+<div class="pan" id="p-nutri" role="tabpanel" aria-labelledby="o-nutri" hidden>
+  <div class="sous" role="group" aria-label="Partie de l’onglet Nutrition"><button type="button" id="s-jour" aria-pressed="true">Au jour le jour</button><button type="button" id="s-assiette" aria-pressed="false">Dans ton assiette</button><button type="button" id="s-cibles" aria-pressed="false">Mes cibles</button></div>
+  <div class="pan" id="n-jour">
+    <section aria-labelledby="t2"><h2 id="t2">Journal des repas</h2>
+      <button class="choix" id="vers-saisie" type="button">+ Ajouter</button>
+      <p class="total" id="total"></p><dl class="tuiles" id="tuiles"></dl><p class="incomplet" id="incomplet" hidden></p><div id="liste" aria-live="polite"></div>
+      <form id="fg" hidden><label for="g-dit">Corriger avec Gemini</label>
+        <textarea id="g-dit" maxlength="500" placeholder="Par exemple : enlève le pain du déjeuner, je n’en ai pas mangé"></textarea>
+        <button class="choix" id="g-envoi">Demander</button>
+        <p class="msg" id="msgg" role="alert" hidden></p><div id="g-rep" aria-live="polite"></div></form></section>
+    <section aria-labelledby="t1"><h2 id="t1">Ajouter</h2>
+      <div class="moments" id="moments" role="group" aria-label="Moment du repas"></div>
+      <label for="texte">Qu’as-tu mangé ?</label>
+      <textarea id="texte" maxlength="500" placeholder="Par exemple : omelette de 2 œufs, salade verte, une tranche de pain"></textarea>
+      <div class="sugg" id="sugg"></div>
+      <input type="file" id="fichier" accept="image/*" hidden>
+      <button class="choix" id="prendre" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Ajouter une photo</button>
+      <p class="rubr" id="t-hab">Tes habituels</p>
+      <div class="clics" id="habituels" role="group" aria-labelledby="t-hab"></div>
+      <ul id="panier" aria-label="Prêt à être noté" hidden></ul>
+      <button class="fort" id="noter" type="button">Ajouter</button>
+      <p class="msg" id="msg" role="alert" hidden></p>
+    </section>
+    <section aria-labelledby="t4"><h2 id="t4">Macros</h2><p class="note">Une barre par jour, sur deux semaines. Ligne : moyenne des sept derniers jours notés. Touche une barre pour lire sa valeur.</p><div id="g-nutri"></div></section>
+  </div>
+  <div class="pan" id="n-assiette" hidden></div>
+  <div class="pan" id="n-cibles" hidden>
+    <section aria-labelledby="tk1"><h2 id="tk1">Estimer mes besoins</h2>
+      <p class="note">Le calcul part de ta taille, de ton poids et de ton activité. C’est un point de départ, pas une mesure : ton besoin réel peut s’en écarter de 10 % ou plus.</p>
+      <form id="fk">
+        <div class="champs">
+          <div><label for="k-poids">Poids actuel (kg)</label><input id="k-poids" inputmode="decimal" autocomplete="off"></div>
+          <div><label for="k-souhaite">Poids souhaité (kg)</label><input id="k-souhaite" inputmode="decimal" autocomplete="off" placeholder="facultatif"></div>
+          <div><label for="k-taille">Taille (cm)</label><input id="k-taille" inputmode="decimal" autocomplete="off"></div>
+          <div><label for="k-naissance">Année de naissance</label><input id="k-naissance" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="k-sexe">Formule</label><select id="k-sexe"><option value="femme">Femme</option><option value="homme">Homme</option></select></div>
+          <div style="grid-column:1/-1"><label for="k-activite">Activité</label><select id="k-activite"><option value="1.4">Assise, peu de sport</option><option value="1.55">1 à 3 séances par semaine</option><option value="1.7">4 séances ou plus</option><option value="1.85">Métier physique et sport</option></select></div>
+        </div>
+        <label class="coche"><input type="checkbox" id="k-sante"><span>Je suis enceinte, j’allaite, j’ai ou j’ai eu un trouble alimentaire, ou un problème de santé ou un traitement qui compte pour l’alimentation</span></label>
+        <button class="fort" id="k-calcul">Estimer</button>
+        <p class="msg" id="msgk" role="alert" hidden></p>
+      </form></section>
+    <section aria-labelledby="tk2" id="c-cibles"><h2 id="tk2">Mes cibles du jour</h2>
+      <div id="k-dit" aria-live="polite"></div>
+      <form id="fv">
+        <div class="champs trois">
+          <div id="k-ck"><label for="v-kcal">Calories</label><input id="v-kcal" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="v-prot">Protéines (g)</label><input id="v-prot" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="v-gluc">Glucides (g)</label><input id="v-gluc" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="v-lip">Lipides (g)</label><input id="v-lip" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="v-fruit">Fruits, légumes</label><input id="v-fruit" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <button class="fort" id="k-garder">Utiliser ces cibles</button>
+        <button class="lien" id="k-retirer" type="button">Ne plus afficher de cibles</button>
+        <p class="msg" id="msgv" role="alert" hidden></p>
+        <p class="note" style="margin:.6rem 0 0">Un médecin ou un diététicien t’a donné des valeurs ? Écris les siennes ici, elles passent avant le calcul. Une case vide n’affiche pas de pourcentage.</p>
+      </form></section>
+  </div>
+</div>
+
+<div class="pan" id="p-bilans" role="tabpanel" aria-labelledby="o-bilans" hidden>
+  <section aria-labelledby="tb1"><div class="nav"><button id="b-avant" type="button" aria-label="Semaine précédente">‹</button><h2 id="tb1"></h2><button id="b-apres" type="button" aria-label="Semaine suivante">›</button></div>
+    <table><thead><tr><th scope="col">Moyenne par jour noté</th><th scope="col">Semaine</th><th scope="col">Celle d’avant</th></tr></thead><tbody id="bilan"></tbody></table></section>
+</div>
+
+<div class="pan" id="p-lire" role="tabpanel" aria-labelledby="o-lire" hidden>
+  <section aria-labelledby="tl1"><h2 id="tl1">Le Mistral du jour</h2><div id="actus"></div></section>
+  <section aria-labelledby="tl2" id="c-anglais" hidden><h2 id="tl2">L’anglais du jour</h2><div id="anglais"></div></section>
+</div>
+</main>
+</div>
+<footer><p>Les chiffres des repas sont des estimations de Gemini, à partir de quantités supposées. Une photo est envoyée à Gemini, puis effacée : elle attend six heures au plus.</p><p id="temps"></p></footer>
+<script>
+// Rempli par le script (doGet) : le jour affiché à l'ouverture.
+const DEPART = /*DEPART*/null;
+
+const $ = id => document.getElementById(id);
+let CODE = '';
+// Appelle une fonction du fichier Carnet.gs, avec le code secret, et attend sa réponse.
+// Deux façons d'arriver ici : servie par Google (google.script.run), ou par GitHub, qui interroge le script à distance.
+const DISTANT = !(window.google && google.script);
+let SCRIPT = ''; // numéro du déploiement, à distance seulement
+const appeler = (nom, ...args) => DISTANT ? distant(nom, args) : new Promise((ok, non) => google.script.run.withSuccessHandler(ok).withFailureHandler(non)[nom](CODE, ...args));
+async function distant(f, args) {
+  const corps = JSON.stringify({ f, a: [CODE, ...args] });
+  let t;
+  // Texte simple : pas de demande préalable du navigateur, que Google refuserait. Sans cookies : plusieurs comptes Google ne gênent plus.
+  try { t = await (await fetch('https://script.google.com/macros/s/' + SCRIPT + '/exec', { method: 'POST', body: corps, credentials: 'omit', keepalive: corps.length < 20000 })).text(); }
+  catch (e) { throw new Error('Google ne répond pas. Vérifie ta connexion et réessaie.'); }
+  let x; try { x = JSON.parse(t); } catch (e) { throw new Error('Le script n’a pas répondu comme prévu. Son déploiement est-il à jour ?'); }
+  if (x.e) throw new Error(x.e);
+  return x.r === undefined ? null : x.r;
+}
+// Crée une balise ; le texte passe toujours par textContent, jamais lu comme du HTML.
+const mk = (balise, classe, texte) => { const e = document.createElement(balise); if (classe) e.className = classe; if (texte != null) e.textContent = texte; if (balise === 'button') e.type = 'button'; return e; };
+const nb = v => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+const s = ms => (ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' s';
+const enDate = j => new Date(j + 'T12:00:00');
+const enJour = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const plus = (j, n) => { const d = enDate(j); d.setDate(d.getDate() + n); return enJour(d); };
+const joli = j => { const t = enDate(j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); return t[0].toUpperCase() + t.slice(1); };
+const erreur = e => String(e && e.message || e).replace(/^(\w*Error|Exception): /, '');
+
+let E = null;           // le jour affiché, tel que le script l'envoie
+let moment = '';
+const enCours = {};     // repère du repas -> true pendant l'estimation
+const ratees = {};      // repère du repas -> message d'erreur
+let panier = [];        // ce qui est prêt à être noté : { nom, portion, v, q } ou { photo, nom }
+let partie = 'jour';    // Nutrition : 'jour' ou 'assiette'
+const temps = {};       // mesures de l'essai
+
+function message(t, ou = 'msg') { $(ou).textContent = t || ''; $(ou).hidden = !t; }
+
+const long = j => enDate(j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+const enHeures = h => Math.floor(Math.round(h * 60) / 60) + ' h ' + String(Math.round(h * 60) % 60).padStart(2, '0');
+const TITRES = { auj: 'Carnet de bord', entr: 'Entraînement', corps: 'Mesures', nutri: 'Nutrition', bilans: 'Bilans', lire: 'À lire' };
+const CORPS = ['poids', 'ventre', 'bras', 'cuisse', 'hanches', 'poitrine', 'mollet', 'cou']; // dans l'ordre envoyé par le script
+const TOURS = CORPS.slice(2), JOURNEE = ['seance', 'duree', 'sommeil', 'pas'].concat(CORPS);
+let onglet = 'auj';
+
+// Garde l'historique à jour quand on note quelque chose, sans relire la feuille.
+function majHisto() {
+  const h = { repas: 0, v: [0, 0, 0, 0, 0, 0, 0] };
+  E.repas.filter(r => r.valeurs).forEach(r => { h.repas++; r.valeurs.forEach((x, i) => { h.v[i] += x; }); });
+  JOURNEE.forEach(k => { h[k] = E.journee[k]; });
+  E.histo[E.jour] = h;
+  E.mesures = E.mesures.filter(l => l[0] !== E.jour);
+  if (CORPS.some(k => E.journee[k] !== '')) E.mesures = E.mesures.concat([[E.jour].concat(CORPS.map(k => E.journee[k]))]).sort((a, b) => a[0] < b[0] ? -1 : 1);
+}
+const jourDe = j => Object.assign({ repas: 0, v: [0, 0, 0, 0, 0, 0, 0], seance: '', duree: '', sommeil: '', pas: '', poids: '' }, E.histo[j]);
+// La part d'une cible déjà atteinte, avec sa jauge. Sans cible, rien.
+function part(v, cible, unite) {
+  if (!cible) return [];
+  const p = Math.round(v / cible * 100), j = mk('span', 'jauge'), i = mk('i');
+  i.style.setProperty('--h', Math.min(100, p) + '%'); j.append(i); j.setAttribute('aria-hidden', true);
+  return [mk('span', 'part', p + ' % de ' + nb(cible) + (unite ? ' ' + unite : '')), j];
+}
+const suit = k => E.suivi.includes(k);
+
+function tuile(nom, v, unite, c, brut, cible) {
+  const d = mk('div'), dd = mk('dd', '', v + ' ');
+  d.style.setProperty('--c', 'var(--' + c + ')');
+  if (unite) dd.append(mk('small', '', unite));
+  if (cible) dd.append(...part(brut, cible, unite.length > 4 ? '' : unite));
+  d.append(mk('dt', '', nom), dd);
+  return d;
+}
+const p1 = v => v < 2 ? 'portion' : 'portions';
+const tuilesRepas = (h, sansCalories) => !h.repas ? [] : [
+  E.calories && !sansCalories && tuile('Calories', nb(Math.round(h.v[0])), 'kcal', 'kcal', h.v[0], E.cibles.kcal),
+  tuile('Protéines', nb(h.v[1]), 'g', 'prot', h.v[1], E.cibles.prot), tuile('Glucides', nb(h.v[4]), 'g', 'gluc', h.v[4], E.cibles.gluc), tuile('Lipides', nb(h.v[5]), 'g', 'lip', h.v[5], E.cibles.lip),
+  tuile('Fruits, légumes', nb(h.v[2]), p1(h.v[2]), 'fruit', h.v[2], E.cibles.fruit), tuile('Féculents', nb(h.v[6]), p1(h.v[6]), 'fec'),
+].filter(Boolean);
+
+function dessiner() {
+  majHisto();
+  const auj = E.jour === E.aujourdhui;
+  $('titre').textContent = TITRES[onglet];
+  $('date').textContent = joli(E.aujourdhui) + (E.prenom && onglet === 'auj' ? ' · ' + E.prenom : '');
+  $('navjour').hidden = !['entr', 'corps', 'nutri'].includes(onglet) || (onglet === 'nutri' && partie !== 'jour');
+  $('cal').max = E.aujourdhui; $('cal').value = E.jour;
+  $('jour').textContent = auj ? 'Aujourd’hui' : joli(E.jour);
+  $('apres').disabled = E.jour >= E.aujourdhui;
+  ({ auj: dessinerJour, entr: dessinerSport, corps: dessinerMesures, nutri: dessinerNutri, bilans: dessinerBilan, lire: dessinerLecture })[onglet]();
+  const t = [temps.noter && 'enregistrement ' + s(temps.noter), temps.photo && 'envoi photo ' + s(temps.photo), temps.estimer && 'estimation ' + s(temps.estimer), temps.jour && 'changement de jour ' + s(temps.jour), temps.lire && 'À lire ' + s(temps.lire)].filter(Boolean);
+  $('temps').textContent = 'Version ' + E.version + (t.length ? ' · ' + t.join(' · ') : '');
+}
+
+// ---- Aujourd'hui
+const MOTS = [
+  'Une journée notée, même à moitié, c’est déjà une page du livre.',
+  'Le mistral souffle trois jours, six jours ou neuf jours. Toi, avance à ton rythme.',
+  'Un olivier ne pousse pas plus vite parce qu’on le regarde. Assieds-toi donc à l’ombre.',
+  'Ce carnet n’est pas un juge, c’est un banc : on s’y pose et on raconte.',
+  'La meilleure soupe, c’est celle qu’on partage.',
+  'Dormir, c’est travailler les yeux fermés. J’en ai fait une carrière.',
+  'Si tu as oublié d’écrire hier, le soleil s’est levé quand même.',
+  'Une marche au bord de l’eau, et les idées se rangent toutes seules.',
+  'À la pétanque comme ailleurs, on vise, on rate, on rit, on recommence.',
+  'Le marché du matin, c’est le musée où l’on a le droit de toucher.',
+  'Il y a des jours à cigales et des jours à nuages. Les deux font l’été.',
+  'Prends ton temps : même la lavande attend juillet.',
+  'Un bon repas se raconte avant, pendant et après.',
+  'La force, c’est aussi de savoir s’asseoir.',
+  'J’ai soulevé des cagettes toute ma vie. Le secret, c’est de poser la cagette.',
+  'Demande au chat : l’essentiel, c’est de bien s’étirer.',
+  'Note ce qui t’a fait plaisir aujourd’hui, ça compte autant que le reste.',
+  'Le ciel de ce soir n’a jamais servi. Va le regarder.',
+];
+function dessinerJour() {
+  const h = jourDe(E.aujourdhui);
+  const l = tuilesRepas(h).concat([
+    suit('sommeil') && h.sommeil !== '' && tuile('Sommeil', enHeures(h.sommeil), '', 'gluc'),
+    suit('pas') && h.pas !== '' && tuile('Pas', nb(h.pas), '', 'lip'),
+    h.seance && tuile('Séance', h.seance, h.duree ? h.duree + ' min' : '', 'prot'),
+  ].filter(Boolean));
+  $('tuiles-auj').replaceChildren(...l); $('tuiles-auj').hidden = !l.length; $('auj-vide').hidden = !!l.length;
+  const vers = (nom, o, cible) => { const b = mk('button', 'choix', nom); b.onclick = async () => { if (o === 'nutri') partie = 'jour'; if (o === 'corps') partieCorps = 'mesures'; await montrer(o); if (o === onglet) $(cible).focus(); }; return b; };
+  $('raccourcis').replaceChildren(...[vers('Noter un repas', 'nutri', 'texte'), vers('Noter une séance', 'entr', 'j-seance'),
+    suit('sommeil') ? vers('Noter ma nuit', 'corps', 'j-sommeil') : suit('poids') && vers('Noter une mesure', 'corps', 'j-poids'), vers('Lire le journal', 'lire', 'o-lire')].filter(Boolean));
+  $('mot').textContent = MOTS[Math.floor(enDate(E.aujourdhui).getTime() / 864e5) % MOTS.length];
+}
+
+// ---- Nutrition
+function dessinerNutri() {
+  const assiette = partie === 'assiette', cibles = partie === 'cibles', auj = E.jour === E.aujourdhui;
+  $('s-jour').setAttribute('aria-pressed', !assiette && !cibles); $('s-cibles').setAttribute('aria-pressed', cibles); $('s-assiette').setAttribute('aria-pressed', assiette);
+  $('n-jour').hidden = assiette || cibles; $('n-assiette').hidden = !assiette; $('n-cibles').hidden = !cibles;
+  if (cibles) return;
+  if (assiette) { dessinerAssiette(); return; }
+  $('t1').textContent = auj ? 'Ajouter à aujourd’hui' : 'Ajouter au ' + long(E.jour);
+  if (!E.moments.includes(moment)) {
+    const h = new Date().getHours(), i = h < 11 ? 0 : h < 15 ? 1 : h < 18 ? 2 : 3;
+    moment = E.moments[Math.min(i, E.moments.length - 1)];
+  }
+  $('moments').replaceChildren(...E.moments.map(m => {
+    const b = mk('button', '', m);
+    b.setAttribute('aria-pressed', m === moment);
+    b.onclick = () => { moment = m; [...$('moments').children].forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    return b;
+  }));
+  const hab = E.habitudes.filter(h => h[3] > 1 || h[4]).sort((a, b) => b[4] - a[4] || b[3] - a[3]).slice(0, 12); // les gardés d'abord
+  $('t-hab').hidden = !hab.length; $('t-hab').textContent = 'Tes habituels';
+  $('habituels').replaceChildren(...hab.map(h => {
+    const b = mk('button'); b.append(mk('span', '', humeur(h[2]) + ' ' + h[0]), mk('small', '', E.calories ? nb(Math.round(h[2][0])) + ' kcal' : h[1]));
+    b.setAttribute('aria-pressed', panier.some(x => x.cle === h[0] + h[1])); b.onclick = () => ajouter(h);
+    return b;
+  }));
+  peindrePanier();
+
+  const jour = jourDe(E.jour), l = tuilesRepas(jour, true), attente = E.repas.filter(r => !r.valeurs).length;
+  $('total').hidden = !E.calories || !jour.repas; $('total').textContent = nb(Math.round(jour.v[0])) + ' kcal'; if (jour.repas) $('total').append(...part(jour.v[0], E.cibles.kcal, 'kcal'));
+  $('tuiles').hidden = !l.length; $('tuiles').replaceChildren(...l);
+  $('incomplet').hidden = !attente || !jour.repas; $('incomplet').textContent = attente + (attente > 1 ? ' lignes sans chiffres' : ' ligne sans chiffres') + ' : le total est incomplet.';
+  const groupes = [...new Set([...E.moments, ...E.repas.map(r => r.moment)])], morceaux = [];
+  groupes.forEach(m => {
+    const rs = E.repas.filter(r => r.moment === m);
+    if (!rs.length) return;
+    const h = mk('h3'), ul = mk('ul'), k = rs.reduce((a, r) => a + (r.valeurs ? r.valeurs[0] : 0), 0);
+    h.append(mk('span', '', m || 'Sans moment')); if (E.calories && k) h.append(mk('span', '', nb(Math.round(k)) + ' kcal'));
+    ul.append(...rs.map(ligne)); morceaux.push(h, ul);
+  });
+  $('liste').replaceChildren(...(morceaux.length ? morceaux : [mk('p', 'vide', auj ? 'Rien de noté pour l’instant.' : 'Rien de noté ce jour-là.')]));
+
+  $('fg').hidden = !E.repas.length; if (proposition.jour !== E.jour) oublierProposition();
+
+  const g = i => h => h.repas ? h.v[i] : '';
+  $('g-nutri').replaceChildren(...[
+    E.calories && graphique('Calories', g(0), x => nb(Math.round(x)) + ' kcal', 'kcal', true),
+    graphique('Protéines', g(1), x => nb(x) + ' g', 'prot', true),
+    graphique('Glucides', g(4), x => nb(x) + ' g', 'gluc', true),
+    graphique('Lipides', g(5), x => nb(x) + ' g', 'lip', true),
+    graphique('Fruits et légumes', g(2), x => nb(x) + (x < 2 ? ' portion' : ' portions'), 'fruit', true),
+    graphique('Féculents', g(6), x => nb(x) + (x < 2 ? ' portion' : ' portions'), 'fec', true),
+  ].filter(Boolean));
+}
+// Emoji d'un plat, pour sourire : aucun jugement, un plaisir est un plaisir.
+const HUMEURS = { '⏳': 'Pas encore estimé', '😋': 'Plaisir', '🌿': 'Du végétal', '💪': 'Riche en protéines', '💧': 'Léger comme l’eau', '👍': 'Bien noté' };
+function humeur(v) {
+  if (!v) return '⏳';
+  const [k, p, f, extra] = v;
+  if (extra > 0) return '😋';
+  if (f >= .25 && k / f <= 200) return '🌿';
+  if (k < 15) return '💧';
+  return p >= 10 && p * 4 / k >= .3 ? '💪' : '👍';
+}
+$('s-jour').onclick = () => { partie = 'jour'; dessiner(); };
+$('s-assiette').onclick = () => { partie = 'assiette'; dessiner(); };
+$('s-cibles').onclick = () => { partie = 'cibles'; remplirCibles(); dessiner(); };
+
+// Quatorze jours, une barre par jour. lire(jour) renvoie '' quand rien n'est noté ; un trou reste un trou.
+function graphique(nom, lire, dire, couleur, ligne) {
+  const jours = [...Array(14)].map((_, i) => plus(E.aujourdhui, i - 13)), v = jours.map(j => lire(jourDe(j)));
+  const notes = v.filter(x => x !== ''), max = Math.max(...notes, 0) || 1;
+  const fig = mk('figure', 'graph'), cap = mk('figcaption'), val = mk('output'), barres = mk('div', 'barres'), axe = mk('div', 'axe');
+  fig.style.setProperty('--c', 'var(--' + couleur + ')');
+  const moyenne = notes.length ? 'moyenne ' + dire(Math.round(notes.reduce((a, x) => a + x, 0) / notes.length * 10) / 10) : 'rien de noté';
+  val.textContent = moyenne; cap.append(mk('b', '', nom), val);
+  jours.forEach((j, i) => {
+    const b = mk('button', v[i] === '' ? 'rien' : ''), t = joli(j) + ' : ' + (v[i] === '' ? 'rien de noté' : dire(v[i])), barre = mk('i');
+    barre.style.setProperty('--h', (v[i] === '' ? 0 : Math.max(2, v[i] / max * 100)) + '%');
+    b.append(barre); b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', false); b.title = t;
+    b.onclick = () => { const deja = b.getAttribute('aria-pressed') === 'true'; barres.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b && !deja)); val.textContent = deja ? moyenne : t; };
+    barres.append(b);
+    axe.append(mk('span', '', enDate(j).toLocaleDateString('fr-FR', { weekday: 'narrow' }).toUpperCase()));
+  });
+  axe.setAttribute('aria-hidden', true);
+  if (ligne && notes.length > 1) { // moyenne des jours notés parmi les sept derniers
+    const pts = jours.map((j, i) => { const l = [...Array(7)].map((_, k) => lire(jourDe(plus(j, -k)))).filter(x => x !== ''); return l.length ? [(i + .5) / 14 * 100, 100 - Math.min(100, l.reduce((a, x) => a + x, 0) / l.length / max * 100)] : null; }).filter(Boolean);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', true);
+    p.setAttribute('d', 'M' + pts.map(x => x.map(y => y.toFixed(1)).join(' ')).join('L')); svg.append(p); barres.append(svg);
+  }
+  fig.append(cap, barres, axe);
+  return fig;
+}
+
+// ---- Mesures
+function dessinerMesures() {
+  const cyc = !!E.cycle && partieCorps === 'cycle';
+  $('s-corps').hidden = !E.cycle; $('s-mes').setAttribute('aria-pressed', !cyc); $('s-cyc').setAttribute('aria-pressed', cyc);
+  $('m-corps').hidden = cyc; $('m-cycle').hidden = !cyc;
+  if (cyc) { dessinerCycle(); return; }
+  document.querySelectorAll('[data-k]').forEach(d => { d.hidden = !suit(d.dataset.k); });
+  $('tc1').textContent = E.jour === E.aujourdhui ? 'Noter une mesure' : 'Mesures du ' + long(E.jour);
+  $('g-corps').replaceChildren(...[
+    suit('sommeil') && graphique('Sommeil', h => h.sommeil, enHeures, 'gluc'),
+    suit('pas') && graphique('Pas', h => h.pas, x => nb(Math.round(x)), 'lip'),
+  ].filter(Boolean));
+  $('c-jours').hidden = !suit('sommeil') && !suit('pas');
+  const tours = TOURS.filter(suit);
+  $('c-tours').hidden = $('c-mens').hidden = !tours.length; $('durees').hidden = !CORPS.some(suit);
+  $('durees').replaceChildren(...[[31, '1 mois'], [92, '3 mois'], [0, 'Tout']].map(([n, nom]) => { const b = mk('button', '', nom); b.setAttribute('aria-pressed', duree === n); b.onclick = () => { duree = n; dessinerMesures(); }; return b; }));
+  const kg = x => nb(x) + ' kg', cm = x => nb(x) + ' cm';
+  const regles = E.cycle ? analyser().regles : []; $('leg-regles').hidden = !regles.length;
+  const pd = serie('poids'), vt = serie('ventre');
+  $('g-poids').replaceChildren(...(pd.length ? [memeMoment(tuilesMesure(pd, 'kg', 'kcal'), pd), courbe('Poids', pd, kg, 'kcal', true, regles)] : [mk('p', 'vide', 'Aucune pesée pour l’instant.')]));
+  $('g-ventre').replaceChildren(...(vt.length ? [tuilesMesure(vt, 'cm', 'lip', E.cibles.taille), courbe('Tour de ventre', vt, cm, 'lip', true)] : [mk('p', 'vide', 'Aucune mesure pour l’instant.')]));
+  $('tours').replaceChildren(...tours.map(k => {
+    const x = serie(k), b = mk('button'), der = x[x.length - 1];
+    b.append(mk('span', '', k[0].toUpperCase() + k.slice(1) + (der ? ' : ' + cm(der[1]) : '')), mk('small', '', !der ? 'pas encore mesuré' : x.length < 2 ? 'première mesure' : ecart(der[1] - x[0][1], 'cm')));
+    b.setAttribute('aria-pressed', k === tour); b.disabled = !der; b.onclick = () => { tour = tour === k ? '' : k; dessinerMesures(); };
+    return b;
+  }));
+  const st = tour && tours.includes(tour) ? serie(tour) : [];
+  $('g-tours').replaceChildren(...(st.length ? [courbe('Tour de ' + tour, st, cm, 'fec', false)] : []));
+}
+let duree = 92, tour = '';
+const serie = k => E.mesures.map(l => [l[0], l[CORPS.indexOf(k) + 1]]).filter(x => typeof x[1] === 'number');
+const ecart = (d, u) => { const x = Math.round(d * 10) / 10; return (x > 0 ? '+' : x < 0 ? '−' : '') + nb(Math.abs(x)) + ' ' + u; };
+// Moyenne des mesures faites dans les sept jours qui finissent à j.
+const moy7 = (s, j) => { const l = s.filter(x => x[0] <= j && x[0] > plus(j, -7)); return l.length ? l.reduce((a, x) => a + x[1], 0) / l.length : null; };
+function tuilesMesure(x, u, c, taille) {
+  const der = x[x.length - 1], m = moy7(x, der[0]), avant = moy7(x, plus(der[0], -28)), d = mk('dl', 'tuiles');
+  d.append(tuile('Moyenne 7 jours', nb(m), u, c), tuile('Dernière mesure', nb(der[1]), u + ', le ' + long(der[0]), c));
+  if (avant !== null) d.append(tuile('En quatre semaines', ecart(m - avant, u), '', c));
+  if (taille) d.append(tuile('Rapport ventre / taille', (m / taille).toLocaleString('fr-FR', { maximumFractionDigits: 2, minimumFractionDigits: 2 }), 'repère : sous 0,50', c));
+  return d;
+}
+// Une courbe dans le temps : la place d'un point est sa vraie date. Un appui écrit la mesure la plus proche.
+function courbe(nom, tout, dire, couleur, ligne, bandes = []) {
+  const fin = E.aujourdhui, debut = duree ? plus(fin, -duree) : tout[0][0], pts = tout.filter(x => x[0] >= debut);
+  const fig = mk('figure', 'graph'), cap = mk('figcaption'), val = mk('output'), cadre = mk('div', 'courbe'), bouts = mk('div', 'bouts');
+  fig.style.setProperty('--c', 'var(--' + couleur + ')'); cap.append(mk('b', '', nom), val);
+  if (!pts.length) { fig.append(cap, mk('p', 'vide', 'Rien sur cette période.')); return fig; }
+  const v = pts.map(x => x[1]), milieu = (Math.max(...v) + Math.min(...v)) / 2, demi = Math.max((Math.max(...v) - Math.min(...v)) / 2, 1) * 1.15; // au moins 2 unités de haut : 200 g ne font pas une montagne
+  const t0 = enDate(debut).getTime(), t1 = Math.max(enDate(fin).getTime(), t0 + 864e5), X = j => (enDate(j).getTime() - t0) / (t1 - t0) * 100, Y = y => 50 - (y - milieu) / demi * 50;
+  bandes.filter(b => b[1] >= debut).forEach(b => { const u = mk('u'), g = Math.max(0, X(b[0]) - 50 / ((t1 - t0) / 864e5)), d = Math.min(100, X(b[1]) + 50 / ((t1 - t0) / 864e5)); u.style.left = g + '%'; u.style.width = d - g + '%'; cadre.append(u); });
+  if (ligne && pts.length > 1) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
+    p.setAttribute('d', 'M' + pts.map(x => X(x[0]).toFixed(1) + ' ' + Y(moy7(tout, x[0])).toFixed(1)).join('L')); svg.append(p); cadre.append(svg);
+  }
+  const ronds = pts.map(x => { const i = mk('i'); i.style.left = X(x[0]) + '%'; i.style.top = Y(x[1]) + '%'; cadre.append(i); return i; });
+  const repos = pts.length + (pts.length > 1 ? ' mesures' : ' mesure'); val.textContent = repos;
+  const montrerPoint = n => { ronds.forEach((r, i) => r.classList.toggle('la', i === n)); val.textContent = n < 0 ? repos : long(pts[n][0]) + ' : ' + dire(pts[n][1]); };
+  let choisi = -1;
+  cadre.tabIndex = 0; cadre.setAttribute('role', 'slider'); cadre.setAttribute('aria-label', nom + ', mesure affichée');
+  const choisir = n => { choisi = n; montrerPoint(n); cadre.setAttribute('aria-valuenow', n + 1); cadre.setAttribute('aria-valuetext', val.textContent); };
+  cadre.setAttribute('aria-valuemin', 1); cadre.setAttribute('aria-valuemax', pts.length); cadre.setAttribute('aria-valuenow', pts.length); cadre.setAttribute('aria-valuetext', repos);
+  cadre.onclick = e => { const b = cadre.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 100; choisir(pts.reduce((m, q, i) => Math.abs(X(q[0]) - x) < Math.abs(X(pts[m][0]) - x) ? i : m, 0)); };
+  cadre.onkeydown = e => { const pas = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (pas) { e.preventDefault(); choisir(Math.max(0, Math.min(pts.length - 1, choisi < 0 ? pts.length - 1 : choisi + pas))); } };
+  bouts.append(mk('span', '', long(debut)), mk('span', '', 'de ' + nb(Math.min(...v)) + ' à ' + dire(Math.max(...v))), mk('span', '', long(fin)));
+  fig.append(cap, cadre, bouts);
+  return fig;
+}
+
+// ---- Cycle. Tout est calculé ici, à partir des jours notés.
+let partieCorps = 'mesures', saisie = {}, sur = false;
+const CHOIX = { flux: [['traces', 'Traces'], ['léger', 'Léger'], ['moyen', 'Moyen'], ['abondant', 'Abondant']], douleur: [[0, 'Aucune'], [1, 'Légère'], [2, 'Moyenne'], [3, 'Forte']],
+  humeur: [['basse', 'Basse'], ['moyenne', 'Moyenne'], ['bonne', 'Bonne']], energie: [['basse', 'Basse'], ['moyenne', 'Moyenne'], ['bonne', 'Bonne']] };
+const ecartJours = (a, b) => Math.round((enDate(b) - enDate(a)) / 864e5);
+// Des règles = des jours de saignement (les traces ne comptent pas) séparés de trois jours au plus, pour un oubli.
+// Un saignement moins de quinze jours après le début des règles n'ouvre pas un nouveau cycle.
+function analyser() {
+  const l = E.cycle.jours.filter(x => x[1] && x[1] !== 'traces').map(x => x[0]), regles = [], debuts = [];
+  l.forEach(j => {
+    const der = regles[regles.length - 1];
+    if (der && ecartJours(der[1], j) <= 3) { der[1] = j; return; }
+    regles.push([j, j]);
+    if (!debuts.length || ecartJours(debuts[debuts.length - 1][0], j) >= 15) debuts.push(regles[regles.length - 1]);
+  });
+  const ecartes = E.cycle.jours.filter(x => x[6]).map(x => x[0]);
+  const cycles = debuts.map((r, i) => {
+    const n = debuts[i + 1] ? ecartJours(r[0], debuts[i + 1][0]) : null;
+    return { debut: r[0], regles: ecartJours(r[0], r[1]) + 1, n, long: n > 90, ecarte: ecartes.includes(r[0]) };
+  });
+  // Prévision : moyenne des douze derniers cycles complets, plus ou moins une fois et demie leur variation, deux jours au moins.
+  const n = cycles.filter(c => c.n && !c.long && !c.ecarte).slice(-12).map(c => c.n), moy = n.reduce((a, x) => a + x, 0) / n.length;
+  const marge = n.length < 3 ? null : Math.max(2, Math.ceil(1.5 * Math.sqrt(n.reduce((a, x) => a + (x - moy) ** 2, 0) / (n.length - 1))));
+  return { regles, cycles, moy: Math.round(moy), marge, complets: n.length };
+}
+function dessinerCycle() {
+  const h = E.cycle.hormones, a = analyser(), auj = E.aujourdhui, der = a.cycles[a.cycles.length - 1], l = [];
+  $('c-horm').hidden = !!h; $('c-ou').hidden = h !== 'non';
+  $('ty2').textContent = E.jour === auj ? 'Noter aujourd’hui' : 'Noter le ' + long(E.jour);
+  if (!der) l.push(mk('p', 'vide', 'Note le premier jour de tes règles pour commencer, ou ajoute les dernières plus bas.'));
+  else {
+    const jour = ecartJours(der.debut, auj) + 1;
+    if (jour > 91) l.push(mk('p', 'note', 'Tes dernières règles notées datent du ' + long(der.debut) + '. S’il en manque, ajoute-les plus bas. Si elles ne sont pas revenues depuis trois mois, parles-en à un médecin.'));
+    else {
+      l.push(mk('p', 'total', 'Jour ' + jour));
+      if (a.marge === null) l.push(mk('p', 'note', 'Encore ' + (3 - a.complets) + (3 - a.complets > 1 ? ' cycles complets' : ' cycle complet') + ' et je pourrai donner une fourchette pour les prochaines règles.'));
+      else if (a.marge > 7) l.push(mk('p', 'note', 'Tes cycles varient beaucoup : une date prévue ne serait pas fiable.'));
+      else {
+        const de = plus(der.debut, a.moy - a.marge), jusqua = plus(der.debut, a.moy + a.marge);
+        l.push(mk('p', 'note', auj > jusqua ? 'Tes règles arrivent plus tard que d’habitude (attendues jusqu’au ' + long(jusqua) + '). Un décalage isolé est courant. Si une grossesse est possible, un test te donnera la réponse.' : 'Prochaines règles : entre le ' + long(de) + ' et le ' + long(jusqua) + '.'));
+      }
+    }
+  }
+  // Repères du manuel MSD : 24 à 38 jours, huit jours de règles au plus. Il faut que ça se répète.
+  const r = a.cycles.filter(c => !c.ecarte && !c.long).slice(-6), hors = r.filter(c => c.n && (c.n < 24 || c.n > 38)).length, longues = r.filter(c => c.regles > 8).length;
+  if (hors > 1 || longues > 1) l.push(mk('p', 'note', (hors > 1 ? 'Plusieurs de tes cycles récents sortent des 24 à 38 jours habituels.' : 'Plusieurs fois récemment, tes règles ont duré plus de huit jours.') + ' Souvent sans gravité, mais utile à dire à ton médecin ou à ta sage-femme.'));
+  $('y-ou').replaceChildren(...l);
+
+  Object.keys(CHOIX).forEach(k => {
+    const choix = saisie[k] === 'règles' ? CHOIX[k].concat([['règles', 'Règles']]) : CHOIX[k];
+    $('y-' + k).replaceChildren(...choix.map(([v, nom]) => {
+      const b = mk('button', '', nom); b.setAttribute('aria-pressed', saisie[k] === v);
+      b.onclick = () => { saisie[k] = saisie[k] === v ? '' : v; toucher('c'); [...$('y-' + k).children].forEach((x, i) => x.setAttribute('aria-pressed', saisie[k] === choix[i][0])); };
+      return b;
+    }));
+  });
+
+  const ul = mk('ul'), jours = n => n + (n > 1 ? ' jours' : ' jour');
+  if (h === 'oui') ul.append(...a.regles.slice(-12).reverse().map(x => mk('li', '', (x[0] === x[1] ? 'Le ' + long(x[0]) : 'Du ' + long(x[0]) + ' au ' + long(x[1])) + ' : ' + jours(ecartJours(x[0], x[1]) + 1))));
+  else {
+    const vus = a.cycles.slice(-13).reverse(), max = Math.max(35, ...vus.map(c => c.long ? 0 : c.n || 0));
+    ul.append(...vus.map(c => {
+      const li = mk('li', 'cyc' + (c.ecarte || c.long ? ' ecarte' : '')), p = mk('p'), n = c.n || Math.min(max, ecartJours(c.debut, auj) + 1), barre = mk('span', 'long'), i = mk('i');
+      p.append(mk('span', '', 'Dès le ' + long(c.debut)), mk('b', '', c.n ? jours(c.n) : 'en cours'));
+      barre.style.setProperty('--h', Math.min(100, n / max * 100) + '%'); barre.style.setProperty('--r', Math.min(100, c.regles / Math.min(n, max) * 100) + '%'); barre.append(i);
+      li.append(p, barre, mk('p', 'detail', 'Règles : ' + jours(c.regles) + (c.long ? '. Très long : des règles non notées ? Laissé hors de la moyenne.' : c.ecarte ? '. Hors de la moyenne.' : '')));
+      if (c.n && !c.long) { const b = mk('button', 'lien', c.ecarte ? 'Remettre dans la moyenne' : 'Cycle inhabituel : ne pas en tenir compte'); b.onclick = () => faireCycle(b, 'msgc', 'ecarterCycle', c.debut, !c.ecarte); li.append(b); }
+      return li;
+    }));
+  }
+  $('y-liste').replaceChildren(...(ul.children.length ? [h !== 'oui' && a.complets > 1 ? mk('p', 'note', 'En moyenne ' + a.moy + ' jours, sur ' + a.complets + ' cycles. En rouge, les règles.') : '', ul].filter(Boolean) : [mk('p', 'vide', 'Rien de noté pour l’instant.')]));
+  $('p-de').max = $('p-a').max = auj; $('h-changer').hidden = !h;
+  sur = false; $('y-effacer').textContent = 'Effacer tout mon suivi du cycle'; $('y-effacer').hidden = !E.cycle.jours.length;
+}
+// Une action du cycle : le bouton attend, la liste revient à jour.
+async function faireCycle(b, ou, ...appel) {
+  b.disabled = true; message('', ou);
+  try { E.cycle.jours = await appeler(...appel); if (!F.c.modifie) remplir('c'); dessiner(); return true; }
+  catch (x) { message(erreur(x), ou); return false; } finally { b.disabled = false; }
+}
+$('s-mes').onclick = () => { partieCorps = 'mesures'; dessiner(); };
+$('s-cyc').onclick = () => { partieCorps = 'cycle'; dessiner(); };
+[['h-oui', 'oui'], ['h-non', 'non']].forEach(([id, v]) => { $(id).onclick = async () => { $(id).disabled = true; message('', 'msgh'); try { E.cycle.hormones = await appeler('reglerCycle', v); dessiner(); } catch (x) { message(erreur(x), 'msgh'); } $(id).disabled = false; }; });
+$('h-changer').onclick = () => { E.cycle.hormones = ''; dessiner(); $('c-horm').scrollIntoView({ block: 'center' }); };
+$('fp').onsubmit = async e => {
+  e.preventDefault(); const de = $('p-de').value, a = $('p-a').value || de;
+  if (!de) { message('Il manque le premier jour.', 'msgp'); return; }
+  if (await faireCycle($('gp'), 'msgp', 'ajouterRegles', de, a)) { $('p-de').value = $('p-a').value = ''; $('gp').textContent = 'Ajoutées. En ajouter d’autres'; }
+};
+$('y-effacer').onclick = async () => {
+  if (!sur) { sur = true; $('y-effacer').textContent = 'Appuie encore pour tout effacer'; return; }
+  F.c.modifie = false; await faireCycle($('y-effacer'), 'msgp', 'effacerCycle');
+};
+// Le poids comparé au même jour du cycle précédent, à deux jours près.
+function memeMoment(d, s) {
+  if (!E.cycle || E.cycle.hormones !== 'non') return d;
+  const c = analyser().cycles, der = s[s.length - 1][0], i = c.map(x => x.debut <= der).lastIndexOf(true);
+  if (i < 1 || c[i - 1].long || ecartJours(c[i].debut, der) > 45) return d;
+  const autour = j => { const l = s.filter(x => Math.abs(ecartJours(j, x[0])) <= 2); return l.length ? l.reduce((a, x) => a + x[1], 0) / l.length : null; };
+  const m = autour(der), avant = autour(plus(c[i - 1].debut, ecartJours(c[i].debut, der)));
+  if (avant !== null) d.append(tuile('Au même moment du cycle d’avant', ecart(m - avant, 'kg'), '', 'kcal'));
+  return d;
+}
+
+// ---- Mes cibles
+const VAL = ['kcal', 'prot', 'gluc', 'lip', 'fruit'];
+let profil = null; // ce qui a servi au calcul, gardé avec les cibles
+function remplirCibles() {
+  const c = E.cibles, p = serie('poids'), t = v => String(v == null ? '' : v).replace('.', ',');
+  $('k-poids').value = p.length ? t(Math.round(moy7(p, p[p.length - 1][0]) * 10) / 10) : '';
+  ['souhaite', 'taille', 'naissance'].forEach(k => { $('k-' + k).value = t(c[k]); });
+  if (c.sexe) $('k-sexe').value = c.sexe; if (c.activite) $('k-activite').value = String(c.activite);
+  VAL.forEach(k => { $('v-' + k).value = t(c[k]); });
+  $('k-ck').hidden = !E.calories; $('k-dit').replaceChildren(); $('k-garder').textContent = 'Utiliser ces cibles';
+  $('k-retirer').hidden = !VAL.some(k => c[k]); message('', 'msgk'); message('', 'msgv');
+  profil = { sexe: c.sexe || '', naissance: c.naissance || null, taille: c.taille || null, souhaite: c.souhaite || null, activite: c.activite || null };
+}
+// Mifflin-St Jeor x activité. Vers un poids plus bas : 15 % de moins, 400 kcal au plus, jamais sous la dépense au repos ni sous 1 400 kcal.
+function besoins({ sexe, age, taille, poids, souhaite, activite, sante }) {
+  const imc = kg => kg / (taille / 100) ** 2, repos = 10 * poids + 6.25 * taille - 5 * age + (sexe === 'homme' ? 5 : -161), maintien = repos * activite;
+  let kcal = maintien, dit = 'Cible : garder ton poids.';
+  if (age < 18) return { non: 'Avant 18 ans, le corps grandit encore : ce calcul ne convient pas. Demande à ton médecin.' };
+  if (sante) return { maintien, non: 'Dans ta situation, je ne calcule pas de cible : un médecin ou un diététicien peut t’en donner une. Tu pourras écrire ses valeurs ici.' };
+  if (souhaite && imc(souhaite) < 18.5) return { maintien, non: 'Ce poids souhaité est trop bas pour ta taille (sous le seuil de 18,5 d’indice de masse corporelle, soit ' + nb(Math.ceil(18.5 * (taille / 100) ** 2)) + ' kg). Je ne calcule pas de cible pour l’atteindre. Parles-en à ton médecin.' };
+  if (souhaite && souhaite < poids - 1) {
+    kcal = Math.min(maintien, Math.max(maintien - Math.min(maintien * .15, 400), repos, 1400));
+    const moins = maintien - kcal, rythme = Math.round(moins * 7 / 7700 * 10) / 10;
+    dit = moins < 50 ? 'Ton besoin est déjà bas : je ne propose pas de manger moins. Bouger davantage aidera plus.' : 'Cible : descendre doucement, environ ' + nb(Math.round(moins / 10) * 10) + ' kcal de moins que ton besoin' + (rythme ? ', soit à peu près ' + nb(rythme) + ' kg par semaine au début, puis plus lentement.' : '.');
+  } else if (souhaite && souhaite > poids + 1) { kcal = maintien + Math.min(maintien * .1, 300); dit = 'Cible : prendre doucement, un peu au-dessus de ton besoin.'; }
+  kcal = Math.round(kcal / 50) * 50;
+  const prot = Math.round(1.5 * Math.min(poids, 25 * (taille / 100) ** 2) / 5) * 5, lip = Math.round(kcal * .35 / 9 / 5) * 5;
+  return { maintien, dit, kcal, prot, lip, gluc: Math.round((kcal - prot * 4 - lip * 9) / 4 / 5) * 5, fruit: 5 };
+}
+$('fk').onsubmit = e => {
+  e.preventDefault(); message('', 'msgk');
+  try {
+    const lu = (k, nom, min, max, libre) => { const x = lireNombre($('k-' + k)); if (x === null && libre) return null; if (x === null || x < min || x > max) { $('k-' + k).focus(); throw new Error(nom + (x === null ? ' : il me le faut pour le calcul.' : ' : valeur impossible.')); } return x; };
+    const an = +E.aujourdhui.slice(0, 4), poids = lu('poids', 'Poids actuel', 30, 300), souhaite = lu('souhaite', 'Poids souhaité', 30, 300, true), taille = lu('taille', 'Taille en centimètres', 100, 230), naissance = lu('naissance', 'Année de naissance', an - 110, an - 10);
+    const p = { sexe: $('k-sexe').value, naissance, taille, souhaite, activite: +$('k-activite').value }, b = besoins(Object.assign({ age: an - naissance, poids, sante: $('k-sante').checked }, p));
+    profil = b.non ? Object.assign(p, { souhaite: null }) : p;
+    const arr = x => nb(Math.round(x / 50) * 50), l = [];
+    if (b.maintien && E.calories) l.push(mk('p', 'note', 'Pour garder ton poids, tu as besoin d’environ ' + arr(b.maintien * .9) + ' à ' + arr(b.maintien * 1.1) + ' kcal par jour.'));
+    l.push(mk('p', 'note', b.non || (E.calories ? b.dit : 'Voici un point de départ pour tes journées.')));
+    if (!b.non) l.push(mk('p', 'note', 'Tu peux corriger les cases avant de les utiliser. Après trois ou quatre semaines, la courbe de poids dira mieux que le calcul.'));
+    $('k-dit').replaceChildren(...l); VAL.forEach(k => { $('v-' + k).value = b.non ? '' : b[k]; }); $('k-garder').textContent = 'Utiliser ces cibles';
+    $('c-cibles').scrollIntoView({ block: 'start' });
+  } catch (x) { message(erreur(x), 'msgk'); }
+};
+async function garderCibles(v, fait) {
+  message('', 'msgv'); $('k-garder').disabled = $('k-retirer').disabled = true;
+  try { E.cibles = await appeler('garderCibles', Object.assign({}, profil, v)); $('k-garder').textContent = fait; $('k-retirer').hidden = !VAL.some(k => E.cibles[k]); return true; }
+  catch (x) { message(erreur(x), 'msgv'); }
+  finally { $('k-garder').disabled = $('k-retirer').disabled = false; }
+}
+$('fv').oninput = () => { $('k-garder').textContent = 'Utiliser ces cibles'; };
+$('fv').onsubmit = e => {
+  e.preventDefault();
+  try { const v = {}; VAL.forEach(k => { v[k] = lireNombre($('v-' + k)); }); garderCibles(v, 'Cibles enregistrées'); } catch (x) { message(erreur(x), 'msgv'); }
+};
+$('k-retirer').onclick = async () => { if (await garderCibles({ souhaite: null }, 'Cibles retirées')) VAL.concat().forEach(k => { $('v-' + k).value = ''; }); };
+
+// ---- Entraînement
+const enExo = ([, nom, se, re, ch]) => nom + (se && re ? ' : ' + se + ' × ' + re : se ? ' : ' + se + (se > 1 ? ' séries' : ' série') : re ? ' : ' + re + ' répétitions' : '') + (ch !== '' ? ' à ' + nb(ch) + ' kg' : '');
+function dessinerSport() {
+  $('te1').textContent = E.jour === E.aujourdhui ? 'Noter une séance' : 'Séance du ' + long(E.jour);
+  const jours = [...new Set([...Object.keys(E.histo).filter(j => E.histo[j].seance), ...E.exercices.map(x => x[0])])].sort().reverse().slice(0, 10);
+  $('seances').replaceChildren(...(jours.length ? jours.map(j => {
+    const d = mk('div'), h = jourDe(j), l = E.exercices.filter(x => x[0] === j), ul = mk('ul');
+    d.append(mk('h3', '', joli(j)), mk('p', 'chiffres', (h.seance || 'Séance') + (h.duree ? ' · ' + h.duree + ' min' : '')));
+    if (l.length) d.append(mk('p', 'detail', l.map(enExo).join(' ; ')));
+    return d;
+  }) : [mk('p', 'vide', 'Ta première séance s’affichera ici.')]));
+  const derniers = {};
+  E.exercices.forEach(x => { if (!derniers[x[1]] || x[0] >= derniers[x[1]][0]) derniers[x[1]] = x; });
+  const noms = Object.keys(derniers).sort((a, b) => a.localeCompare(b, 'fr'));
+  $('c-prog').hidden = !noms.length;
+  $('progres').replaceChildren(...noms.map(n => { const li = mk('li'); li.append(mk('p', '', enExo(derniers[n])), mk('p', 'detail', 'le ' + long(derniers[n][0]))); return li; }));
+  $('noms').replaceChildren(...[...new Set([...noms, 'Presse à cuisses', 'Squat', 'Fentes', 'Hip thrust', 'Leg curl', 'Développé couché', 'Développé épaules', 'Tirage vertical', 'Tirage horizontal', 'Élévations latérales', 'Curl', 'Extension triceps', 'Gainage'])].map(n => { const o = mk('option'); o.value = n; return o; }));
+}
+let numExo = 0;
+function ajouterExo(x) {
+  const n = ++numExo, d = mk('div', 'exo'), champ = (nom, cle, v, mode) => {
+    const c = mk('div'), l = mk('label', '', nom), i = mk('input');
+    i.id = 'x' + n + cle; l.htmlFor = i.id; i.dataset.x = cle; i.value = v; i.autocomplete = 'off';
+    if (mode) i.inputMode = mode; else i.setAttribute('list', 'noms');
+    c.append(l, i); return c;
+  };
+  const v = x || ['', '', '', '', ''], r = mk('button', 'lien', 'Retirer cet exercice');
+  r.onclick = () => { d.remove(); toucher('s'); };
+  d.append(champ('Exercice', 'nom', v[1]), champ('Séries', 'series', v[2], 'numeric'), champ('Répétitions', 'reps', v[3], 'numeric'), champ('Charge (kg)', 'charge', String(v[4]).replace('.', ','), 'decimal'), r);
+  $('exos').append(d);
+  return d;
+}
+$('plusexo').onclick = () => { ajouterExo().querySelector('input').focus(); };
+
+// ---- Bilans : une semaine, du lundi au dimanche, à côté de la précédente. Aucun objectif, aucun jugement.
+let semaine = 0;
+function dessinerBilan() {
+  const lundi = plus(E.aujourdhui, -((enDate(E.aujourdhui).getDay() + 6) % 7) - 7 * semaine);
+  $('tb1').textContent = semaine ? 'Semaine du ' + long(lundi) : 'Cette semaine';
+  $('b-apres').disabled = !semaine; $('b-avant').disabled = semaine >= 4;
+  const mesurer = l => {
+    const h = [...Array(7)].map((_, i) => jourDe(plus(l, i))), r = h.filter(x => x.repas);
+    const moy = (liste, f) => liste.length ? liste.reduce((a, x) => a + f(x), 0) / liste.length : null, cle = k => moy(h.filter(x => x[k] !== ''), x => x[k]);
+    return { jours: r.length, v: i => moy(r, x => x.v[i]), sommeil: cle('sommeil'), pas: cle('pas'), poids: cle('poids'), seances: h.filter(x => x.seance).length, minutes: h.reduce((a, x) => a + (+x.duree || 0), 0) };
+  };
+  const a = mesurer(lundi), b = mesurer(plus(lundi, -7)), dit = (x, f) => x === null ? '–' : f(x), g = x => nb(Math.round(x)) + ' g';
+  $('bilan').replaceChildren(...[
+    ['Jours avec des repas', x => String(x.jours)],
+    E.calories && ['Calories', x => dit(x.v(0), y => nb(Math.round(y)))],
+    ['Protéines', x => dit(x.v(1), g)], ['Glucides', x => dit(x.v(4), g)], ['Lipides', x => dit(x.v(5), g)],
+    ['Fruits et légumes', x => dit(x.v(2), nb)],
+    suit('sommeil') && ['Sommeil', x => dit(x.sommeil, enHeures)],
+    suit('pas') && ['Pas', x => dit(x.pas, y => nb(Math.round(y)))],
+    suit('poids') && ['Poids', x => dit(x.poids, y => nb(y) + ' kg')],
+    ['Séances (total)', x => String(x.seances)],
+    ['Minutes de sport (total)', x => String(x.minutes)],
+  ].filter(Boolean).map(([nom, f]) => { const tr = mk('tr'), th = mk('th', '', nom); th.scope = 'row'; tr.append(th, mk('td', '', f(a)), mk('td', '', f(b))); return tr; }));
+}
+$('b-avant').onclick = () => { semaine++; dessiner(); };
+$('b-apres').onclick = () => { semaine--; dessiner(); };
+
+// ---- À lire : l'édition du jour est préparée par le script à la première ouverture, puis gardée.
+let L = null, lectureEnCours = false, lectureRatee = '';
+async function lireJournal() {
+  if (L || lectureEnCours) return;
+  lectureEnCours = true; lectureRatee = '';
+  const t = performance.now();
+  try { L = await appeler('chargerLecture'); temps.lire = performance.now() - t; } catch (e) { lectureRatee = erreur(e); }
+  lectureEnCours = false;
+  if (onglet === 'lire') dessiner();
+}
+function dessinerLecture() {
+  $('c-anglais').hidden = !L;
+  if (!L) {
+    if (!lectureRatee) { $('actus').replaceChildren(mk('p', 'vide attente', 'Marcel-Marius plie le journal, ça peut prendre une minute')); lireJournal(); return; }
+    const b = mk('button', 'choix', 'Réessayer'); b.onclick = () => { lectureRatee = ''; dessiner(); };
+    $('actus').replaceChildren(mk('p', 'vide', lectureRatee), b);
+    return;
+  }
+  const article = (rubrique, a) => {
+    const d = mk('article', 'une'); d.append(mk('p', 'rub', rubrique));
+    if (!a.titre) { d.append(mk('p', '', 'Pas d’actualité vérifiée aujourd’hui.')); return d; }
+    const p = mk('p', '', a.texte + ' ');
+    if (a.lien) { const l = mk('a', '', 'Lire l’article (' + a.source + ')'); l.href = a.lien; l.target = '_blank'; l.rel = 'noopener'; p.append(l); }
+    d.append(mk('h3', '', a.titre), p);
+    return d;
+  };
+  $('actus').replaceChildren(article('Monde', L.monde), article('France', L.france));
+  const a = L.anglais;
+  $('anglais').replaceChildren(mk('p', 'phrase', a.phrase), mk('p', 'detail', a.prononciation), mk('p', 'chiffres', a.francais), mk('p', 'detail', a.astuce),
+    ...(a.dialogue.length ? [mk('h3', '', 'Petite conversation'), mk('p', 'note', 'Touche une bulle pour voir la traduction.')] : []),
+    ...a.dialogue.map((x, i) => {
+      const moi = /marcel/i.test(x.qui), d = mk('div', 'bulle' + (moi ? ' moi' : '')), tete = mk('span', 'tete', moi ? '' : 'D'), b = mk('button', '', x.en), tr = mk('small', '', x.fr);
+      if (moi) tete.style.setProperty('--av', 'var(--av-' + 'ABC'[(i >> 1) % 3] + ')');
+      tete.title = x.qui; tr.hidden = true; b.append(tr); b.setAttribute('aria-expanded', false);
+      b.onclick = () => { tr.hidden = !tr.hidden; b.setAttribute('aria-expanded', !tr.hidden); };
+      d.append(tete, b); return d;
+    }));
+}
+
+// ---- Changer d'onglet
+async function montrer(o) {
+  if (o === onglet) return;
+  onglet = o; document.body.dataset.o = o;
+  document.querySelectorAll('.onglets button').forEach(b => { const oui = b.dataset.v === o; b.setAttribute('aria-selected', oui); b.tabIndex = oui ? 0 : -1; $('p-' + b.dataset.v).hidden = !oui; });
+  dessiner(); window.scrollTo(0, 0);
+}
+document.querySelectorAll('.onglets button').forEach((b, i, l) => {
+  b.setAttribute('aria-selected', !i); b.tabIndex = i ? -1 : 0;
+  b.onclick = () => montrer(b.dataset.v);
+  b.onkeydown = e => { const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (n) { const c = l[(i + n + l.length) % l.length]; c.focus(); montrer(c.dataset.v); } };
+});
+
+const sansPhoto = t => t.replace(/ \(photo[^]*$/, '').slice(0, 80);
+function ligne(r) {
+  const bloc = mk('li', 'plat'), li = mk('div'), v = r.valeurs, actions = mk('div', 'actions'), em = mk('span', 'h', humeur(v));
+  em.setAttribute('role', 'img'); em.setAttribute('aria-label', HUMEURS[em.textContent]); em.title = HUMEURS[em.textContent];
+  li.append(mk('p', '', r.texte[0].toUpperCase() + r.texte.slice(1)));
+  if (r.detail) li.append(mk('p', 'detail', v ? r.detail : r.detail + ' Supprime ce repas et réécris-le autrement.'));
+  if (v) li.append(mk('p', 'detail', [[1, 'g de protéines'], [4, 'g de glucides'], [5, 'g de lipides'], [2, 'de fruits et légumes'], [6, 'de féculents']].filter(([i]) => v[i])
+    .map(([i, u]) => nb(v[i]) + ' ' + (i === 2 || i === 6 ? p1(v[i]) + ' ' : '') + u).join(' · ')));
+  if (enCours[r.repere]) li.append(mk('p', 'attente', 'Estimation en cours'));
+  else if (ratees[r.repere]) li.append(mk('p', 'detail', ratees[r.repere]));
+  if (!v && !r.detail && !enCours[r.repere]) { const b = mk('button', 'lien', 'Estimer'); b.onclick = () => estimer(r); actions.append(b); }
+  // Deux appuis pour supprimer : le premier demande confirmation sur place.
+  const x = mk('button', 'lien', 'Supprimer');
+  x.onclick = async () => {
+    if (!x.dataset.sur) { x.dataset.sur = 1; x.textContent = 'Appuie encore pour supprimer'; setTimeout(() => { delete x.dataset.sur; x.textContent = 'Supprimer'; }, 4000); return; }
+    x.disabled = true;
+    try { await appeler('supprimerRepas', r.repere); E.repas = E.repas.filter(y => y.repere !== r.repere); assiette = null; message(''); }
+    catch (e) { message(erreur(e)); }
+    dessiner();
+  };
+  const nom = sansPhoto(r.texte), connu = E.habitudes.find(h => h[0].toLowerCase() === nom.toLowerCase());
+  if (v && !(connu && connu[4])) {
+    const g = mk('button', 'lien', 'Garder en un clic');
+    g.onclick = async () => { g.disabled = true; try { await appeler('garderFrequent', r.repere); retenir(r); E.habitudes.find(h => h[0].toLowerCase() === nom.toLowerCase())[4] = 1; message(''); } catch (e) { message(erreur(e)); } dessiner(); };
+    actions.append(g);
+  }
+  if (!enCours[r.repere]) actions.append(x);
+  li.append(actions);
+  bloc.append(em, li, mk('span', 'k', E.calories && v ? nb(Math.round(v[0])) + ' kcal' : ''));
+  return bloc;
+}
+
+async function estimer(r) {
+  if (enCours[r.repere]) return;
+  enCours[r.repere] = true; delete ratees[r.repere]; dessiner();
+  const t = performance.now();
+  try {
+    let x = await appeler('estimerRepas', r.repere);
+    // Déjà en route chez Google, lancée avant une fermeture de la page : on attend son résultat, deux minutes au plus.
+    for (let n = 0; x.attendre && n < 24; n++) { await new Promise(ok => setTimeout(ok, 5000)); x = await appeler('estimerRepas', r.repere); }
+    if (x.attendre) throw new Error('L’estimation n’est pas encore finie. Reviens un peu plus tard.');
+    Object.assign(r, x); temps.estimer = performance.now() - t; retenir(r);
+  }
+  catch (e) { ratees[r.repere] = erreur(e); }
+  delete enCours[r.repere]; dessiner();
+}
+// ---- Corriger avec Gemini : il propose, la personne applique.
+let proposition = {}; // { jour, dit, reponse } : le dernier échange, pour comprendre une réponse à sa question
+function oublierProposition() { proposition = { jour: E.jour }; $('g-rep').replaceChildren(); message('', 'msgg'); }
+const enMots = a => a.type === 'supprimer' ? 'Supprimer « ' + a.avant + ' »' : a.type === 'texte' ? 'Remplacer « ' + a.avant + ' » par « ' + a.texte + ' »'
+  : a.type === 'quantite' ? 'Compter ' + nb(Math.round(a.facteur * 100)) + ' % de « ' + a.avant + ' »' : a.type === 'deplacer' ? 'Mettre « ' + a.avant + ' » dans ' + a.moment : 'Ajouter « ' + a.texte + ' » dans ' + a.moment;
+$('fg').onsubmit = async e => {
+  e.preventDefault();
+  const dit = $('g-dit').value.trim(), jour = E.jour, b = $('g-envoi');
+  if (!dit) { message('Écris ce qu’il faut corriger.', 'msgg'); return; }
+  const avant = proposition.reponse ? 'Elle : ' + proposition.dit + '\nToi : ' + proposition.reponse : '';
+  message('', 'msgg'); $('g-rep').replaceChildren(); b.disabled = true; b.textContent = 'Gemini réfléchit…';
+  try {
+    const r = await appeler('demanderCorrection', jour, dit, avant);
+    if (E.jour === jour) { proposition = { jour, dit, reponse: [r.reponse].concat(r.actions.map(enMots)).filter(Boolean).join(' ') }; $('g-dit').value = ''; montrerProposition(jour, r); }
+  } catch (x) { if (E.jour === jour) message(erreur(x), 'msgg'); }
+  b.disabled = false; b.textContent = 'Demander';
+};
+function montrerProposition(jour, r) {
+  const l = [mk('p', '', r.reponse || (r.actions.length ? 'Voici ce que je propose.' : 'Je n’ai rien trouvé à changer.'))];
+  if (r.actions.length) {
+    const ul = mk('ul'), d = mk('div', 'deux'), oui = mk('button', 'fort', 'Appliquer'), non = mk('button', 'choix', 'Ne rien changer');
+    ul.append(...r.actions.map(a => mk('li', '', enMots(a)))); d.append(non, oui); l.push(ul, d);
+    non.onclick = () => { oublierProposition(); $('g-dit').focus(); };
+    oui.onclick = async () => {
+      oui.disabled = non.disabled = true; oui.textContent = 'Un instant…'; message('', 'msgg');
+      try {
+        const repas = await appeler('appliquerCorrection', jour, r.actions);
+        if (E.jour !== jour) return;
+        E.repas = repas; assiette = null; r.actions.forEach(a => { delete ratees[a.repere]; }); oublierProposition(); dessiner();
+        $('g-rep').replaceChildren(mk('p', '', 'C’est corrigé.')); reprendre();
+      } catch (x) { message(erreur(x), 'msgg'); oui.disabled = non.disabled = false; oui.textContent = 'Appliquer'; }
+    };
+  }
+  $('g-rep').replaceChildren(...l);
+}
+
+// Repas restés sans chiffres (page fermée trop tôt) : on les reprend à l'ouverture du jour, quatre au plus.
+const reprendre = () => E.repas.filter(r => !r.valeurs && !r.detail && !ratees[r.repere]).slice(0, 4).forEach(estimer);
+
+// La photo est réduite ici (1024 px au plus, en JPEG) : l'envoi est plus rapide, et Gemini n'a pas besoin de plus.
+function reduire(fichier) {
+  return new Promise((ok, non) => {
+    const img = new Image(), url = URL.createObjectURL(fichier);
+    img.onerror = () => { URL.revokeObjectURL(url); non(new Error('Cette image ne s’ouvre pas. Essaie avec une autre photo.')); };
+    img.onload = () => {
+      const k = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const data = c.toDataURL('image/jpeg', .75);
+      ok({ data, base64: data.slice(data.indexOf(',') + 1) });
+    };
+    img.src = url;
+  });
+}
+// Un repas estimé devient une suggestion, sans attendre la prochaine ouverture.
+function retenir(r) {
+  assiette = null;
+  const nom = sansPhoto(r.texte);
+  if (r.valeurs && !E.habitudes.some(h => h[0].toLowerCase() === nom.toLowerCase())) E.habitudes.push([nom, r.detail.slice(0, 120), r.valeurs, 1, 0]);
+}
+
+$('prendre').onclick = () => $('fichier').click();
+$('fichier').onchange = async () => {
+  const f = $('fichier').files[0]; $('fichier').value = '';
+  if (!f) return;
+  try { message(''); const x = { photo: await reduire(f), nom: '', q: 1 }; panier.push(x); deposer(x); } catch (e) { message(erreur(e)); }
+};
+// La photo part tout de suite, sans attendre « Ajouter ». x.depot = son repère une fois arrivée, '' en cas d'échec.
+function deposer(x) {
+  const t = performance.now();
+  x.etat = 'Envoi de la photo…'; peindreEtat(x);
+  x.depot = appeler('deposerPhoto', x.photo.base64).then(id => { temps.photo = performance.now() - t; x.etat = 'Photo reçue'; return id; }, e => { x.etat = 'Pas encore envoyée'; return ''; }).then(id => { peindreEtat(x); return id; });
+}
+// Seul le petit texte change : la case de précision garde ce qu'on y écrit.
+function peindreEtat(x) { if (x.ou && x.ou.isConnected) x.ou.textContent = x.etat; else peindrePanier(); }
+
+// ---- Le panier : on y met plusieurs aliments, puis on les note d'un coup.
+function ajouter([nom, portion, v]) {
+  const cle = nom + portion, x = panier.find(y => y.cle === cle);
+  if (x) x.q = Math.min(9, x.q + 1); else panier.push({ cle, nom, portion, v, q: 1 });
+  message(''); $('noter').dataset.ok = ''; dessiner();
+}
+function peindrePanier() {
+  const bouton = (t, dit, f) => { const b = mk('button', '', t); b.setAttribute('aria-label', dit); b.disabled = $('noter').disabled; b.onclick = f; return b; };
+  const oter = x => { panier = panier.filter(y => y !== x); dessiner(); };
+  $('panier').hidden = !panier.length;
+  $('panier').replaceChildren(...panier.map((x, i) => {
+    const li = mk('li'), q = mk('div', 'q');
+    if (x.photo) {
+      const im = mk('img'), l = mk('label', '', 'Une précision ? (facultatif)'), c = mk('input');
+      im.src = x.photo.data; im.alt = 'Photo choisie'; c.maxLength = 200; c.autocomplete = 'off'; c.placeholder = 'Par exemple : la moitié seulement'; c.value = x.nom; c.oninput = () => { x.nom = c.value; };
+      l.append(c); q.append(bouton('×', 'Retirer la photo', () => oter(x))); x.ou = mk('p', 'detail', x.etat); const d = mk('div'); d.append(mk('p', '', 'Photo de repas'), x.ou);
+      li.append(im, d, q, l);
+      return li;
+    }
+    const d = mk('div'); d.append(mk('p', '', humeur(x.v) + ' ' + x.nom), mk('p', 'detail', x.v ? [x.portion, E.calories && nb(Math.round(x.v[0] * x.q)) + ' kcal'].filter(Boolean).join(' · ') : 'Gemini estimera les chiffres'));
+    if (x.v) q.append(bouton('−', 'Un de moins : ' + x.nom, () => { if (--x.q < 1) oter(x); else dessiner(); }), mk('b', '', x.q), bouton('+', 'Un de plus : ' + x.nom, () => { x.q = Math.min(9, x.q + 1); dessiner(); }));
+    else q.append(bouton('×', 'Retirer : ' + x.nom, () => oter(x)));
+    li.append(d, q);
+    return li;
+  }));
+  if (!$('noter').disabled) $('noter').textContent = $('noter').dataset.ok || 'Ajouter ' + (E.jour === E.aujourdhui ? 'à aujourd’hui' : 'au ' + long(E.jour));
+}
+
+// Pendant la frappe : ce qui a déjà été noté, avec ses chiffres. Rien n'est demandé à Gemini.
+const plat = t => String(t).toLowerCase().replace(/œ/g, 'oe').replace(/’/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function suggerer() {
+  const t = $('texte').value.trim(), mots = plat(t).split(/[^a-z0-9]+/).filter(m => m.length > 1), l = [];
+  $('noter').dataset.ok = ''; peindrePanier();
+  if (t.length > 1 && mots.length) {
+    const vider = () => { $('texte').value = ''; suggerer(); };
+    E.habitudes.filter(h => mots.every(m => plat(h[0]).includes(m))).slice(0, 5).forEach(h => {
+      const b = mk('button'); b.append(mk('span', '', humeur(h[2]) + ' ' + h[0]), mk('small', '', E.calories ? nb(Math.round(h[2][0])) + ' kcal' : h[1].slice(0, 40)));
+      b.onclick = () => { vider(); ajouter(h); }; l.push(b);
+    });
+    const b = mk('button', 'libre', 'Mettre de côté et ajouter autre chose'); b.onclick = () => { panier.push({ nom: t, v: null, q: 1 }); vider(); $('texte').focus(); }; l.push(b);
+  }
+  $('sugg').replaceChildren(...l);
+}
+$('texte').oninput = suggerer;
+$('vers-saisie').onclick = () => { $('t1').scrollIntoView({ block: 'start' }); $('texte').focus({ preventScroll: true }); };
+
+$('noter').onclick = async () => {
+  const texte = $('texte').value.trim(), jour = E.jour, envoi = panier.concat(texte ? [{ nom: texte, v: null, q: 1 }] : []);
+  if (!envoi.length) { message('Écris ce que tu as mangé, choisis un habituel ou ajoute une photo.'); $('texte').focus(); return; }
+  message(''); $('noter').disabled = true; $('noter').textContent = 'Un instant…'; $('texte').disabled = $('prendre').disabled = true;
+  const t = performance.now(); let notes = [];
+  try {
+    for (const x of envoi.filter(y => y.photo)) {
+      $('noter').textContent = 'Envoi de la photo…';
+      if (!await x.depot) { deposer(x); if (!await x.depot) throw new Error('La photo ne part pas. Vérifie ta connexion et réessaie.'); }
+    }
+    const ids = await Promise.all(envoi.map(x => x.depot || ''));
+    notes = await appeler('noterRepas', jour, moment, envoi.map((x, i) => ({ texte: x.nom.trim(), photo: ids[i], detail: x.v ? (x.q > 1 ? x.q + ' × ' : '') + x.portion : '', valeurs: x.v && x.v.map(y => Math.round(y * x.q * 100) / 100) })));
+    temps.noter = performance.now() - t;
+    $('texte').value = ''; $('sugg').replaceChildren(); panier = []; assiette = null;
+    if (E.jour === jour) E.repas.push(...notes);
+    $('noter').dataset.ok = notes.length > 1 ? notes.length + ' aliments notés, tu peux fermer' : 'C’est noté, tu peux fermer';
+  } catch (e) { message('Rien n’est noté. ' + erreur(e)); } // tout reste en place pour réessayer
+  $('noter').disabled = $('texte').disabled = $('prendre').disabled = false; dessiner();
+  notes.filter(r => !r.valeurs).forEach(estimer); // toutes parties tout de suite : Google les finit même si la page se ferme
+};
+
+// ---- Dans ton assiette : douze semaines, comptées dans la page par mots-clés
+let assiette = null, assietteEnCours = false, assietteRatee = '';
+const ALIMENTS = [ // nom, mots (sans accents), groupe : p protéines, v fruits et légumes, f féculents, x plaisirs
+  ['Yaourt, skyr', /yaourt|yogourt|skyr|petits?.suisses?|fromage blanc|faisselle/, 'p'], ['Œufs', /\boeufs?\b(?! en chocolat)|omelette/, 'p'], ['Poulet, dinde', /poulet|dinde|volaille|nugget/, 'p'],
+  ['Bœuf, veau, agneau', /\bboeuf|steak(?! vegetal| de soja)|bolognaise|\bveau\b|agneau/, 'p'], ['Porc, jambon, charcuterie', /\bporc\b|jambon|saucisse|saucisson|lardon|chorizo|bacon|\bpate de campagne/, 'p'],
+  ['Saumon, truite', /saumon|truite/, 'p'], ['Poisson blanc', /cabillaud|colin|merlu|lieu noir|dorade|\bsole\b|poisson pane/, 'p'], ['Thon, sardine, maquereau', /\bthon\b|sardine|maquereau/, 'p'], ['Crevettes, fruits de mer', /crevette|moules|calamar|saint.jacques/, 'p'],
+  ['Tofu, soja', /tofu|tempeh|\bsoja\b/, 'p'], ['Fromage', /fromage(?! blanc)|comte|emmental|mozzarella|\bfeta\b|chevre|camembert|raclette|parmesan|gruyere/, 'p'], ['Protéine en poudre', /\bwhey\b|shaker|proteine en poudre/, 'p'],
+  ['Noix, amandes', /\bnoix\b(?! de coco| de muscade| de saint)|amande|noisette(?!.*tartiner)|cajou|pistache|cacahuete/, 'p'],
+  ['Banane', /banane/, 'v'], ['Pomme', /\bpommes?\b(?! de terre| vapeur| noisette)/, 'v'], ['Clémentine, orange', /clementine|mandarine|\boranges?\b(?! presse)/, 'v'], ['Poire', /\bpoires?\b/, 'v'], ['Raisin', /raisin/, 'v'], ['Kiwi', /kiwi/, 'v'], ['Fruits rouges', /fraise|framboise|myrtille|mures\b|cerise/, 'v'],
+  ['Pêche, abricot, prune', /\bpeches?\b|abricot|nectarine|\bprunes?\b/, 'v'], ['Mangue, ananas', /mangue|ananas/, 'v'], ['Compote', /compote/, 'v'], ['Jus de fruits', /\bjus\b/, 'v'],
+  ['Salade verte', /salade verte|laitue|roquette|\bmache\b|mesclun/, 'v'], ['Tomates', /tomate/, 'v'], ['Carottes', /carotte/, 'v'], ['Courgette, aubergine', /courgette|aubergine|ratatouille/, 'v'], ['Brocoli, choux', /brocoli|\bchoux?\b(?! a la creme)|chou.fleur/, 'v'], ['Épinards', /epinard/, 'v'], ['Haricots verts, petits pois', /haricots? verts?|petits pois/, 'v'],
+  ['Champignons', /champignon/, 'v'], ['Avocat', /avocat|guacamole/, 'v'], ['Concombre', /concombre/, 'v'], ['Poivron', /poivron/, 'v'], ['Courge, potimarron', /potimarron|butternut|potiron|\bcourges?\b/, 'v'], ['Soupe', /soupe|veloute/, 'v'], ['Betterave', /betterave/, 'v'], ['Poireau, oignon', /poireau|oignon/, 'v'],
+  ['Pâtes', /\bpates\b|spaghetti|lasagne|ravioli|gnocchi|macaroni|tagliatelle/, 'f'], ['Riz', /\briz\b|risotto|sushi/, 'f'], ['Pain', /\bpain\b(?! au chocolat| d'epice)|baguette|tartine|toast|biscotte/, 'f'], ['Pommes de terre', /pommes? de terre|frites|puree(?! d| de )/, 'f'], ['Semoule, quinoa, boulgour', /semoule|quinoa|boulgour|couscous/, 'f'],
+  ['Avoine, céréales', /flocons|avoine|porridge|muesli|granola|cereales/, 'f'], ['Lentilles, pois chiches', /lentille|pois chiche|houmous|haricots? rouges?/, 'f'], ['Patate douce', /patates? douces?/, 'f'], ['Nouilles', /nouille|ramen/, 'f'],
+  ['Chocolat', /chocolat/, 'x'], ['Pâtisseries, viennoiseries', /croissant|pain au chocolat|gateau|\btarte\b(?! salee)|brioche|cookie|brownie|muffin|crepe|eclair/, 'x'], ['Biscuits, barres', /biscuit|\bbarres?\b/, 'x'], ['Glace', /\bglaces?\b|sorbet/, 'x'], ['Bonbons', /bonbon/, 'x'], ['Chips, apéritif', /\bchips\b|tortilla chips|cacahuetes? sale/, 'x'],
+];
+const VIANDES = [['Volaille', [2]], ['Bœuf, veau, agneau', [3]], ['Porc, charcuterie', [4]], ['Poisson', [5, 6, 7]], ['Fruits de mer', [8]], ['Œufs', [1]]];
+const CUISINES = [['Japonaise', /sushi|maki|ramen|donburi|gyoza|yakitori|katsu|udon/], ['Chinoise, vietnamienne', /bo bun|\bpho\b|\bnems?\b|cantonais|dim sum/], ['Thaïe', /pad thai|\bthai|lait de coco/], ['Indienne', /curry|naan|tikka|\bdal\b|tandoori/], ['Hawaïenne', /\bpoke\b/],
+  ['Mexicaine', /tacos|burrito|fajita|guacamole|chili|nachos/], ['Américaine', /burger|nugget|hot.?dog/], ['Italienne', /pizza|risotto|lasagne|gnocchi|ravioli|spaghetti|carbonara|bolognaise|\bpates\b/], ['Orientale, grecque', /houmous|falafel|couscous|tajine|taboule|tzatziki|kebab|semoule|chakchouka/],
+  ['Française', /gratin|quiche|raclette|fondue|blanquette|ratatouille|crepe|galette|socca|farcis|pot.au.feu|veloute/]];
+const IDEES = [ // titre, comment faire, mots, nombre de jours sur 28 à partir duquel c'est une habitude
+  ['Des lentilles ou des pois chiches', 'Une boîte rincée dans une salade, un curry ou une soupe.', /lentille|pois chiche|houmous|haricots? rouges?/, 6],
+  ['Un poisson gras', 'Saumon ou truite, ou une boîte de sardines avec du pain et une salade.', /saumon|truite|sardine|maquereau/, 4],
+  ['Un poisson blanc', 'Cabillaud ou colin au four, avec un filet de citron et d’huile d’olive.', /cabillaud|colin|merlu|lieu noir|dorade/, 3],
+  ['Des noix ou des amandes', 'Une petite poignée sur un yaourt ou une salade.', /\bnoix\b(?! de coco| de muscade)|amande|noisette|cajou/, 8],
+  ['Un chou, un brocoli, un poivron', 'Surgelés, ils cuisent en huit minutes à la vapeur.', /brocoli|\bchoux?\b|chou.fleur|poivron/, 4],
+  ['Un agrume ou un kiwi', 'Au dessert ou au petit déjeuner, surtout en hiver.', /kiwi|clementine|mandarine|\boranges?\b|pamplemousse/, 6],
+  ['Des flocons d’avoine', 'En porridge ou dans un yaourt, avec un fruit.', /flocons|avoine|porridge|muesli/, 5],
+];
+async function lireAssiette() {
+  if (assietteEnCours) return;
+  assietteEnCours = true; assietteRatee = '';
+  try { assiette = (await appeler('chargerAssiette')).map(([j, m, t]) => [j, plat(m), plat(t).replace(/\bsans [a-z]+/g, ' ')]); } catch (e) { assietteRatee = erreur(e); }
+  assietteEnCours = false;
+  if (onglet === 'nutri' && partie === 'assiette') dessiner();
+}
+function dessinerAssiette() {
+  const z = $('n-assiette'), carte = (titre, ...x) => { const c = mk('section'); c.append(mk('h2', '', titre), ...x.filter(Boolean)); return c; };
+  if (!assiette) {
+    if (!assietteRatee) { z.replaceChildren(carte('Tes aliments', mk('p', 'vide attente', 'Lecture de tes repas'))); lireAssiette(); return; }
+    const b = mk('button', 'choix', 'Réessayer'); b.onclick = () => { assietteRatee = ''; dessiner(); };
+    z.replaceChildren(carte('Tes aliments', mk('p', 'vide', assietteRatee), b)); return;
+  }
+  const jours = {}; assiette.forEach(([j, , t]) => { jours[j] = (jours[j] || '') + ' ; ' + t; });
+  const J = Object.keys(jours), pc = (a, b) => Math.round(a / b * 100) + ' %', fois = n => n + ' jour' + (n > 1 ? 's' : '');
+  if (J.length < 5) { z.replaceChildren(carte('Tes aliments', mk('p', 'vide', 'Cette partie se remplit à partir de cinq jours notés. Il y en a ' + (J.length || 'zéro') + ' pour l’instant.'))); return; }
+  const barres = (l, max) => { const u = mk('ul', 'lignes'); u.append(...l.map(([nom, n, dit, c]) => { const li = mk('li'), i = mk('i'); i.style.width = Math.max(1, n / max * 100) + '%'; i.style.setProperty('--c', 'var(--' + c + ')'); const w = mk('span'); w.append(i); li.append(mk('span', '', nom), w, mk('span', '', dit)); return li; })); return u; };
+  const C = { p: 'prot', v: 'fruit', f: 'fec', x: 'gluc' };
+  const A = ALIMENTS.map(([nom, re, g]) => [nom, J.filter(j => re.test(jours[j])).length, g]).filter(a => a[1]).sort((a, b) => b[1] - a[1]), rares = A.slice(14).filter(a => a[1] <= 3), pas = mk('ul', 'pastilles');
+  pas.append(...rares.map(a => mk('li', '', a[0] + ' · ' + a[1])));
+
+  // Un repas principal = tout ce qui est noté au même moment, midi ou soir
+  const R = {}; assiette.forEach(([j, m, t]) => { const s = /^(dejeuner|midi)/.test(m) ? 'm' : /^(diner|soir)/.test(m) ? 's' : ''; if (s) R[j + s] = (R[j + s] || '') + ' ; ' + t; });
+  const P = Object.values(R), dans = (t, l) => l.some(i => ALIMENTS[i][1].test(t));
+  const V = VIANDES.map(([nom, l]) => [nom, P.filter(t => dans(t, l)).length]).concat([['Ni viande ni poisson', P.filter(t => !dans(t, [2, 3, 4, 5, 6, 7, 8])).length]]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const K = {}; P.forEach(t => { const c = CUISINES.find(x => x[1].test(t)); if (c) K[c[0]] = (K[c[0]] || 0) + 1; });
+  const M = Object.entries(K).sort((a, b) => b[1] - a[1]);
+  const debut = plus(E.aujourdhui, -28), J28 = J.filter(j => j > debut), I = IDEES.map(x => [x, J28.filter(j => x[2].test(jours[j])).length]), ol = mk('ul', 'idees'), deja = I.filter(([x, n]) => n >= x[3]);
+  ol.append(...I.filter(([x, n]) => n < x[3]).slice(0, 4).map(([x, n]) => { const li = mk('li'), t = mk('p', 't', x[0]); t.append(mk('small', '', n ? fois(n) + ' sur 28' : 'pas encore')); li.append(t, mk('p', 'detail', x[1])); return li; }));
+  z.replaceChildren(
+    carte('Tes aliments', mk('p', 'note', 'Ce qui revient le plus, en part de tes ' + J.length + ' jours notés depuis douze semaines.'), barres(A.slice(0, 14).map(a => [a[0], a[1], pc(a[1], J.length), C[a[2]]]), A.length ? A[0][1] : 1), rares.length && mk('h3', '', 'De temps en temps'), rares.length && pas),
+    ...(P.length ? [carte('Viande, poisson, œufs', mk('p', 'note', 'Part de tes ' + P.length + ' repas du midi et du soir. Un repas peut compter deux fois.'), barres(V.map(x => [x[0], x[1], pc(x[1], P.length), 'prot']), V[0][1]))] : []),
+    ...(M.length ? [carte('Cuisines du monde', mk('p', 'note', 'Nombre de repas dont la cuisine se reconnaît à ses mots.'), barres(M.map(x => [x[0], x[1], String(x[1]), 'gluc']), M[0][1]))] : []),
+    carte('À ajouter, sans rien retirer', mk('p', 'note', 'Des idées pour varier, si elles te font envie et te conviennent.'), ol, deja.length && mk('p', 'detail', 'Déjà dans tes habitudes : ' + deja.map(([x]) => x[0][0].toLowerCase() + x[0].slice(1)).join(', ') + '.')));
+}
+
+// ---- Les deux formulaires du jour : s = séance, m = mesures
+const F = { s: { form: 'fs', bouton: 'gs', texte: 'Enregistrer la séance', ok: 'Séance enregistrée' }, m: { form: 'fm', bouton: 'gm', texte: 'Enregistrer les mesures', ok: 'Mesures enregistrées' }, c: { form: 'fc', bouton: 'gc', texte: 'Enregistrer', ok: 'C’est noté' } };
+function toucher(f) { F[f].modifie = true; $(F[f].bouton).textContent = F[f].texte; }
+function remplir(f) {
+  const v = E.journee;
+  if (f === 's') {
+    const choix = ['', ...new Set([...E.seances, v.seance].filter(Boolean))];
+    $('j-seance').replaceChildren(...choix.map(x => { const o = mk('option', '', x || 'Pas de séance'); o.value = x; return o; }));
+    $('j-seance').value = v.seance; $('j-duree').value = v.duree;
+    $('exos').replaceChildren(); E.exercices.filter(x => x[0] === E.jour).forEach(ajouterExo);
+  } else if (f === 'c') {
+    const l = E.cycle && E.cycle.jours.find(x => x[0] === E.jour) || [E.jour, '', '', '', '', ''];
+    saisie = { flux: l[1], douleur: l[2], humeur: l[3], energie: l[4] }; $('y-note').value = l[5];
+  } else {
+    $('j-pas').value = v.pas; $('j-sommeil').value = v.sommeil === '' ? '' : enHeures(v.sommeil).replace(/ /g, '');
+    CORPS.forEach(k => { $('j-' + k).value = String(v[k]).replace('.', ','); });
+  }
+  F[f].modifie = false; $(F[f].bouton).textContent = F[f].texte; message('', 'msg' + f);
+}
+// « 7h30 », « 7:30 », « 7,5 » et « 7 » sont compris.
+function lireNombre(c, sorte) {
+  const t = c.value.trim().replace(/[\s\u202f\u00a0]/g, '').replace(',', '.');
+  if (!t) return null;
+  if (sorte === 'entier' && /^\d{1,3}(\.\d{3})+$/.test(t)) return +t.replace(/\./g, ''); // « 10.000 » pas
+  const h = sorte === 'heures' && t.match(/^(\d{1,2})[h:](\d{0,2})$/i), n = h ? +h[1] + (+h[2] || 0) / 60 : /^\d+(\.\d+)?$/.test(t) ? +t : NaN;
+  if (isNaN(n) || (h && +h[2] > 59)) { c.focus(); throw new Error(document.querySelector('label[for=' + c.id + ']').textContent + ' : je ne comprends pas « ' + c.value + ' ».'); }
+  return n;
+}
+async function garder(f) {
+  const b = $(F[f].bouton), jour = E.jour;
+  try {
+    let envoi;
+    if (f === 's') {
+      const exos = [...$('exos').children].map(d => { const c = k => d.querySelector('[data-x=' + k + ']'); return { nom: c('nom').value.trim(), series: lireNombre(c('series')), reps: lireNombre(c('reps')), charge: lireNombre(c('charge')) }; })
+        .filter(x => x.nom || x.series || x.reps || x.charge);
+      if (exos.some(x => !x.nom)) throw new Error('Il manque le nom d’un exercice.');
+      if (exos.length && !$('j-seance').value) $('j-seance').value = E.seances[0] || '';
+      envoi = ['noterSeance', jour, $('j-seance').value, lireNombre($('j-duree')), exos];
+    } else if (f === 'c') envoi = ['noterCycle', jour, Object.assign({}, saisie, { note: $('y-note').value })];
+    else {
+      const v = {};
+      [['sommeil', 'heures'], ['pas', 'entier']].concat(CORPS.map(k => [k, ''])).filter(([k]) => suit(k)).forEach(([k, sorte]) => { v[k] = lireNombre($('j-' + k), sorte); });
+      envoi = ['noterJournee', jour, v];
+    }
+    message('', 'msg' + f); b.disabled = true; b.textContent = 'Un instant…';
+    const r = await appeler(...envoi);
+    if (f === 's') { E.journee = r.journee; E.exercices = r.exercices; } else if (f === 'c') E.cycle.jours = r; else E.journee = r;
+    remplir(f); dessiner(); b.textContent = F[f].ok;
+    return true;
+  } catch (e) { b.textContent = F[f].texte; message(erreur(e), 'msg' + f); return false; }
+  finally { b.disabled = false; }
+}
+['s', 'm', 'c'].forEach(f => { $(F[f].form).oninput = () => toucher(f); $(F[f].form).onsubmit = e => { e.preventDefault(); garder(f); }; });
+const remplirTout = () => { remplir('s'); remplir('m'); remplir('c'); };
+
+let demande = 0;
+async function aller(n) { await allerAu(plus(E.jour, n)); }
+async function allerAu(jour) {
+  // Ce qui est écrit n'est jamais perdu en changeant de jour : on l'enregistre d'abord.
+  for (const f of ['s', 'm', 'c']) {
+    if ($(F[f].bouton).disabled) { $('cal').value = E.jour; return; }
+    if (F[f].modifie && !await garder(f)) { if (f !== 's') partieCorps = f === 'c' ? 'cycle' : 'mesures'; montrer(f === 's' ? 'entr' : 'corps'); return; }
+  }
+  const moi = ++demande, t = performance.now();
+  $('avant').disabled = $('apres').disabled = $('noter').disabled = true;
+  $('jour').textContent = joli(jour) + '…'; message('', 'msgjour');
+  try { const d = await appeler('chargerJour', jour); if (moi === demande) { E = d; $('noter').dataset.ok = ''; temps.jour = performance.now() - t; message(''); remplirTout(); } }
+  catch (e) { message(erreur(e), 'msgjour'); }
+  $('avant').disabled = $('noter').disabled = false;
+  dessiner(); suggerer(); reprendre();
+}
+$('avant').onclick = () => aller(-1);
+$('apres').onclick = () => aller(1);
+$('cal').onclick = () => { try { $('cal').showPicker(); } catch (e) { /* le téléphone l'ouvre tout seul */ } };
+$('cal').onchange = () => { const j = $('cal').value; if (j && j <= E.aujourdhui && j !== E.jour) allerAu(j); else $('cal').value = E.jour; };
+
+// ---- Ouverture : le code vient de l'adresse, sinon du téléphone, sinon on le demande.
+// À distance, on garde « numéro/code », la fin du lien.
+const memoire = {
+  lire() { try { return localStorage.getItem('carnet-code') || ''; } catch (e) { return ''; } }, // certains navigateurs refusent
+  garder(c) { try { localStorage.setItem('carnet-code', c); } catch (e) {} },
+};
+function ouvrir(d) {
+  E = d; $('porte').hidden = true; $('carnet').hidden = false; dessiner(); remplirTout(); reprendre();
+  // Ensuite, sans bloquer la page : les bannières des autres onglets, puis le journal du jour.
+  if (DISTANT) lireJournal(); // le décor est déjà dans decor.css
+  else appeler('chargerDecor').then(css => { const s = mk('style'); s.textContent = css; document.head.append(s); }, () => {}).then(lireJournal);
+}
+function porte(t) { $('porte').hidden = false; $('carnet').hidden = true; message(t, 'msg0'); }
+async function entrer(c) {
+  CODE = c; $('entrer').disabled = true; $('entrer').textContent = 'Un instant…';
+  try { const d = await appeler('chargerJour', ''); memoire.garder(DISTANT ? SCRIPT + '/' + c : c); ouvrir(d); }
+  catch (e) { porte(erreur(e)); }
+  $('entrer').disabled = false; $('entrer').textContent = 'Ouvrir mon carnet';
+}
+$('ouvrir').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim();
+  if (DISTANT && lien(c)) { entrer(lien(c)); return; }
+  if (!c || (DISTANT && !SCRIPT)) message(DISTANT ? 'Colle ici le lien complet qu’on t’a envoyé.' : 'Écris ton code.', 'msg0'); else entrer(c); };
+// Lit « …#numéro/code » ou « numéro/code » : garde le numéro, renvoie le code.
+function lien(t) { const m = String(t).match(/(?:^|#)([\w-]{20,})\/([a-z0-9-]{12,20})$/i); if (m) SCRIPT = m[1]; return m ? m[2] : ''; }
+
+$('date').textContent = joli(enJour(new Date()));
+if (DISTANT) {
+  porte(''); const c = lien(location.hash) || lien(memoire.lire());
+  if (c) { $('code').value = c; entrer(c); } else { document.querySelector('label[for=code]').textContent = 'Lien complet du carnet'; $('code').placeholder = ''; }
+  window.onhashchange = () => location.reload();
+} else if (DEPART && DEPART.repas) { CODE = DEPART.code; ouvrir(DEPART); }
+else {
+  porte(DEPART ? DEPART.erreur : 'Cette page s’ouvre depuis son lien Google (…/exec).');
+  if (DEPART && DEPART.demander && !DEPART.erreur && memoire.lire()) { $('code').value = memoire.lire(); entrer(memoire.lire()); }
+}
+</script>
+</body>
+</html>

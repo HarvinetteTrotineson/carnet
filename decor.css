@@ -1,0 +1,18 @@
+@font-face{font-family:'Young Serif';font-display:swap;src:url(titres.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:swap;src:url(texte.woff2) format('woff2')}
+:root{--scene:url(sc.webp);
+--marcel:url(mm.webp);
+--papier:url(pa.webp);
+--scene-auj:url(sc-auj.webp);
+--scene-entr:url(sc-entr.webp);
+--scene-corps:url(sc-corps.webp);
+--scene-bilans:url(sc-bilans.webp);
+--scene-lire:url(sc-lire.webp);
+--marcel-auj:url(mm-auj.webp);
+--marcel-entr:url(mm-entr.webp);
+--marcel-corps:url(mm-corps.webp);
+--marcel-bilans:url(mm-bilans.webp);
+--marcel-lire:url(mm-lire.webp);
+--av-A:url(av-A.webp);
+--av-B:url(av-B.webp);
+--av-C:url(av-C.webp)}
