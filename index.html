@@ -144,6 +144,7 @@ blockquote{margin:0;padding-left:.9rem;border-left:3px double var(--rubrique);fo
 .corps figure{margin:0;text-align:center}.corps svg{display:block;width:100%;height:auto}.corps figcaption{margin-top:.4rem;font:400 .95rem var(--titres)}
 .corps .sk{fill:#f1e5c6}.corps :is(.co,.fb,.ln){fill:none;stroke:var(--cc-encre);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .corps .co{stroke-width:.6}.corps .fb{stroke-width:.16;opacity:.62}.corps .fb.g{stroke-width:.3;opacity:.72}.corps .ln{stroke-width:.28;opacity:.85}
+.bu .t{fill:var(--f,#f1e5c6)}.bu .l{fill:none;stroke:#43291a;stroke-width:.42;stroke-linecap:round}.an-fig .bu{pointer-events:none}.an-fig .bu :is(.t,.fb){display:none}
 .corps .te{pointer-events:none;fill:none;stroke:var(--cc-encre);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .corps .te .w{fill:#f1e5c6;stroke-width:5}.corps .te .wf{fill:#f1e5c6;stroke:none}.corps .te .l{stroke-width:5}.corps .te .hf{fill:#fbf6e6;stroke:none}.corps .te .w2{fill:#faf3df;stroke-width:1.5}
 .corps .te .h{fill:#fbf6e6;stroke-width:2.6}.corps .te .f{stroke-width:1.7;opacity:.75}.corps .te .g{stroke-width:4.5}.corps .te .v{fill:#d59a82;stroke-width:2.2}.corps .te .n{fill:var(--cc-encre);stroke:none}.corps .te .b{fill:#8c7353;stroke-width:5}.corps .te .b2{fill:#5f4530;stroke-width:3}.corps .te .c{stroke-width:2;opacity:.7}
@@ -1524,7 +1525,13 @@ const SILHOUETTE = (() => {
   };
   // Le bord intérieur dépasse un peu l'axe du corps pour que les deux moitiés se rejoignent sans trait
   const SILF = SIL.map(fem); Object.values(Z).forEach(l => l.forEach(z => { for (let i = 1; i < z.length; i++) z[i] = fem(z[i]); })); Object.keys(LN).forEach(k => { LN[k] = LN[k].map(femD); });
-  LN.F.push('M2.2 60.6Q4.6 65.4 9.6 65Q14.8 64.2 16.8 58.4'); // galbe de la poitrine
+// Poitrine, une moitié (l'autre est le miroir) : volume, contour, tailles gravées
+  const BUSTE = {
+    t: 'M5 50Q1.6 56 1.7 60.4Q2.2 67.6 9.8 67.8Q17.2 67.4 17.7 59.6Q17.8 54 15.4 48Z',
+    l: 'M2.6 55.6Q1.5 58.4 1.7 60.8Q2.4 67.6 9.8 67.8Q17.2 67.4 17.7 59.6Q17.8 55.4 16.4 51',
+    o: 'M2.4 62.2Q4.2 66.9 9.8 67Q15.6 66.8 17.2 61.2M3 62.6Q4.8 66 9.8 66.2Q14.8 66 16.6 61.4M3.8 62.8Q5.6 65.2 9.8 65.4Q14 65.2 16 61.2M5 63Q6.8 64.4 9.9 64.6Q13.2 64.4 15.3 61.2',
+    f: 'M6.6 62.6Q8.2 63.7 10 63.7Q12.6 63.6 14.5 61M8.4 62.2Q10.4 62.9 13.4 60.8M16.6 53.4Q17.4 57 16.5 60.4M15.8 53Q16.6 56.6 15.8 59.8M15 53.4Q15.7 56.4 15 59M2.8 57.4Q2.2 59.4 2.6 61.4M3.6 57.4Q3 59.4 3.5 61.6',
+  };
   const silD = curve(SILF, 0.16, true) + 'L-0.4 106.5L-0.4 19Z';
   const FLIP = { transform: 'scale(-1 1)' };
   const deux = (make) => [sv('g', {}, ...make()), sv('g', FLIP, ...make())];
@@ -1583,6 +1590,7 @@ const SILHOUETTE = (() => {
       ['c', 'M76 78C74 56 88 44 104 46C120 48 126 62 122 76C118 90 102 94 92 86C84 78 88 64 100 63C108 63 112 70 108 76M72 66C76 48 92 40 108 41M80 92C92 101 112 100 124 88'],
     ],
   };
+  const buste = () => sv('g', { class: 'bu' }, ...deux(() => [pen(BUSTE.t, 't'), pen(BUSTE.f, 'fb'), pen(BUSTE.o, 'fb g'), pen(BUSTE.l, 'l')]));
   const tete = (s) => sv('g', { class: 'te', transform: 'translate(-10.5 1.4) scale(.105)', 'aria-hidden': 'true' }, ...TETE[s].map(([c, d]) => pen(d, c)));
   const figure = (s) => {
     const by = d3.group(Z[s], (z) => z[0]);
@@ -1597,12 +1605,13 @@ const SILHOUETTE = (() => {
       m.dataset.mu = mu;
       g.append(m);
     });
+    if (s === 'F') { const p = g.querySelector('[data-mu="Pectoraux"]'); p.append(buste()); g.append(p); }
     svg.append(g, ...deux(() => [pen(curve(SILF, 0.16, true), 'co'), ...LN[s].map((d) => pen(d, 'ln'))]), tete(s));
     const fig = mk('figure');
     fig.append(svg, mk('figcaption', '', s === 'F' ? 'Fig. 1. Face' : 'Fig. 2. Dos'));
     return fig;
   };
-  return { figure, gravure: { SIL, LN, fem, curve, pen, fibres, tete } }; // gravure : ce que la carte Anatomie réutilise
+  return { figure, gravure: { SIL, LN, fem, curve, pen, fibres, tete, buste } }; // gravure : ce que la carte Anatomie réutilise
 })();
 
 // Le muscle principal d'un exercice, puis ceux qui aident, d'après son nom. La première règle qui convient gagne.
@@ -2136,6 +2145,7 @@ const ANATOMIE = (() => {
         if (moi) { el.dataset.z = k; el.dataset.g = g; }
         corps.append(cote([el, ...GR.fibres(FF(f), a)], m));
       }));
+      if (s === 'F' && !solo) corps.append(GR.buste());
       svg.append(corps, ...deux(() => [GR.pen(co, 'co'), ...GR.LN[s].filter((d) => (bras || parseFloat(d.slice(1)) < 30) && (!solo || parseFloat(d.slice(1)) > 30)).map((d) => GR.pen(d, 'ln'))]));
       if (cou) svg.append(GR.tete(s));
       const w = mk('div', 'an-sv');
