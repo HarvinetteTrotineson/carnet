@@ -144,9 +144,10 @@ blockquote{margin:0;padding-left:.9rem;border-left:3px double var(--rubrique);fo
 .corps figure{margin:0;text-align:center}.corps svg{display:block;width:100%;height:auto}.corps figcaption{margin-top:.4rem;font:400 .95rem var(--titres)}
 .corps .sk{fill:#f1e5c6}.corps :is(.co,.fb,.ln){fill:none;stroke:var(--cc-encre);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .corps .co{stroke-width:.6}.corps .fb{stroke-width:.16;opacity:.62}.corps .fb.g{stroke-width:.3;opacity:.72}.corps .ln{stroke-width:.28;opacity:.85}
+.bu .t{fill:#f0dca6}.bu .c{fill:none;stroke:#43291a;stroke-width:.3}.corps .bu .fb:not(.g){stroke-width:.13;opacity:.5}.bu .l{fill:none;stroke:#43291a;stroke-width:.42;stroke-linecap:round}.an-fig .bu{pointer-events:none}.an-fig .bu :is(.t,.fb,.c){display:none}
 .corps .te{pointer-events:none;fill:none;stroke:var(--cc-encre);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .corps .te .w{fill:#f1e5c6;stroke-width:5}.corps .te .wf{fill:#f1e5c6;stroke:none}.corps .te .l{stroke-width:5}.corps .te .hf{fill:#fbf6e6;stroke:none}.corps .te .w2{fill:#faf3df;stroke-width:1.5}
-.corps .te .h{fill:#fbf6e6;stroke-width:2.6}.corps .te .f{stroke-width:1.7;opacity:.75}.corps .te .g{stroke-width:4.5}.corps .te .n{fill:var(--cc-encre);stroke:none}.corps .te .b{fill:#8c7353;stroke-width:5}.corps .te .b2{fill:#5f4530;stroke-width:3}.corps .te .c{stroke-width:2;opacity:.7}
+.corps .te .h{fill:#fbf6e6;stroke-width:2.6}.corps .te .f{stroke-width:1.7;opacity:.75}.corps .te .g{stroke-width:4.5}.corps .te .v{fill:#d59a82;stroke-width:2.2}.corps .te .n{fill:var(--cc-encre);stroke:none}.corps .te .b{fill:#8c7353;stroke-width:5}.corps .te .b2{fill:#5f4530;stroke-width:3}.corps .te .c{stroke-width:2;opacity:.7}
 .corps .m{cursor:pointer;outline:none}.corps .m .b{fill:var(--f,#f1e5c6);stroke:var(--cc-encre);stroke-width:.42;stroke-linejoin:round}.corps .m:is(.sel,:focus-visible) .b{stroke-width:1.3}
 .leg{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:.6rem 0 .8rem;color:var(--ink2);font-size:.875rem}.leg i{width:9rem;height:.55rem;border-radius:99px;background:linear-gradient(90deg,#f1dfbd,#e79a6b,#c4452f)}
 #m-detail h3{margin-top:0}#m-inconnus{margin:.8rem 0 0;font-size:.9375rem}
@@ -1452,7 +1453,7 @@ function progres(l) {
   return { pts, record, nouveau: pts.length > 1 && record === pts[pts.length - 1], quoi: charge ? 'Charge' : 'Répétitions', dire: charge ? x => nb(x) + ' kg' : x => nb(x) + (x > 1 ? ' répétitions' : ' répétition') };
 }
 
-// Carte du corps : dessin repris tel quel du carnet d'origine (carte.js), avec le peu de d3 dont il a besoin.
+// Carte du corps : dessin repris du carnet d'origine (carte.js), en version féminine, avec le peu de d3 dont il a besoin.
 const SILHOUETTE = (() => {
   const d3 = { sum: (l, f = x => x) => l.reduce((a, x, i) => a + f(x, i), 0), max: (l, f = x => x) => Math.max(...l.map(f)), range: (a, b, p) => Array.from({ length: Math.ceil((b - a) / p - 1e-9) }, (_, i) => a + i * p),
     extent: (l, f = x => x) => { const v = l.map(f); return v.length ? [Math.min(...v), Math.max(...v)] : [0, 0]; }, group: (l, f) => { const m = new Map(); l.forEach(x => { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return m; } };
@@ -1463,6 +1464,7 @@ const SILHOUETTE = (() => {
     ['Cou',[.5,26],[4.6,26],[5,32],[3.4,37],[.5,39]],
     ['Trapèzes',[5.2,31],[8,35.6],[15,38],[20,39.6],[11,40.8],[4.4,39]],
     ['Pectoraux',[.5,43],[7,41.6],[14.6,42.2],[19,46],[20.3,53],[17.4,60.4],[10,63.6],[2.6,62.4],[.5,59]],
+    ['Pectoraux',[20.8,62.4],[21.6,66],[17,69.4],[14.2,68.6],[16.6,65]],['Pectoraux',[20.6,67.4],[20,71.4],[16.2,74],[13.6,73.2],[16.4,70.2]],['Pectoraux',[19.4,72.6],[18.4,76.6],[15.4,78.8],[13,77.8],[15.8,75]],
     ['Épaules (avant)',[15.2,41.2],[20,39.6],[23.2,44],[24.2,52],[22.6,60],[20.8,54],[19.4,46.4]],
     ['Épaules (latéral)',[20.6,38.6],[26,41],[30.4,51],[30,62],[26.6,63.4],[23.6,60.8],[25,52],[24,44]],
     ['Biceps',[21.4,58.5],[24,62],[27.4,64.8],[30.2,70],[31.4,76.6],[28.4,77.4],[25.6,72],[22.4,65]],
@@ -1474,10 +1476,11 @@ const SILHOUETTE = (() => {
     ['Abdos',[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]],
     ['Abducteurs',[16.8,98],[21.4,100],[23,112],[20,119],[17.8,109]],
     ['Adducteurs',[1.2,107],[6,107],[8,118],[7.4,128],[4,138],[1,122]],
-    ['Quadriceps',[7.2,106],[13.6,101],[16.4,111],[15.6,126],[12,141.6],[9.4,130],[8.8,116]],
-    ['Quadriceps',[17.3,111],[20,120],[23,120],[20.4,139],[14.6,145.4],[14,139],[16.8,125]],
-    ['Quadriceps',[8.3,127.6],[10.2,137],[11.4,144],[8.2,147.4],[3.6,146],[3.6,138.6],[6.8,133]],
-    ['Mollets',[13,152],[18,151],[18,166],[13.8,178],[12.4,166]],['Mollets',[3.6,152],[7.8,153],[8.8,164],[8,177],[3.6,168]]],
+    ['Quadriceps',[13.4,109],[16.2,104],[17,113],[15.8,126],[13.2,142],[10.8,136],[9.6,123],[10.8,115]],
+    ['Quadriceps',[17.5,110],[20.4,117],[23,120],[20.6,138],[16.8,145.8],[14,145.2],[14.4,138],[16.8,125]],
+    ['Quadriceps',[8.4,127],[10.2,137],[12,144],[9,147.8],[5.8,147],[6.4,139],[7.4,132]],
+    ['Quadriceps',[15,99.8],[16.6,101.6],[12.8,109],[9.4,118.6],[7.4,130],[5,145],[3.8,144],[5.4,129],[7.4,117],[11,107.4]],
+    ['Mollets',[3.6,152],[7.4,153],[8.2,162],[7.2,173],[4.6,168]],['Mollets',[9.2,153],[12.4,153.8],[13,163],[11.4,176],[9.8,186],[8.8,184],[9.8,170],[9,161]],['Mollets',[13.4,152.6],[17.4,151.4],[17.8,162],[15.2,174],[12.8,183],[12.4,176],[14,164]]],
   B: [
     ['Cou',[.4,23.6],[5,24],[5.4,30.6],[.4,31]],
     ['Trapèzes',[.4,31.8],[5.2,31.4],[8,35.6],[15,37.8],[21,40.4],[13,43.6],[.4,45]],
@@ -1499,12 +1502,31 @@ const SILHOUETTE = (() => {
   // Traits de plume hors muscles, un côté (l'autre est le miroir)
   const LN = {
     F: [
-      'M1 40.8Q9 39.6 16 41M1.4 41.7Q8 40.7 13 41.4', 'M7.6 149.4a3 3.2 0 1 0 5.4-1.4M8.6 146.8Q10.6 145.4 12.8 147M8.8 152.6L9.6 160M11 153V163',
-      'M38.4 104.6L39.3 112M40 104.4L41.2 114.6M41.4 104.6L43 113.4M40.5 119L40.3 113.6M42.3 119L41.9 113.8', 'M9.4 179L9.2 189M10.6 179L11 190M9.6 198V194.6M11 198.6V194.8M12.4 198.6L12 194.8M13.8 198.2L13 194.8'],
+      'M1 40.8Q9 39.6 16 41M1.4 41.7Q8 40.7 13 41.4', 'M7.6 149.4a3 3.2 0 1 0 5.4-1.4M8.6 146.8Q10.6 145.4 12.8 147M8.8 152.6L9.6 160M11 153L11 163',
+      'M38.4 104.6L39.3 112M40 104.4L41.2 114.6M41.4 104.6L43 113.4M40.5 119L40.3 113.6M42.3 119L41.9 113.8', 'M9.4 179L9.2 189M10.6 179L11 190M9.6 198L9.6 194.6M11 198.6L11 194.8M12.4 198.6L12 194.8M13.8 198.2L13 194.8'],
     B: ['M4.6 150Q10 151.4 16 149.6', 'M38.4 104.6L39.3 112M40 104.4L41.2 114.6M41.4 104.6L43 113.4M40.5 119L40.3 113.6M42.3 119L41.9 113.8', 'M8.2 191Q10 194.6 13 191.4M9 197Q11 195.6 14 196.6'],
   };
   // Sens des fibres quand ce n'est pas la longueur du muscle
   const SENS = { F: { Pectoraux: -14, Abdos: 90 }, B: { 'Dos (épaisseur)': 32, Fessiers: 32, 'Trapèzes': -8, 'Coiffe des rotateurs': -22, 'Dos (largeur)': -62 } };
+  // Silhouette féminine : à chaque hauteur, les bords du dessin d'origine (tronc, bras, jambe) sont amenés sur de nouveaux bords.
+  // Tout passe par là, contour, muscles et traits : les zones restent les mêmes, à leur place. Listes : [hauteur, bord].
+  const entre = (T, y) => { const i = T.findIndex(t => t[0] >= y); if (i <= 0) return T[i ? T.length - 1 : 0][1]; const [a, u] = T[i - 1], [b, v] = T[i]; return u + (v - u) * (y - a) / (b - a); };
+  const bord = (a, b) => SIL.slice(SIL.findIndex(p => p[1] === a), SIL.findIndex(p => p[1] === b) + 1).map(([x, y]) => [y, x]);
+  const HAUT = [[19, .7], [32, .73], [36, .76], [38.6, .785], [39.8, .81], [43, .82], [50, .832], [57, .83]]; // tête et buste : simple facteur
+  const TRONC = [bord(57, 197), [[57, 16.9], [63, 16.7], [71, 15.1], [78, 13.6], [84, 13.6], [90, 15.1], [97, 17.7], [104, 19.6], [111, 20.3], [118, 20], [124, 19.1], [136, 16.1], [146, 13.4], [153, 13.6], [161, 13.9], [172, 12], [182, 10.3], [188, 10.2], [193, 12], [197, 12.9]]];
+  const BRAS = [[bord(58, 115), [[57, 24.2], [66, 26], [73, 28], [81, 30.4], [89, 32.2], [98, 33.9], [103, 35], [109, 36.2], [115, 36.2]]],
+    [bord(115.4, 57).reverse(), [[57, 16.9], [61.6, 18.7], [69, 20.9], [77, 23.4], [84, 25.7], [92, 28.4], [99, 30.8], [104, 31.6], [111, 31.2], [115.4, 32.2]]]];
+  const JAMBE = [bord(198, 106.5).reverse(), [[106.5, 0], [112, .5], [124, 1.3], [136, 2.9], [146, 4.7], [154, 4.4], [162, 4.3], [173, 5.4], [184, 6.4], [192, 5.9], [198, 6.4]]];
+  const fem = ([x, y]) => {
+    const r = v => [Math.round(v * 100) / 100, y], de = (a, b, c, d) => c + (x - a) * (d - c) / (b - a);
+    if (y <= 57) return r(x * entre(HAUT, y));
+    const t = entre(TRONC[0], y), T = entre(TRONC[1], y), i = entre(BRAS[1][0], y);
+    if (y < 120 && x > (t + i) / 2) return r(de(i, entre(BRAS[0][0], y), entre(BRAS[1][1], y), entre(BRAS[0][1], y)));
+    if (y <= 106.5) return r(x * T / t);
+    const l = entre(JAMBE[0], y), L = entre(JAMBE[1], y);
+    return r(x < l ? x * L / l : de(l, t, L, T));
+  };
+  const femD = d => d.replace(/([MLQ])([^A-Za-z]*)/g, (m, c, r) => c + r.trim().split(' ').map(Number).reduce((l, v, k, t) => k % 2 ? l : l.concat(fem([v, t[k + 1]])), []).join(' '));
   // Courbe lisse passant par les points
   const curve = (P, u, ouvert) => {
     const n = P.length, q = (i) => P[ouvert ? Math.max(0, Math.min(n - 1, i)) : (i + n) % n], f = (v) => Math.round(v * 100) / 100;
@@ -1516,7 +1538,14 @@ const SILHOUETTE = (() => {
     return ouvert ? s : s + 'Z';
   };
   // Le bord intérieur dépasse un peu l'axe du corps pour que les deux moitiés se rejoignent sans trait
-  const silD = curve(SIL, 0.16, true) + 'L-0.4 106.5L-0.4 19Z';
+  const SILF = SIL.map(fem); Object.values(Z).forEach(l => l.forEach(z => { for (let i = 1; i < z.length; i++) z[i] = fem(z[i]); })); Object.keys(LN).forEach(k => { LN[k] = LN[k].map(femD); });
+// Glande mammaire posée sur le pectoral, une moitié (l'autre est le miroir) : contour qui remonte vers l'aisselle, lobules, ombre
+  const SEIN = [[14.6, 49], [16.5, 53], [16.8, 58], [15.6, 62.6], [12.7, 65.4], [9.2, 66.2], [5.6, 65.2], [3, 62.4], [2.2, 58.9], [3, 55.1], [6.2, 51.7], [10.6, 49.5]], BUSTE = { t: curve(SEIN, .16),
+    l: 'M2.6 56Q2 58.4 2.3 60.2Q3.2 66.2 9.2 66.2Q15.8 66 16.8 58Q16.8 54.6 15.8 51.4', o: 'M3.4 61.8Q5.2 65.4 9.2 65.6Q13.6 65.4 15.9 60.6M4.4 62.6Q6.2 64.9 9.3 65Q13 64.8 15.2 61.2M5.8 63.4Q7.4 64.4 9.4 64.4Q12.2 64.2 14.3 61.8' };
+  BUSTE.f = [[.17, 3], [.46, 8], [.76, 13]].flatMap(([k, n]) => d3.range(0, n, 1).map(i => {
+    const u = ((i + k * 3 + .22 * Math.sin(i * 5 + k * 9)) / n % 1) * 12, a = SEIN[Math.floor(u)], b = SEIN[(Math.floor(u) + 1) % 12], v = u % 1, q = k * (1 + .07 * Math.sin(i * 7.3)), X = 9.5 + (a[0] + (b[0] - a[0]) * v - 9.5) * q, Y = 58.7 + (a[1] + (b[1] - a[1]) * v - 58.7) * q;
+    return curve(d3.range(0, 7, 1).map(m => { const r = 1.12 + .2 * Math.sin(m * 2.6 + i * 3.1 + k * 20), w = m * .8976; return [+(X + r * Math.cos(w)).toFixed(2), +(Y + r * Math.sin(w)).toFixed(2)]; }), .2); })).join('');
+  const silD = curve(SILF, 0.16, true) + 'L-0.4 106.5L-0.4 19Z';
   const FLIP = { transform: 'scale(-1 1)' };
   const deux = (make) => [sv('g', {}, ...make()), sv('g', FLIP, ...make())];
   const pen = (d, c) => sv('path', { d, class: c });
@@ -1546,57 +1575,36 @@ const SILHOUETTE = (() => {
     }
     return [pen(fin.join(''), 'fb'), pen(gras.join(''), 'fb g')];
   };
-  // Tête du coach, version réaliste gravée (pas de muscles du visage)
+  // Tête gravée, cheveux relevés en chignon (pas de muscles du visage)
   const TETE = {
     F: [
-      ['w', 'M27 118C21 112 12 118 14 134C16 150 22 164 30 163ZM173 118C179 112 188 118 186 134C184 150 178 164 170 163Z'],
-      ['w', 'M28 84C25 112 26 140 30 166C33 192 44 216 62 236C76 251 88 258 100 258C112 258 124 251 138 236C156 216 167 192 170 166C174 140 175 112 172 84Z'],
-      // tempes, oreilles
-      ['p', 'M20 126C24 128 25 138 23 148M180 126C176 128 175 138 177 148'],
-      ['p', 'M32 92L30 126M37 92L34 134M42 93L38 130M168 92L170 126M163 92L166 134M158 93L162 130'],
-      // front, rides
-      ['f', 'M62 100C78 95 92 98 100 97C110 98 124 95 138 100M70 108C82 104 118 104 130 108M95 113C96 119 95 124 93 128M105 113C104 119 105 124 107 128'],
-      // yeux
-      ['w2', 'M52 141C58 131 76 130 86 142C76 149 60 149 52 141ZM148 141C142 131 124 130 114 142C124 149 140 149 148 141Z'],
-      ['n', 'M63 140a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0 -13 0ZM124 140a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0 -13 0Z'],
-      ['g', 'M50 142C57 130 77 128 87 143M150 142C143 130 123 128 113 143'],
-      ['f', 'M52 131C62 123 78 124 87 133M148 131C138 123 122 124 113 133M54 149C62 157 76 157 85 150M146 149C138 157 124 157 115 150M58 156C66 163 76 163 84 158M142 156C134 163 124 163 116 158M46 138L36 133M46 143L35 143M47 148L37 153M154 138L164 133M154 143L165 143M153 148L163 153'],
-      // sourcils
-      ['h', 'M46 128C50 114 66 110 88 121C90 124 88 127 85 126C70 121 58 122 46 128ZM154 128C150 114 134 110 112 121C110 124 112 127 115 126C130 121 142 122 154 128Z'],
-      ['f', 'M52 123L55 115M58 121L62 114M65 120L69 113M72 120L76 115M79 122L82 117M148 123L145 115M142 121L138 114M135 120L131 113M128 120L124 115M121 122L118 117'],
-      // nez
-      ['p', 'M91 130C92 146 89 160 83 170C78 178 82 187 90 185C94 191 106 191 110 185C118 187 122 178 117 170C113 163 110 156 109 148'],
-      ['f', 'M110 134L113 158M113 140L116 162M88 181C91 178 94 180 95 183M112 181C109 178 106 180 105 183M97 176C100 179 104 178 105 175'],
-      // joues : sillons et ombre
-      ['p', 'M76 172C66 178 58 188 55 200M124 172C134 178 142 188 145 200'],
-      ['f', 'M168 150C164 158 158 164 150 168M169 158C165 167 158 174 149 178M168 167C164 177 157 184 150 188M166 177C162 188 156 194 151 198M163 187C159 198 154 205 149 209M159 197C155 208 149 215 142 220M154 207C149 217 143 224 135 229M147 217C142 226 135 232 127 236M34 168C38 176 43 182 48 186M36 180C40 188 45 194 50 198M41 193C45 201 50 207 56 211'],
-      // bouche, menton
-      ['g', 'M84 214C92 217 108 217 116 214'],
-      ['f', 'M86 221C94 226 106 226 114 221M82 238C92 232 108 232 118 238M96 243C99 246 102 246 105 243M88 250L94 253M108 253L118 247M112 249L122 241'],
-      // moustache
-      ['h', 'M100 190C90 183 74 187 64 198C56 206 46 208 38 202C41 217 58 224 76 219C88 216 96 210 100 204C104 210 112 216 124 219C142 224 159 217 162 202C154 208 144 206 136 198C126 187 110 183 100 190Z'],
-      ['f', 'M97 193C86 192 74 200 66 208C60 213 52 214 46 211M97 198C88 200 78 208 70 213C64 216 58 217 53 216M94 190C84 190 74 196 66 203M103 193C114 192 126 200 134 208C140 213 148 214 154 211M103 198C112 200 122 208 130 213C136 216 142 217 147 216M106 190C116 190 126 196 134 203M100 192V203'],
-      // béret
-      ['b', 'M26 92C6 78 4 54 28 36C52 18 96 10 134 16C172 22 200 42 197 66C195 82 184 91 173 92C150 82 122 79 98 79C70 79 44 84 26 92Z'],
-      ['b2', 'M26 92C44 82 70 77 98 77C124 77 152 80 173 90L172 100C150 91 122 88 98 88C72 88 46 93 28 102Z'],
-      ['g', 'M98 14C97 9 99 4 104 2'],
-      ['c', 'M22 78C22 58 44 40 78 32M32 80C34 62 58 46 92 38M46 77C52 64 74 52 104 46M62 74C72 66 90 60 114 56M182 80C184 62 166 44 134 34M170 79C168 66 152 54 126 47M156 76C150 68 138 62 122 58M190 72C190 56 176 40 152 30M14 66C18 50 36 36 60 28'],
+      ['b', 'M70 42C62 18 80 3 100 3C120 3 138 18 130 42C116 34 84 34 70 42Z'],
+      ['w', 'M44 128C37 123 33 132 35 145C37 157 43 165 48 162ZM156 128C163 123 167 132 165 145C163 157 157 165 152 162Z'],
+      ['w', 'M42 96C40 124 42 148 47 170C52 193 64 213 79 230C88 240 94 244 100 244C106 244 112 240 121 230C136 213 148 193 153 170C158 148 160 124 158 96C146 60 54 60 42 96Z'],
+      ['w2', 'M58 143C64 134 80 133 88 144C79 150 66 150 58 143ZM142 143C136 134 120 133 112 144C121 150 134 150 142 143Z'],
+      ['n', 'M68 141a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM120 141a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z'],
+      ['g', 'M54 141C61 131 79 129 89 144M146 141C139 131 121 129 111 144'],
+      ['f', 'M58 134C65 127 79 126 87 134M142 134C135 127 121 126 113 134M64 152C70 155 78 155 84 152M136 152C130 155 122 155 116 152'],
+      ['p', 'M55 125C63 116 77 115 88 121M145 125C137 116 123 115 112 121'],
+      ['p', 'M90 178C91 184 96 186 100 186C104 186 109 184 110 178'],
+      ['f', 'M94 148C95 158 94 166 91 173M50 172C56 186 63 198 72 208M54 172C60 184 67 194 74 201M150 172C144 186 137 198 128 208M146 172C140 184 133 194 126 201M97 191L97 197M103 191L103 197M92 227C97 230 103 230 108 227'],
+      ['v', 'M81 206C88 201 95 199 100 202C105 199 112 201 119 206C112 217 106 219 100 219C94 219 88 217 81 206Z'],
+      ['f', 'M81 206C88 208 94 207 100 208C106 207 112 208 119 206'],
+      ['b', 'M40 134C28 92 40 38 100 36C160 38 172 92 160 134C158 118 154 106 147 98C130 90 112 80 100 64C88 80 70 90 53 98C46 106 42 118 40 134Z'],
+      ['c', 'M100 60C84 74 66 84 50 94M100 52C78 64 58 76 46 92M98 46C72 52 52 68 43 88M100 60C116 74 134 84 150 94M100 52C122 64 142 76 154 92M102 46C128 52 148 68 157 88M78 30C80 18 90 11 100 10M88 33C89 24 94 18 102 17M122 30C120 20 113 13 106 11M112 33C112 26 109 22 104 20'],
     ],
     B: [
-      ['w', 'M27 118C21 112 12 118 14 134C16 150 22 164 30 163ZM173 118C179 112 188 118 186 134C184 150 178 164 170 163Z'],
-      ['wf', 'M28 84C25 112 26 140 30 166C34 196 43 218 50 238Q100 246 150 238C157 218 166 196 170 166C174 140 175 112 172 84Z'],
-      ['l', 'M28 84C25 112 26 140 30 166C34 196 45 214 49 236Q51 248 51 266M172 84C175 112 174 140 170 166C166 196 155 214 151 236Q149 248 149 266'],
-      ['p', 'M22 124C27 130 27 146 24 156M178 124C173 130 173 146 176 156'],
-      ['hf', 'M29 94C27 122 30 146 36 160C44 180 62 194 100 196C138 194 156 180 164 160C170 146 173 122 171 94Z'],
-      ['f', 'M31 91q1.4 7 4.8 14M36 94q1.3 7 4.5 14M40 97q1.2 7 4.2 14M45 95q1.1 7 3.8 14M49 98q1.1 7 3.5 14M54 96q1.0 7 3.2 14M59 99q0.9 7 2.9 14M63 101q0.8 7 2.6 14M68 99q0.7 7 2.2 14M72 102q0.6 7 1.9 14M77 99q0.5 7 1.6 14M82 101q0.4 7 1.3 14M86 104q0.3 7 1.0 14M91 101q0.2 7 0.6 14M95 103q0.1 7 0.3 14M100 100q-0.0 7 -0.0 14M105 102q-0.1 7 -0.3 14M109 104q-0.2 7 -0.6 14M114 101q-0.3 7 -1.0 14M118 102q-0.4 7 -1.3 14M123 99q-0.5 7 -1.6 14M128 101q-0.6 7 -1.9 14M132 102q-0.7 7 -2.2 14M137 98q-0.8 7 -2.6 14M141 100q-0.9 7 -2.9 14M146 96q-1.0 7 -3.2 14M151 97q-1.1 7 -3.5 14M155 98q-1.1 7 -3.8 14M160 94q-1.2 7 -4.2 14M164 95q-1.3 7 -4.5 14M169 91q-1.4 7 -4.8 14M29 104q1.5 7 5.0 14M33 107q1.4 7 4.6 14M38 106q1.3 7 4.3 14M43 109q1.2 7 4.0 14M47 112q1.1 7 3.7 14M52 109q1.0 7 3.4 14M56 112q0.9 7 3.0 14M61 110q0.8 7 2.7 14M66 113q0.7 7 2.4 14M70 115q0.6 7 2.1 14M75 113q0.5 7 1.8 14M79 115q0.4 7 1.4 14M84 112q0.3 7 1.1 14M88 115q0.2 7 0.8 14M93 117q0.1 7 0.5 14M98 114q0.0 7 0.2 14M102 116q-0.0 7 -0.2 14M107 113q-0.1 7 -0.5 14M112 115q-0.2 7 -0.8 14M116 116q-0.3 7 -1.1 14M121 113q-0.4 7 -1.4 14M125 115q-0.5 7 -1.8 14M130 111q-0.6 7 -2.1 14M134 113q-0.7 7 -2.4 14M139 114q-0.8 7 -2.7 14M144 110q-0.9 7 -3.0 14M148 111q-1.0 7 -3.4 14M153 108q-1.1 7 -3.7 14M158 109q-1.2 7 -4.0 14M162 110q-1.3 7 -4.3 14M167 105q-1.4 7 -4.6 14M171 106q-1.5 7 -5.0 14M31 118q1.4 7 4.8 14M36 121q1.3 7 4.5 14M40 119q1.2 7 4.2 14M45 122q1.1 7 3.8 14M49 125q1.1 7 3.5 14M54 123q1.0 7 3.2 14M59 126q0.9 7 2.9 14M63 123q0.8 7 2.6 14M68 126q0.7 7 2.2 14M72 129q0.6 7 1.9 14M77 126q0.5 7 1.6 14M82 128q0.4 7 1.3 14M86 126q0.3 7 1.0 14M91 128q0.2 7 0.6 14M95 130q0.1 7 0.3 14M100 127q-0.0 7 -0.0 14M105 129q-0.1 7 -0.3 14M109 126q-0.2 7 -0.6 14M114 128q-0.3 7 -1.0 14M118 129q-0.4 7 -1.3 14M123 126q-0.5 7 -1.6 14M128 128q-0.6 7 -1.9 14M132 124q-0.7 7 -2.2 14M137 125q-0.8 7 -2.6 14M141 127q-0.9 7 -2.9 14M146 123q-1.0 7 -3.2 14M151 124q-1.1 7 -3.5 14M155 120q-1.1 7 -3.8 14M160 121q-1.2 7 -4.2 14M164 122q-1.3 7 -4.5 14M169 118q-1.4 7 -4.8 14M29 131q1.5 7 5.0 14M33 134q1.4 7 4.6 14M38 133q1.3 7 4.3 14M43 136q1.2 7 4.0 14M47 134q1.1 7 3.7 14M52 136q1.0 7 3.4 14M56 139q0.9 7 3.0 14M61 137q0.8 7 2.7 14M66 140q0.7 7 2.4 14M70 137q0.6 7 2.1 14M75 140q0.5 7 1.8 14M79 142q0.4 7 1.4 14M84 139q0.3 7 1.1 14M88 142q0.2 7 0.8 14M93 139q0.1 7 0.5 14M98 141q0.0 7 0.2 14M102 143q-0.0 7 -0.2 14M107 140q-0.1 7 -0.5 14M112 142q-0.2 7 -0.8 14M116 138q-0.3 7 -1.1 14M121 140q-0.4 7 -1.4 14M125 142q-0.5 7 -1.8 14M130 138q-0.6 7 -2.1 14M134 140q-0.7 7 -2.4 14M139 136q-0.8 7 -2.7 14M144 137q-0.9 7 -3.0 14M148 138q-1.0 7 -3.4 14M153 135q-1.1 7 -3.7 14M158 136q-1.2 7 -4.0 14M162 132q-1.3 7 -4.3 14M167 132q-1.4 7 -4.6 14M36 148q1.3 7 4.5 14M40 146q1.2 7 4.2 14M45 149q1.1 7 3.8 14M49 147q1.1 7 3.5 14M54 150q1.0 7 3.2 14M59 153q0.9 7 2.9 14M63 150q0.8 7 2.6 14M68 153q0.7 7 2.2 14M72 151q0.6 7 1.9 14M77 153q0.5 7 1.6 14M82 155q0.4 7 1.3 14M86 153q0.3 7 1.0 14M91 155q0.2 7 0.6 14M95 152q0.1 7 0.3 14M100 154q-0.0 7 -0.0 14M105 156q-0.1 7 -0.3 14M109 153q-0.2 7 -0.6 14M114 155q-0.3 7 -1.0 14M118 151q-0.4 7 -1.3 14M123 153q-0.5 7 -1.6 14M128 155q-0.6 7 -1.9 14M132 151q-0.7 7 -2.2 14M137 152q-0.8 7 -2.6 14M141 149q-0.9 7 -2.9 14M146 150q-1.0 7 -3.2 14M151 151q-1.1 7 -3.5 14M155 147q-1.1 7 -3.8 14M160 148q-1.2 7 -4.2 14M164 144q-1.3 7 -4.5 14M38 160q1.3 7 4.3 14M43 163q1.2 7 4.0 14M47 161q1.1 7 3.7 14M52 163q1.0 7 3.4 14M56 161q0.9 7 3.0 14M61 164q0.8 7 2.7 14M66 167q0.7 7 2.4 14M70 164q0.6 7 2.1 14M75 167q0.5 7 1.8 14M79 164q0.4 7 1.4 14M84 166q0.3 7 1.1 14M88 169q0.2 7 0.8 14M93 166q0.1 7 0.5 14M98 168q0.0 7 0.2 14M102 165q-0.0 7 -0.2 14M107 167q-0.1 7 -0.5 14M112 169q-0.2 7 -0.8 14M116 165q-0.3 7 -1.1 14M121 167q-0.4 7 -1.4 14M125 164q-0.5 7 -1.8 14M130 165q-0.6 7 -2.1 14M134 167q-0.7 7 -2.4 14M139 163q-0.8 7 -2.7 14M144 164q-0.9 7 -3.0 14M148 160q-1.0 7 -3.4 14M153 162q-1.1 7 -3.7 14M158 163q-1.2 7 -4.0 14M162 159q-1.3 7 -4.3 14M59 175q0.9 7 2.9 14M63 177q0.8 7 2.6 14M68 180q0.7 7 2.2 14M72 178q0.6 7 1.9 14M77 180q0.5 7 1.6 14M82 177q0.4 7 1.3 14M86 180q0.3 7 1.0 14M91 182q0.2 7 0.6 14M95 179q0.1 7 0.3 14M100 181q-0.0 7 -0.0 14M105 178q-0.1 7 -0.3 14M109 180q-0.2 7 -0.6 14M114 182q-0.3 7 -1.0 14M118 178q-0.4 7 -1.3 14M123 180q-0.5 7 -1.6 14M128 177q-0.6 7 -1.9 14M132 178q-0.7 7 -2.2 14M141 176q-0.9 7 -2.9 14'],
-      ['f', 'M46 168q5 9 10 13M58 180q5 7 10 9M72 188q4 6 8 7M86 192q2 5 5 7M154 168q-5 9 -10 13M142 180q-5 7 -10 9M128 188q-4 6 -8 7M114 192q-2 5 -5 7M66 210C76 215 88 217 97 216M134 210C124 215 112 217 103 216'],
-      ['b', 'M174 92C194 78 196 54 172 36C148 18 104 10 66 16C28 22 0 42 3 66C5 82 16 91 27 92C50 82 78 79 102 79C130 79 156 84 174 92Z'],
-      ['b2', 'M174 92C156 82 130 77 102 77C76 77 48 80 27 90L28 100C50 91 78 88 102 88C128 88 154 93 172 102Z'],
-      ['g', 'M102 14C103 9 101 4 96 2'],
-      ['c', 'M178 78C178 58 156 40 122 32M168 80C166 62 142 46 108 38M154 77C148 64 126 52 96 46M138 74C128 66 110 60 86 56M18 80C16 62 34 44 66 34M30 79C32 66 48 54 74 47M44 76C50 68 62 62 78 58M10 72C10 56 24 40 48 30'],
+      ['w', 'M44 128C37 123 33 132 35 145C37 157 43 165 48 162ZM156 128C163 123 167 132 165 145C163 157 157 165 152 162Z'],
+      ['wf', 'M50 160C56 190 65 210 65 240Q100 246 135 240C135 210 144 190 150 160Z'],
+      ['l', 'M54 176C62 198 65 212 65 262M146 176C138 198 135 212 135 262'],
+      ['b', 'M40 140C26 86 44 38 100 36C156 38 174 86 160 140C154 174 130 194 100 198C70 194 46 174 40 140Z'],
+      ['c', 'M40 159Q39 125 75 92M50 174Q49 133 79 92M60 182Q59 137 83 92M70 188Q69 140 87 92M80 191Q80 142 92 92M90 193Q90 143 96 92M100 194Q100 143 100 92M110 193Q110 143 104 92M120 191Q120 142 108 92M130 188Q131 140 113 92M140 182Q141 137 117 92M150 174Q151 133 121 92M160 159Q161 125 125 92M38 112Q69 116 69 86M44 86Q72 90 72 75M56 64Q78 68 78 66M72 48Q86 52 86 60M162 112Q131 116 131 86M156 86Q128 90 128 75M144 64Q122 68 122 66M128 48Q114 52 114 60'],
+      ['b', 'M66 74C62 48 80 34 100 34C120 34 138 48 134 74C132 94 118 104 100 104C82 104 68 94 66 74Z'],
+      ['c', 'M76 78C74 56 88 44 104 46C120 48 126 62 122 76C118 90 102 94 92 86C84 78 88 64 100 63C108 63 112 70 108 76M72 66C76 48 92 40 108 41M80 92C92 101 112 100 124 88'],
     ],
   };
-  const tete = (s) => sv('g', { class: 'te', transform: 'translate(-10 .3) scale(.1)', 'aria-hidden': 'true' }, ...TETE[s].map(([c, d]) => pen(d, c)));
+  const buste = () => sv('g', { class: 'bu' }, ...deux(() => [pen(BUSTE.t, 't'), pen(BUSTE.f, 'fb'), pen(BUSTE.o, 'fb g'), pen(BUSTE.t, 'c'), pen(BUSTE.l, 'l')]));
+  const tete = (s) => sv('g', { class: 'te', transform: 'translate(-10.5 2.6) scale(.105)', 'aria-hidden': 'true' }, ...TETE[s].map(([c, d]) => pen(d, c)));
   const figure = (s) => {
     const by = d3.group(Z[s], (z) => z[0]);
     const svg = sv('svg', { viewBox: '-47 1 94 201', role: 'group', 'aria-label': s === 'F' ? 'Corps vu de face' : 'Corps vu de dos' },
@@ -1606,16 +1614,17 @@ const SILHOUETTE = (() => {
     const g = sv('g', { 'clip-path': `url(#cc-clip-${s})` });
     by.forEach((L, mu) => {
       const D = L.map(([, ...p]) => curve(p, 0.12));
-      const m = sv('g', { class: 'm', tabindex: 0, role: 'button' }, ...deux(() => D.flatMap((d) => [pen(d, 'b')])), ...deux(() => L.flatMap(([, ...p]) => fibres(p, (SENS[s] || {})[mu]))));
+      const m = sv('g', { class: 'm', tabindex: 0, role: 'button' }, ...deux(() => D.flatMap((d) => [pen(d, 'b')])), ...deux(() => L.flatMap(([, ...p]) => fibres(p, mu === 'Abdos' && s === 'F' && p[0][0] > 5 ? 122 : mu === 'Pectoraux' && p[0][1] > 60 ? 150 : (SENS[s] || {})[mu]))));
       m.dataset.mu = mu;
       g.append(m);
     });
-    svg.append(g, ...deux(() => [pen(curve(SIL, 0.16, true), 'co'), ...LN[s].map((d) => pen(d, 'ln'))]), tete(s));
+    if (s === 'F') { const p = g.querySelector('[data-mu="Pectoraux"]'); p.append(buste()); g.append(p); }
+    svg.append(g, ...deux(() => [pen(curve(SILF, 0.16, true), 'co'), ...LN[s].map((d) => pen(d, 'ln'))]), tete(s));
     const fig = mk('figure');
     fig.append(svg, mk('figcaption', '', s === 'F' ? 'Fig. 1. Face' : 'Fig. 2. Dos'));
     return fig;
   };
-  return { figure, gravure: { SIL, LN, curve, pen, fibres, tete } }; // gravure : ce que la carte Anatomie réutilise
+  return { figure, gravure: { SIL, LN, fem, curve, pen, fibres, tete, buste } }; // gravure : ce que la carte Anatomie réutilise
 })();
 
 // Le muscle principal d'un exercice, puis ceux qui aident, d'après son nom. La première règle qui convient gagne.
@@ -2019,7 +2028,7 @@ const ANATOMIE = (() => {
     ['F', 'pec-h', 'Pectoraux', [[0.6,43],[7,41.6],[14.6,42.2],[19,46],[20,50.2],[12,48.6],[5,47.6],[0.6,48]], -6],
     ['F', 'pec-m', 'Pectoraux', [[0.6,48.6],[5,48.2],[12,49.2],[20.2,50.8],[19.6,55.4],[14,57.2],[7,57.4],[0.6,56.4]], -8],
     ['F', 'pec-b', 'Pectoraux', [[0.6,57],[7,58],[14,57.8],[19.4,56],[17.2,60.6],[10,63.6],[2.6,62.4],[0.6,60]], -14],
-    ['F', 'obl', 'Abdos', [[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]]],
+    ['F', 'obl', 'Abdos', [[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]], 122],
     ['F', 'dent', 'Pectoraux', [[20.8,62.4],[21.6,66],[17,69.4],[14.2,68.6],[16.6,65]]],
     ['F', 'dent', 'Pectoraux', [[20.6,67.4],[20,71.4],[16.2,74],[13.6,73.2],[16.4,70.2]]],
     ['F', 'dent', 'Pectoraux', [[19.4,72.6],[18.4,76.6],[15.4,78.8],[13,77.8],[15.8,75]]],
@@ -2117,24 +2126,24 @@ const ANATOMIE = (() => {
   let nId = 0;
   // Un schéma pour une région : les zones de ses groupes seulement. Renvoie le bloc ; relie survol et toucher dans les deux sens.
   const anatFig = (gs, list) => {
-    const GR = SILHOUETTE.gravure, sil = GR.SIL;
+    const GR = SILHOUETTE.gravure, sil = GR.SIL, FF = (l) => l.map(GR.fem); // les choix de cadrage se font sur le dessin d'origine, le tracé passe par la silhouette féminine
     const aside = mk('div', 'an-fig');
     const figs = mk('div', 'corps an-figs');
     const cap = mk('p', 'an-cap', 'Touche un muscle');
     const mine = Z.filter((z) => gs.includes(z[2]));
     // cadrage sur la région, même cadre face et dos (boîte des zones,
     // côté droit). Tout sur le côté (bras) = un bras seul ; sinon les deux côtés. Bords coupés en fondu (classes fh, fs), sauf tête et pieds.
-    const P = mine.flatMap((z) => z[3]);
+    const P = mine.flatMap((z) => z[3]), PF = FF(P), g0 = Math.min(...PF.map((q) => q[0])), gm = Math.max(...PF.map((q) => q[0]));
     const x0 = Math.min(...P.map((q) => q[0])), xm = Math.max(...P.map((q) => q[0]));
     const cou = Math.min(...P.map((q) => q[1])) < 30;
     const y0 = cou ? 0 : Math.max(0, Math.min(...P.map((q) => q[1])) - 6), yb = Math.max(...P.map((q) => q[1])) + 6, y1 = yb > 175 ? 201 : yb;
-    const solo = x0 > 15, bras = solo || xm > 25, x1 = xm + 3.5;
-    const vb = P.length ? `${solo ? x0 - 6 : -x1} ${y0} ${solo ? x1 - x0 + 6 : 2 * x1} ${y1 - y0}` : '-47 1 94 201';
+    const solo = x0 > 15, bras = solo || xm > 25, x1 = gm + 3.5;
+    const vb = P.length ? `${solo ? g0 - 6 : -x1} ${y0} ${solo ? x1 - g0 + 6 : 2 * x1} ${y1 - y0}` : '-47 1 94 201';
     const fade = [y0 > 0 ? 'fh' : '', y1 < 200 ? 'fs' : ''].join('');
     // Contour : corps entier, sans les bras (tronc, jambes) ou bras seul.
     const iB = sil.findIndex(([x]) => x > 20), iA = sil.findIndex(([x, y]) => x === 20.4 && y === 57);
     const trace = solo ? sil.slice(iB - 1, iA + 1) : bras ? sil : [...sil.slice(0, iB), [20.6, 40.4], [21.6, 46], ...sil.slice(iA)];
-    const co = GR.curve(trace, .16, true), silD = solo ? co + 'Z' : co + 'L-0.4 106.5L-0.4 19Z';
+    const co = GR.curve(FF(trace), .16, true), silD = solo ? co + 'Z' : co + 'L-0.4 106.5L-0.4 19Z';
     ['F', 'B'].forEach((s) => {
       const svg = sv('svg', { viewBox: vb, role: 'img', 'aria-label': s === 'F' ? 'Schéma, face' : 'Schéma, dos' });
       if (fade) svg.setAttribute('class', fade);
@@ -2145,10 +2154,11 @@ const ANATOMIE = (() => {
       // Dans l'ordre du dessin : muscles hors région à l'encre seule, ceux de la région au lavis et actifs.
       const corps = sv('g', { 'clip-path': `url(#${id})` });
       Z.filter((z) => z[0] === s && (solo ? z[3].every(([x]) => x > 14) : bras || !estBras(z))).forEach(([, k, g, f, a]) => [false, true].forEach((m) => {
-        const d = GR.curve(f, .12), moi = gs.includes(g), el = GR.pen(d, moi ? 'z' : 'cx');
+        const d = GR.curve(FF(f), .12), moi = gs.includes(g), el = GR.pen(d, moi ? 'z' : 'cx');
         if (moi) { el.dataset.z = k; el.dataset.g = g; }
-        corps.append(cote([el, ...GR.fibres(f, a)], m));
+        corps.append(cote([el, ...GR.fibres(FF(f), a)], m));
       }));
+      if (s === 'F' && !solo) corps.append(GR.buste());
       svg.append(corps, ...deux(() => [GR.pen(co, 'co'), ...GR.LN[s].filter((d) => (bras || parseFloat(d.slice(1)) < 30) && (!solo || parseFloat(d.slice(1)) > 30)).map((d) => GR.pen(d, 'ln'))]));
       if (cou) svg.append(GR.tete(s));
       const w = mk('div', 'an-sv');
