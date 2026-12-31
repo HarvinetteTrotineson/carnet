@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#191a2b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carnet">
-<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="decor.css">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="decor.css?v=0.26">
 <script>/* iPhone : sans manifeste, l'icône de l'écran d'accueil garde le lien complet. Android : le manifeste ouvre en plein écran, et le lien est déjà en mémoire. */
 if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.append(l); }</script>
 <title>Carnet de bord</title>
@@ -235,13 +235,38 @@ footer p{margin:.2rem 0}
 .certitude{display:flex;align-items:center;gap:.55rem;margin:.5rem 0 0;color:var(--ink2);font-size:.9375rem}.certitude i{display:inline-block;width:9px;height:9px;margin-right:4px;border:1.3px solid var(--ink2);border-radius:50%}.certitude[data-n='1'] i:nth-child(-n+1),.certitude[data-n='2'] i:nth-child(-n+2),.certitude[data-n='3'] i{background:var(--ink2)}
 #fete{margin:.35rem 0 0;color:#ffe9b8;font:400 1.05rem/1.2 'Young Serif',serif;text-shadow:0 0 3px #14142a,0 0 6px #14142a,0 1px 10px #14142a}
 body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] header::after{width:var(--fw);height:var(--fh);right:var(--fr)}@media (min-width:46rem){body.fete[data-o=auj] header::after{width:calc(var(--fw)*1.15);height:calc(var(--fh)*1.15);right:max(4px,calc(50% - 23rem))}}
+/* Ce qui se rapproche du carnet d'origine : plis, barres gravées, anatomie, évolution, marché */
+[data-o=entr] .sous button[aria-pressed=true]{background:#a5401f;border-color:#e39a78}
+.vide-nuit{margin:.6rem 0;text-align:center;color:#d9d3e6}
+.pli{margin:0 0 .8rem}.pli summary{cursor:pointer;padding:.7rem 0;font-weight:600}.pli summary span{font-weight:400}
+.jauge{margin:0 0 .95rem}.jauge .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin:0 0 .3rem}.jauge .t b{font-weight:600;font-variant-numeric:tabular-nums}.jauge .detail{margin:.2rem 0 0}.jauge .barre{height:12px;border:1px solid var(--ink);background:repeating-linear-gradient(115deg,transparent 0 3px,rgba(67,41,26,.16) 3px 4px)}.jauge .barre i{display:block;height:100%;background:var(--ink2)}.jauge.fait .barre i{background:#4f7a35}
+.exo.obj{grid-template-columns:1.2fr 1fr}
+.perf{position:relative;display:flex;gap:2px;height:130px;border-block:1px solid var(--fil)}.perf::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1.3px solid var(--ink);pointer-events:none}.perf button{position:relative;flex:1 1 0;max-width:2.2rem;min-width:0;height:100%;padding:0;border:0;background:none}.perf i{position:absolute;left:0;right:0;background:#c9a56b}.perf i.plus{background:#7d9a55}.perf button[aria-pressed=true] i{background:var(--ink)}
+.saison{table-layout:fixed;font-size:.9375rem}.saison :is(th,td){height:30px;padding:0;border:0;border-top:1px solid var(--fil);text-align:center;vertical-align:middle;font-weight:400;color:var(--ink)}.saison thead :is(th,td){border:0;font-size:.8125rem;color:var(--ink2)}.saison tr>:first-child{width:36%;padding-right:4px;text-align:left;line-height:1.15}.saison .g th{height:auto;padding:.7rem 0 .25rem;border:0;font:400 1.05rem/1.2 var(--titres);color:var(--rubrique)}.saison td.s{background:var(--trame,none) 0 0/120px,#a8c37a}.saison .ce{box-shadow:inset 1.5px 0 #b8432f,inset -1.5px 0 #b8432f}.saison thead .ce{font-weight:700;color:var(--ink)}
+.saison i{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--clair);font:700 .75rem/1 var(--texte)}.saison-cles i{width:13px;height:13px;border:1px solid var(--ink);border-radius:0;vertical-align:-2px}.saison-cles i.s{background:#a8c37a}.saison-cles i.ce{border-color:#b8432f;border-width:0 1.5px}.saison-cles i.p{background:var(--ink);border-radius:50%;clip-path:none}
+.etal{margin-top:1rem;padding:.8rem 1rem;border:1.3px solid var(--ink);border-radius:3px;background:var(--clair)}.etal p{margin:0}.etal p+p{margin-top:.5rem}
+.an-reg{display:grid;gap:.5rem;margin:.6rem 0 1.4rem}#anatomie h3{margin-top:1.1rem}.an-list{display:grid;gap:.5rem;align-content:start;min-width:0}
+.an-fig{position:sticky;top:calc(var(--onglets,64px) + 6px);z-index:2;align-self:start;padding:.6rem .7rem .45rem;border:1px solid #43291a;background:var(--papier) 0 0/384px,#eedfb9;box-shadow:inset 0 0 0 3px #eedfb9,inset 0 0 0 4px rgba(67,41,26,.5)}
+.an-figs{display:flex!important;justify-content:center;gap:.5rem}.an-sv{flex:1 1 0;min-width:0;text-align:center}.an-sv svg{display:block;width:100%;height:auto;max-height:min(11rem,26dvh)}.an-sv span{font:400 .85rem/1.3 var(--titres);color:#43291a}.an-cap{margin:0;min-height:1.3em;text-align:center;font-size:.8125rem;color:#43291a}
+.an-sv .fh{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}.an-sv .fs{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}.an-sv .fhfs{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.an-fig .cx{fill:none;stroke:#43291a;stroke-width:.3;opacity:.55}.an-fig .cx~.fb{opacity:.22}.an-fig .z{fill:#e6b48c;stroke:#43291a;stroke-width:.42;stroke-linejoin:round;cursor:pointer}.an-fig.act .z{fill:#f0d9b4}.an-fig :is(.z.on),.an-fig.act .z.on{fill:#c4452f}
+.an-g{border:1px solid var(--fil);border-radius:3px;background:rgba(255,250,232,.45);scroll-margin-top:calc(var(--onglets,64px) + 19rem)}.an-g.hl{border-color:var(--ink)}.an-g>summary{display:grid;grid-template-columns:1fr 1rem;gap:0 .6rem;align-items:center;min-height:48px;padding:.5rem .75rem;cursor:pointer;list-style:none}.an-g>summary::-webkit-details-marker{display:none}.an-g>summary::after{content:'▾';grid-column:2;grid-row:1}.an-g[open]>summary::after{content:'▴'}
+.an-g .tt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem}.an-g .tt b{font:400 1.08rem/1.3 var(--titres)}.an-g .lat{font-size:.875rem;color:var(--ink2)}.an-g>summary .v{grid-column:1;font-size:.9375rem;color:var(--ink2)}.an-g>summary .v:empty{display:none}
+.an-tree{display:grid;gap:.5rem}.an-tree.top{padding:.2rem .6rem .7rem}.an-m{display:grid;gap:.3rem;padding:0;border:0}.an-tree.top>.an-m{padding:.6rem .7rem;border:1px solid rgba(67,41,26,.35);border-radius:3px;background:rgba(255,250,232,.5)}.an-tree.top>.an-m.hl{border-color:var(--rubrique);box-shadow:0 0 0 1px var(--rubrique)}
+.an-m .h{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}.an-m .nmw{display:flex;flex-wrap:wrap;gap:0 .5rem;align-items:baseline;min-width:0}.an-tree.top>.an-m>.h .nm{font:400 1.03rem/1.3 var(--titres)}.an-m.hl>.h .nm{color:var(--rubrique)}.an-m :is(.cnt,.ago){flex:none;font-size:.875rem;font-weight:600}.an-m .ago{font-weight:400;color:var(--ink2)}.an-m p.r{font-size:.9375rem;line-height:1.45}.an-m>.an-tree{margin-top:.2rem;padding-left:.7rem;border-left:2px solid rgba(156,47,39,.35)}.an-m.sub .nm{font-weight:600}
+.an-cs{display:flex;flex-wrap:wrap;gap:.3rem}.an-c{padding:.1rem .55rem;border:1px solid var(--ink2);border-radius:99px;background:var(--clair);font-size:.875rem}.an-c b{font-weight:600}.an-sug{font-size:.875rem;color:var(--ink2)}.an-g>.rubr{margin:.2rem .75rem 0}.an-ex{padding:0 .75rem .6rem}.an-ex li{display:grid;grid-template-columns:1fr auto;gap:0 .8rem;padding:.45rem 0;font-size:.9375rem}.an-ex .rl{color:var(--ink2);font-size:.875rem}.an-ex .v{grid-column:1/-1;color:var(--ink2)}
+@media (min-width:46rem){.an-reg{grid-template-columns:14rem minmax(0,1fr);gap:.9rem}.an-g{scroll-margin-top:calc(var(--onglets,64px) + 1rem)}.exo.obj{grid-template-columns:2fr 1fr 1fr}.exo.obj>:first-child{grid-column:auto}}
+/* Marges et sous-titres du carnet d'origine */
+section{padding:1.95rem 1.35rem 1.25rem}section::before{outline:2px solid var(--fil);outline-offset:-5px;outline-width:.6px}@media (min-width:46rem){section{padding-inline:1.85rem}}
+.rubr,.pc-t,.rub{font:400 1.05rem/1.3 var(--titres);font-variant-caps:small-caps;letter-spacing:.02em}
+.tuiles div,.carres>div{background:var(--trame,none) 0 0/120px,var(--c)}
 </style>
 </head>
 <body data-o="auj">
 <header><h1 id="titre">Carnet de bord</h1><p id="date"></p><p id="fete" hidden></p><a id="recharger" role="button" aria-label="Recharger la page" title="Recharger la page" target="_top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3.2v4.3h-4.3"/></svg></a></header>
 <p class="msg" id="msgrech" role="status" style="color:#ffc9b8;margin:.6rem 1rem 0;text-align:center" hidden></p>
 <main id="porte" hidden>
-<section aria-labelledby="t0">
+<section data-fl="framboisier" aria-labelledby="t0">
   <h2 id="t0">Ton code</h2>
   <form id="ouvrir">
     <label for="code">Code secret du carnet</label>
@@ -265,25 +290,28 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
 <p class="msg" id="msgjour" role="alert" style="color:#ffc9b8;margin:0;text-align:center" hidden></p>
 
 <div class="pan" id="p-auj" role="tabpanel" aria-labelledby="o-auj">
-  <section aria-labelledby="ta0" id="c-accueil" hidden><h2 id="ta0">Bienvenue dans ton carnet</h2>
+  <section data-fl="amandier" aria-labelledby="ta0" id="c-accueil" hidden><h2 id="ta0">Bienvenue dans ton carnet</h2>
     <p>Une minute par jour suffit, et rien n’est obligatoire. Commence par ce qui te plaît :</p>
     <ul class="debut"><li><b>Un repas</b> : écris-le, dicte-le ou prends-le en photo. Les quantités sont estimées pour toi.</li><li><b>Une séance</b> : raconte-la, les cases se remplissent.</li><li><b>Une mesure</b> : ton poids, un tour, ou ton cycle, seulement si tu en as envie.</li></ul>
     <p class="note">Tes notes sont rangées dans une feuille Google tenue par la personne qui t’a donné ce lien : elle peut les lire. Ce que tu écris sur tes repas et tes séances, et tes photos, passe par Gemini pour être compris. Ton cycle, jamais.</p>
     <p class="note" style="margin-bottom:0">Pour l’avoir sous la main : menu du navigateur, puis « Ajouter à l’écran d’accueil ».</p></section>
-  <section aria-labelledby="ta4" id="c-bravo" hidden><h2 id="ta4">Bravo !</h2><div id="bravo"></div></section>
-  <section aria-labelledby="ta1"><h2 id="ta1">Ta journée</h2><dl class="tuiles" id="tuiles-auj"></dl><p class="vide" id="auj-vide">Rien de noté pour l’instant. La journée t’attend.</p>
+  <section data-fl="immortelle" aria-labelledby="ta4" id="c-bravo" hidden><h2 id="ta4">Bravo !</h2><div id="bravo"></div></section>
+  <section data-fl="olivier" aria-labelledby="ta1"><h2 id="ta1">Ta journée</h2><dl class="tuiles" id="tuiles-auj"></dl><p class="vide" id="auj-vide">Rien de noté pour l’instant. La journée t’attend.</p>
     <div class="deux" id="raccourcis"></div></section>
-  <section aria-labelledby="ta3" id="c-moncycle" hidden><h2 id="ta3">Ton cycle</h2><div class="faits" id="moncycle"></div></section>
-  <section aria-labelledby="ta2"><h2 id="ta2">Le mot de Marcel-Marius</h2><blockquote id="mot"></blockquote></section>
+  <section data-fl="tournesol" aria-labelledby="ta5" id="c-objmoment" hidden><h2 id="ta5">Tes objectifs du moment</h2><div id="objmoment"></div></section>
+  <section data-fl="pensee" aria-labelledby="ta3" id="c-moncycle" hidden><h2 id="ta3">Ton cycle</h2><div class="faits" id="moncycle"></div></section>
+  <section data-fl="laurier" aria-labelledby="ta2"><h2 id="ta2">Le mot de Marcel-Marius</h2><blockquote id="mot"></blockquote></section>
 </div>
 
 <div class="pan" id="p-entr" role="tabpanel" aria-labelledby="o-entr" hidden>
-  <section aria-labelledby="te5" id="c-choix"><h2 id="te5">Choisir une séance</h2>
+  <div class="sous" id="s-sport" role="group" aria-label="Partie de l’onglet Sport"><button type="button" data-p="seance" aria-pressed="true">Séance</button><button type="button" data-p="muscles" aria-pressed="false">Muscles</button><button type="button" data-p="progres" aria-pressed="false">Progrès</button></div>
+  <div class="pan" id="v-seance">
+  <section data-fl="trefle" aria-labelledby="te5" id="c-choix"><h2 id="te5">Choisir une séance</h2>
     <div class="moments" id="qs-types" role="group" aria-labelledby="te5"></div><p class="note" id="qs-repere"></p>
-    <div id="qs-suite" hidden><p id="qs-quoi"></p><div class="moments" id="qs-mat" role="group" aria-label="Matériel"></div>
+    <div id="qs-suite" hidden><p id="qs-quoi"></p><details class="pli" id="qs-pli"><summary>Mon matériel : <span id="qs-avec"></span></summary><p class="note">Touche tout ce que tu as sous la main. C’est gardé sur ce téléphone.</p><div class="moments" id="qs-mat" role="group" aria-label="Matériel"></div></details>
       <div id="qs-liste"></div><p class="note">Prends une charge qui te laisse encore deux répétitions en réserve à la fin de chaque série.</p>
       <button class="fort" id="qs-remplir" type="button">Remplir ma séance</button><p class="note" id="qs-dit" aria-live="polite"></p></div></section>
-  <section aria-labelledby="te1"><h2 id="te1">Noter une séance</h2>
+  <section data-fl="genet" aria-labelledby="te1"><h2 id="te1">Noter une séance</h2>
     <form id="fd"><label for="d-dit">Raconte ta séance</label>
       <textarea id="d-dit" maxlength="1500" placeholder="45 minutes de salle, squat 3 fois 10 à 40 kilos, pompes 3 fois 12"></textarea>
       <p class="note">Touche la zone, puis le micro de ton clavier pour dicter. Gemini remplit les cases, tu vérifies.</p>
@@ -300,21 +328,33 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
       <button class="fort" id="gs">Enregistrer la séance</button>
       <p class="msg" id="msgs" role="alert" hidden></p>
     </form><div id="t-bravo" aria-live="polite"></div></section>
-  <section aria-labelledby="te6" id="c-badges" hidden><h2 id="te6">Tes badges</h2><p class="note">Ce qui est gagné reste gagné, même après une pause.</p><div id="badges"></div></section>
-  <section aria-labelledby="te4" id="c-muscles"><h2 id="te4">Tes muscles</h2>
+  <section data-fl="fougere" aria-labelledby="te2"><h2 id="te2">Tes dernières séances</h2><div id="seances"></div></section>
+  </div>
+  <div class="pan" id="v-muscles" hidden>
+  <section data-fl="grenadier" aria-labelledby="te4" id="c-muscles"><h2 id="te4">Tes muscles</h2>
     <div class="moments" id="m-duree" role="group" aria-label="Période" style="justify-content:center"></div>
     <div class="corps" id="corps-figs"></div>
     <p class="leg"><span>peu</span><i></i><span>beaucoup</span></p>
     <div id="m-detail" aria-live="polite"><p class="note">Touche un muscle pour voir ses séries.</p></div>
     <p class="note" id="m-inconnus" hidden></p></section>
-  <section aria-labelledby="te2"><h2 id="te2">Tes dernières séances</h2><div id="seances"></div></section>
-  <section aria-labelledby="te3" id="c-prog"><h2 id="te3">Tes exercices</h2><p class="note">La dernière fois et ton record. Touche un exercice pour voir sa courbe.</p><ul id="progres"></ul></section>
+  <section data-fl="marronnier" aria-labelledby="te7" id="c-anatomie"><h2 id="te7">Anatomie</h2><p class="note">Touche un muscle sur la planche, ou ouvre un groupe : à quoi il sert, et ce que tu fais pour lui.</p><div class="moments" id="an-duree" role="group" aria-label="Période"></div><div id="anatomie"></div></section>
+  </div>
+  <div class="pan" id="v-progres" hidden>
+  <section data-fl="cerisier" aria-labelledby="te8" id="c-objectifs" hidden><h2 id="te8">Tes objectifs</h2><div id="ob-barres"></div>
+    <details class="pli" id="ob-regler"><summary>Choisir mes objectifs</summary><form id="fo"><label for="ob-seances">Séances par semaine</label><input id="ob-seances" inputmode="numeric" autocomplete="off" placeholder="facultatif">
+      <div id="ob-exos"></div><button class="choix" id="ob-plus" type="button">Ajouter un exercice à atteindre</button>
+      <button class="fort" id="gob">Garder ces objectifs</button><p class="msg" id="msgo" role="alert" hidden></p></form></details></section>
+  <section data-fl="chevrefeuille" aria-labelledby="te9" id="c-evo" hidden><h2 id="te9">L’évolution de tes séances</h2><div class="moments" id="evo-vues" role="group" aria-label="Exercices comptés"></div><div id="evolution"></div></section>
+  <section data-fl="eglantine" aria-labelledby="te3" id="c-prog"><h2 id="te3">Tes exercices</h2><p class="note">La dernière fois et ton record. Touche un exercice pour voir sa courbe.</p><ul id="progres"></ul></section>
+  <section data-fl="chene" aria-labelledby="te6" id="c-badges" hidden><h2 id="te6">Tes badges</h2><p class="note">Ce qui est gagné reste gagné, même après une pause.</p><div id="badges"></div></section>
+  <p class="vide-nuit" id="pro-vide" hidden>Tes courbes et tes badges s’afficheront ici après ta première séance.</p>
+  </div>
 </div>
 
 <div class="pan" id="p-corps" role="tabpanel" aria-labelledby="o-corps" hidden>
   <div class="sous" id="s-corps" role="group" aria-label="Partie de l’onglet Mesures"><button type="button" id="s-mes" aria-pressed="true">Mesures</button><button type="button" id="s-cyc" aria-pressed="false">Cycle</button></div>
   <div class="pan" id="m-corps">
-  <section aria-labelledby="tc1"><h2 id="tc1">Noter une mesure</h2>
+  <section data-fl="prele" aria-labelledby="tc1"><h2 id="tc1">Noter une mesure</h2>
     <form id="fm">
       <div class="champs">
         <div data-k="poids"><label for="j-poids">Poids (kg)</label><input id="j-poids" inputmode="decimal" autocomplete="off" placeholder=""></div><div data-k="ventre"><label for="j-ventre">Ventre (cm)</label><input id="j-ventre" inputmode="decimal" autocomplete="off" placeholder=""></div>
@@ -329,32 +369,32 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
       <p class="note" style="margin:.8rem 0 0">Au réveil, à jeun. Remplis seulement ce que tu as mesuré.</p>
     </form></section>
   <div class="sous" id="durees" role="group" aria-label="Période des courbes"></div>
-  <section aria-labelledby="tc3" data-k="poids"><h2 id="tc3">Poids</h2><p class="note">Points : tes pesées. Ligne : moyenne sur 7 jours, la seule à regarder. <span id="leg-regles" hidden>Bandes rouges : tes règles. </span>D’un jour à l’autre, un kilo de plus ou de moins, c’est surtout de l’eau.</p><div id="g-poids"></div></section>
-  <section aria-labelledby="tc4" data-k="ventre"><h2 id="tc4">Tour de ventre</h2><p class="note">À hauteur du nombril, à la fin d’une expiration normale, sans serrer.</p><div id="g-ventre"></div></section>
-  <section aria-labelledby="tc5" id="c-mens"><h2 id="tc5">Mensurations</h2><p class="note">Écart depuis ta première mesure. Touche un tour pour voir sa courbe. Bras contracté et mollet au plus large, cuisse à mi-hauteur, hanches au plus large des fessiers, poitrine sous les aisselles.</p><div class="clics" id="tours"></div><div id="g-tours"></div></section>
-  <section aria-labelledby="tc2" id="c-jours"><h2 id="tc2">Tes deux dernières semaines</h2><div id="g-corps"></div></section>
+  <section data-fl="poirier" aria-labelledby="tc3" data-k="poids"><h2 id="tc3">Poids</h2><p class="note">Points : tes pesées. Ligne : moyenne sur 7 jours, la seule à regarder. <span id="leg-regles" hidden>Bandes rouges : tes règles. </span>D’un jour à l’autre, un kilo de plus ou de moins, c’est surtout de l’eau.</p><div id="g-poids"></div></section>
+  <section data-fl="courge" aria-labelledby="tc4" data-k="ventre"><h2 id="tc4">Tour de ventre</h2><p class="note">À hauteur du nombril, à la fin d’une expiration normale, sans serrer.</p><div id="g-ventre"></div></section>
+  <section data-fl="jasmin" aria-labelledby="tc5" id="c-mens"><h2 id="tc5">Mensurations</h2><p class="note">Écart depuis ta première mesure. Touche un tour pour voir sa courbe. Bras contracté et mollet au plus large, cuisse à mi-hauteur, hanches au plus large des fessiers, poitrine sous les aisselles.</p><div class="clics" id="tours"></div><div id="g-tours"></div></section>
+  <section data-fl="lavande" aria-labelledby="tc2" id="c-jours"><h2 id="tc2">Tes deux dernières semaines</h2><div id="g-corps"></div></section>
   </div>
   <div class="pan" id="m-cycle" hidden>
-    <section aria-labelledby="ty0" id="c-horm"><h2 id="ty0">Avant de commencer</h2>
+    <section data-fl="sauge" aria-labelledby="ty0" id="c-horm"><h2 id="ty0">Avant de commencer</h2>
       <p class="note">Utilises-tu une contraception hormonale (pilule, stérilet hormonal, implant, anneau, patch) ? Elle change le cycle : dans ce cas, je note tes saignements sans calculer de jour ni de prévision.</p>
       <div class="deux" style="margin:0"><button class="choix" type="button" id="h-oui">Oui</button><button class="choix" type="button" id="h-non">Non</button></div>
       <p class="msg" id="msgh" role="alert" hidden></p></section>
-    <section aria-labelledby="ty1" id="c-ou"><h2 id="ty1">Ton cycle</h2><div id="y-ou"></div>
+    <section data-fl="coquelicot" aria-labelledby="ty1" id="c-ou"><h2 id="ty1">Ton cycle</h2><div id="y-ou"></div>
       <p class="note" style="margin:.8rem 0 0">Ce suivi ne sert ni de contraception, ni à prévoir une grossesse. L’ovulation est estimée à partir des dates : elle bouge facilement de plusieurs jours, et aucun jour n’est sans risque de grossesse.</p></section>
-    <section aria-labelledby="ty5" id="c-cal"><div class="nav"><button id="y-avant" type="button" aria-label="Mois précédent">‹</button><h2 id="ty5"></h2><button id="y-apres" type="button" aria-label="Mois suivant">›</button></div>
+    <section data-fl="liseron" aria-labelledby="ty5" id="c-cal"><div class="nav"><button id="y-avant" type="button" aria-label="Mois précédent">‹</button><h2 id="ty5"></h2><button id="y-apres" type="button" aria-label="Mois suivant">›</button></div>
       <p class="note">Touche un jour pour y mettre tes règles ou ce que tu ressens.</p><div class="mois fleuri" id="y-mois"></div><div id="y-jour" aria-live="polite"></div><p class="msg" id="msgy" role="alert" hidden></p>
       <p class="cles" id="y-cles"></p></section>
-    <section aria-labelledby="ty6" id="c-durs" hidden><h2 id="ty6">Tes jours plus durs</h2><div id="y-durs"></div></section>
-    <section aria-labelledby="ty2" id="c-noter"><h2 id="ty2">Noter</h2>
+    <section data-fl="camomille" aria-labelledby="ty6" id="c-durs" hidden><h2 id="ty6">Tes jours plus durs</h2><div id="y-durs"></div></section>
+    <section data-fl="tilleul" aria-labelledby="ty2" id="c-noter"><h2 id="ty2">Noter</h2>
       <form id="fc"><p class="rubr" id="r-flux">Règles</p><div class="moments" id="y-flux" role="group" aria-labelledby="r-flux"></div><p class="rubr" id="r-douleur">Douleur</p><div class="moments" id="y-douleur" role="group" aria-labelledby="r-douleur"></div><p class="rubr" id="r-humeur">Humeur</p><div class="moments" id="y-humeur" role="group" aria-labelledby="r-humeur"></div><p class="rubr" id="r-energie">Énergie</p><div class="moments" id="y-energie" role="group" aria-labelledby="r-energie"></div>
         <p class="rubr" id="r-ressentis">Ce que je ressens</p><div class="moments" id="y-ressentis" role="group" aria-labelledby="r-ressentis"></div><p class="note" id="y-aide" hidden>Si ça devient trop lourd, n’attends pas la fin du cycle pour en parler à quelqu’un. En cas d’idées noires, le 3114 répond jour et nuit, gratuitement.</p>
         <label for="y-note">Note</label><input id="y-note" maxlength="300" autocomplete="off" placeholder="facultatif">
         <button class="fort" id="gc">Enregistrer</button>
         <p class="msg" id="msgc" role="alert" hidden></p>
       </form></section>
-    <section aria-labelledby="ty3"><h2 id="ty3">Mes cycles</h2><div id="y-liste"></div>
+    <section data-fl="robinier" aria-labelledby="ty3"><h2 id="ty3">Mes cycles</h2><div id="y-liste"></div>
       <button class="lien" type="button" id="y-resume" hidden>Préparer un résumé pour mon médecin</button><div id="y-texte" hidden><label for="y-copie">À relire, puis à copier ou à montrer</label><textarea id="y-copie" readonly rows="11"></textarea><button class="choix" type="button" id="y-copier">Copier</button></div></section>
-    <section aria-labelledby="ty4"><h2 id="ty4">Ajouter des règles passées</h2>
+    <section data-fl="saule" aria-labelledby="ty4"><h2 id="ty4">Ajouter des règles passées</h2>
       <p class="note">Même approximatives, les dates des derniers mois permettent de prévoir plus tôt.</p>
       <form id="fp"><div class="champs"><div><label for="p-de">Premier jour</label><input type="date" id="p-de"></div><div><label for="p-a">Dernier jour</label><input type="date" id="p-a"></div></div>
         <button class="fort" id="gp">Ajouter</button><p class="msg" id="msgp" role="alert" hidden></p></form>
@@ -365,14 +405,14 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
 <div class="pan" id="p-nutri" role="tabpanel" aria-labelledby="o-nutri" hidden>
   <div class="sous quatre" role="group" aria-label="Partie de l’onglet Nutrition"><button type="button" id="s-jour" aria-pressed="true">Au jour le jour</button><button type="button" id="s-assiette" aria-pressed="false">Dans ton assiette</button><button type="button" id="s-cuisine" aria-pressed="false">Quoi cuisiner</button><button type="button" id="s-cibles" aria-pressed="false">Mes cibles</button></div>
   <div class="pan" id="n-jour">
-    <section aria-labelledby="t2"><h2 id="t2">Journal des repas</h2>
+    <section data-fl="aneth" aria-labelledby="t2"><h2 id="t2">Journal des repas</h2>
       <button class="choix" id="vers-saisie" type="button">+ Ajouter</button>
       <p class="total" id="total"></p><dl class="tuiles" id="tuiles"></dl><p class="reste" id="reste" hidden></p><p class="incomplet" id="incomplet" hidden></p><div id="liste" aria-live="polite"></div>
       <form id="fg" hidden><label for="g-dit">Corriger avec Gemini</label>
         <textarea id="g-dit" maxlength="500" placeholder="Par exemple : enlève le pain du déjeuner, je n’en ai pas mangé"></textarea>
         <button class="choix" id="g-envoi">Demander</button>
         <p class="msg" id="msgg" role="alert" hidden></p><div id="g-rep" aria-live="polite"></div></form></section>
-    <section aria-labelledby="t1"><h2 id="t1">Ajouter</h2>
+    <section data-fl="carotte" aria-labelledby="t1"><h2 id="t1">Ajouter</h2>
       <div class="moments" id="moments" role="group" aria-label="Moment du repas"></div>
       <label for="texte">Qu’as-tu mangé ?</label>
       <textarea id="texte" maxlength="500" placeholder="Par exemple : omelette de 2 œufs, salade verte, une tranche de pain"></textarea>
@@ -385,19 +425,19 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
       <button class="fort" id="noter" type="button">Ajouter</button>
       <p class="msg" id="msg" role="alert" hidden></p>
     </section>
-    <section aria-labelledby="t4" id="c-macros"><h2 id="t4">Macros</h2><div id="invite" hidden><p class="note">Choisis tes cibles quand tu veux : une minute, quelques questions, et les pourcentages apparaissent ici.</p><button class="choix" id="vers-cibles" type="button">Choisir mes cibles</button></div><div id="g-nutri"></div><p class="note lire-m">Une barre par jour. Courbe : moyenne des sept derniers jours, sans la journée en cours (barre pâle). Pointillés : ta cible. Touche une barre pour lire sa valeur.</p></section>
+    <section data-fl="noisetier" aria-labelledby="t4" id="c-macros"><h2 id="t4">Macros</h2><div id="invite" hidden><p class="note">Choisis tes cibles quand tu veux : une minute, quelques questions, et les pourcentages apparaissent ici.</p><button class="choix" id="vers-cibles" type="button">Choisir mes cibles</button></div><div id="g-nutri"></div><p class="note lire-m">Une barre par jour. Courbe : moyenne des sept derniers jours, sans la journée en cours (barre pâle). Pointillés : ta cible. Touche une barre pour lire sa valeur.</p></section>
   </div>
   <div class="pan" id="n-assiette" hidden></div>
   <div class="pan" id="n-cuisine" hidden>
-    <section aria-labelledby="tq1"><h2 id="tq1">Quoi cuisiner</h2>
+    <section data-fl="ciboulette" aria-labelledby="tq1"><h2 id="tq1">Quoi cuisiner</h2>
       <div class="moments" id="q-filtres" role="group" aria-label="Choisir les recettes"></div>
       <details id="q-frigo"><summary>Ce que j’ai dans la cuisine</summary><p class="note">Touche ce que tu as : les recettes se rangent toutes seules. C’est gardé sur ce téléphone.</p><div class="moments" id="q-ing"></div></details>
       <div class="moments" id="q-parts" role="group" aria-label="Nombre de personnes"></div>
       <div id="q-liste"></div></section>
   </div>
   <div class="pan" id="n-cibles" hidden>
-    <section aria-labelledby="tk0" id="c-maintien" hidden><h2 id="tk0">Mon besoin mesuré</h2><div id="k-mesure"></div></section>
-    <section aria-labelledby="tk1"><h2 id="tk1">Estimer mes besoins</h2>
+    <section data-fl="pommier" aria-labelledby="tk0" id="c-maintien" hidden><h2 id="tk0">Mon besoin mesuré</h2><div id="k-mesure"></div></section>
+    <section data-fl="thym" aria-labelledby="tk1"><h2 id="tk1">Estimer mes besoins</h2>
       <p class="note" id="k-source">Le calcul part de ta taille, de ton poids et de ton activité. C’est un point de départ, pas une mesure : ton besoin réel peut s’en écarter de 10 % ou plus.</p>
       <form id="fk">
         <div class="champs">
@@ -413,7 +453,7 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
         <button class="fort" id="k-calcul">Estimer</button>
         <p class="msg" id="msgk" role="alert" hidden></p>
       </form></section>
-    <section aria-labelledby="tk2" id="c-cibles"><h2 id="tk2">Mes cibles du jour</h2>
+    <section data-fl="ble" aria-labelledby="tk2" id="c-cibles"><h2 id="tk2">Mes cibles du jour</h2>
       <div id="k-dit" aria-live="polite"></div>
       <form id="fv">
         <div class="champs trois">
@@ -432,17 +472,17 @@ body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] 
 </div>
 
 <div class="pan" id="p-bilans" role="tabpanel" aria-labelledby="o-bilans" hidden>
-  <section aria-labelledby="tb1"><div class="nav"><button id="b-avant" type="button" aria-label="Semaine précédente">‹</button><h2 id="tb1"></h2><button id="b-apres" type="button" aria-label="Semaine suivante">›</button></div>
+  <section data-fl="eucalyptus" aria-labelledby="tb1"><div class="nav"><button id="b-avant" type="button" aria-label="Semaine précédente">‹</button><h2 id="tb1"></h2><button id="b-apres" type="button" aria-label="Semaine suivante">›</button></div>
     <p class="note" id="b-dit"></p>
     <table><thead><tr><th scope="col">Moyenne par jour noté</th><th scope="col">Semaine</th><th scope="col">Celle d’avant</th></tr></thead><tbody id="bilan"></tbody></table></section>
-  <section aria-labelledby="tb2"><h2 id="tb2">Le mois en un coup d’œil</h2><p class="note">Touche un jour pour l’ouvrir.</p>
+  <section data-fl="chardon" aria-labelledby="tb2"><h2 id="tb2">Le mois en un coup d’œil</h2><p class="note">Touche un jour pour l’ouvrir.</p>
     <div class="mois" id="mois"></div>
     <p class="cles"><span><i class="r"></i>repas notés</span><span><i class="s"></i>séance</span><span id="cle-p"><i class="p"></i>pesée</span></p><p class="note" id="mois-dit" style="margin:.6rem 0 0"></p></section>
 </div>
 
 <div class="pan" id="p-lire" role="tabpanel" aria-labelledby="o-lire" hidden>
-  <section aria-labelledby="tl1"><h2 id="tl1">Le Mistral du jour</h2><div id="actus"></div></section>
-  <section aria-labelledby="tl2" id="c-anglais" hidden><h2 id="tl2">L’anglais du jour</h2><div id="anglais"></div></section>
+  <section data-fl="mimosa" aria-labelledby="tl1"><h2 id="tl1">Le Mistral du jour</h2><div id="actus"></div></section>
+  <section data-fl="iris" aria-labelledby="tl2" id="c-anglais" hidden><h2 id="tl2">L’anglais du jour</h2><div id="anglais"></div></section>
 </div>
 </main>
 </div>
@@ -457,7 +497,7 @@ let CODE = '';
 // Deux façons d'arriver ici : servie par Google (google.script.run), ou par GitHub, qui interroge le script à distance.
 const DISTANT = !(window.google && google.script);
 let SCRIPT = ''; // numéro du déploiement, à distance seulement
-const PAGE_VERSION = 'essai 0.25';
+const PAGE_VERSION = 'essai 0.26';
 const appeler = (nom, ...args) => DISTANT ? distant(nom, args) : new Promise((ok, non) => google.script.run.withSuccessHandler(ok).withFailureHandler(non)[nom](CODE, ...args));
 async function distant(f, args) {
   const corps = JSON.stringify({ f, a: [CODE, ...args] });
@@ -537,7 +577,7 @@ function dessiner() {
   $('titre').textContent = TITRES[onglet];
   $('date').textContent = joli(E.aujourdhui) + (E.prenom && onglet === 'auj' ? ' · ' + E.prenom : '');
   feter();
-  $('navjour').hidden = !['entr', 'corps', 'nutri'].includes(onglet) || (onglet === 'nutri' && partie !== 'jour');
+  $('navjour').hidden = !['entr', 'corps', 'nutri'].includes(onglet) || (onglet === 'nutri' && partie !== 'jour') || (onglet === 'entr' && partieSport !== 'seance');
   $('cal').max = E.aujourdhui; $('cal').value = E.jour;
   $('jour').textContent = auj ? 'Aujourd’hui' : joli(E.jour);
   $('apres').disabled = E.jour >= E.aujourdhui;
@@ -576,10 +616,10 @@ function dessinerJour() {
     h.seance && tuile('Séance', h.seance, h.duree ? h.duree + ' min' : '', 'prot'),
   ].filter(Boolean));
   $('tuiles-auj').replaceChildren(...l); $('tuiles-auj').hidden = !l.length; $('auj-vide').hidden = !!l.length;
-  const vers = (nom, o, cible) => { const b = mk('button', 'choix', nom); b.onclick = async () => { if (o === 'nutri') partie = 'jour'; if (o === 'corps') partieCorps = 'mesures'; await montrer(o); if (o === onglet) $(cible).focus(); }; return b; };
+  const vers = (nom, o, cible) => { const b = mk('button', 'choix', nom); b.onclick = async () => { if (o === 'nutri') partie = 'jour'; if (o === 'entr') partieSport = 'seance'; if (o === 'corps') partieCorps = 'mesures'; await montrer(o); if (o === onglet) $(cible).focus(); }; return b; };
   $('raccourcis').replaceChildren(...[vers('Noter un repas', 'nutri', 'texte'), vers('Noter une séance', 'entr', 'j-seance'),
     suit('sommeil') ? vers('Noter ma nuit', 'corps', 'j-sommeil') : suit('poids') && vers('Noter une mesure', 'corps', 'j-poids'), vers('Lire le journal', 'lire', 'o-lire')].filter(Boolean));
-  dessinerBravo();
+  dessinerBravo(); dessinerObjMoment();
   const c = motDuCycle(); $('c-moncycle').hidden = !c;
   if (c) { const q = mk('p'), z = mk('span'), b = vers('Ouvrir', 'corps', 'y-avant'); q.innerHTML = '<svg aria-hidden="true"><use href="#s-' + c.signe + '"/></svg>'; z.append(mk('b', '', c.dans ? 'Règles dans ' + (c.sur ? '' : 'environ ') + nJours(c.dans) : 'Jour ' + c.jour), c.mot); q.append(z); b.className = 'lien'; b.onclick = async () => { partieCorps = 'cycle'; await montrer('corps'); }; $('moncycle').replaceChildren(q, b); }
   $('mot').textContent = MOTS[Math.floor(enDate(E.aujourdhui).getTime() / 864e5) % MOTS.length];
@@ -825,6 +865,7 @@ function tuilesMesure(x, u, c, taille) {
   return d;
 }
 // Une courbe dans le temps : la place d'un point est sa vraie date. Un appui écrit la mesure la plus proche.
+// ligne : true = moyenne sur sept jours ; une Map (jour -> valeur) = cette ligne-là.
 function courbe(nom, tout, dire, couleur, ligne, bandes = [], jours = duree) {
   const fin = E.aujourdhui, debut = jours ? plus(fin, -jours) : tout[0][0], pts = tout.filter(x => x[0] >= debut);
   const fig = mk('figure', 'graph'), cap = mk('figcaption'), val = mk('output'), cadre = mk('div', 'courbe'), bouts = mk('div', 'bouts');
@@ -836,7 +877,7 @@ function courbe(nom, tout, dire, couleur, ligne, bandes = [], jours = duree) {
   if (ligne && pts.length > 1) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
-    p.setAttribute('d', 'M' + pts.map(x => X(x[0]).toFixed(1) + ' ' + Y(moy7(tout, x[0])).toFixed(1)).join('L')); svg.append(p); cadre.append(svg);
+    p.setAttribute('d', 'M' + pts.map(x => X(x[0]).toFixed(1) + ' ' + Y(ligne === true ? moy7(tout, x[0]) : ligne.get(x[0])).toFixed(1)).join('L')); svg.append(p); cadre.append(svg);
   }
   const ronds = pts.map(x => { const i = mk('i'); i.style.left = X(x[0]) + '%'; i.style.top = Y(x[1]) + '%'; cadre.append(i); return i; });
   const repos = pts.length + (pts.length > 1 ? ' mesures' : ' mesure'); val.textContent = repos;
@@ -1363,7 +1404,13 @@ $('k-retirer').onclick = async () => { if (await garderCibles({ souhaite: null }
 
 // ---- Entraînement
 const enExo = ([, nom, se, re, ch]) => nom + (se && re ? ' : ' + se + ' × ' + re : se ? ' : ' + se + (se > 1 ? ' séries' : ' série') : re ? ' : ' + re + ' répétitions' : '') + (ch !== '' ? ' à ' + nb(ch) + ' kg' : '');
+let partieSport = 'seance'; // Sport : 'seance', 'muscles' ou 'progres'
+const voirSport = p => { partieSport = p; dessiner(); };
+document.querySelectorAll('#s-sport button').forEach(b => { b.onclick = () => voirSport(b.dataset.p); });
+// Une séance qui n'a pas pu s'enregistrer : on revient à son formulaire.
+const versSeance = () => { partieSport = 'seance'; if (onglet === 'entr') dessiner(); else montrer('entr'); };
 function dessinerSport() {
+  document.querySelectorAll('#s-sport button').forEach(b => { const oui = b.dataset.p === partieSport; b.setAttribute('aria-pressed', oui); $('v-' + b.dataset.p).hidden = !oui; });
   $('te1').textContent = E.jour === E.aujourdhui ? 'Noter une séance' : 'Séance du ' + long(E.jour);
   const jours = [...new Set([...Object.keys(E.histo).filter(j => E.histo[j].seance), ...E.exercices.map(x => x[0])])].sort().reverse().slice(0, 10), records = tousRecords();
   $('seances').replaceChildren(...(jours.length ? jours.map(j => {
@@ -1391,7 +1438,8 @@ function dessinerSport() {
     li.append(b); if (ouvert) li.append(p.pts.length ? courbe(p.quoi, p.pts, p.dire, 'prot', false, [], 0) : mk('p', 'note', 'Note la charge ou les répétitions pour voir une courbe.'));
     return li;
   }));
-  dessinerMuscles(); dessinerChoix(); dessinerBadges();
+  dessinerMuscles(); dessinerChoix(); dessinerBadges(); dessinerEvolution(); dessinerObjectifs(); if (partieSport === 'muscles') ANATOMIE.dessiner();
+  $('pro-vide').hidden = ['c-objectifs', 'c-evo', 'c-prog', 'c-badges'].some(k => !$(k).hidden);
   $('noms').replaceChildren(...[...new Set([...noms, 'Presse à cuisses', 'Squat', 'Fentes', 'Hip thrust', 'Leg curl', 'Développé couché', 'Développé épaules', 'Tirage vertical', 'Tirage horizontal', 'Élévations latérales', 'Curl', 'Extension triceps', 'Gainage'])].map(n => { const o = mk('option'); o.value = n; return o; }));
 }
 let exoOuvert = '', muscle = '', jourMuscles = 7;
@@ -1567,7 +1615,7 @@ const SILHOUETTE = (() => {
     fig.append(svg, mk('figcaption', '', s === 'F' ? 'Fig. 1. Face' : 'Fig. 2. Dos'));
     return fig;
   };
-  return { figure };
+  return { figure, gravure: { SIL, LN, curve, pen, fibres, tete } }; // gravure : ce que la carte Anatomie réutilise
 })();
 
 // Le muscle principal d'un exercice, puis ceux qui aident, d'après son nom. La première règle qui convient gagne.
@@ -1622,25 +1670,26 @@ function ajouterExo(x) {
   return d;
 }
 // Séances au choix : elle prend un type de séance, la page propose des mouvements et, pour chacun, plusieurs façons de le faire.
-// [ce que fait le mouvement, [exercice, matériel]…] ; matériel : m = salle, h = haltères, c = sans rien. Les noms doivent être reconnus par MUSCLES.
+// [ce que fait le mouvement, [exercice, matériel]…], du plus voulu au moins voulu. Matériel : lettres de MATERIEL ; « bn » = barre ET banc, « h|k » = haltères OU kettlebells, '' = rien.
+// Même liste de matériel que le générateur du carnet d'origine. Les noms doivent être reconnus par MUSCLES, avec le même muscle principal dans tout le mouvement.
 const MOUVEMENTS = {
-  genoux: ['Plier les genoux', ['Presse à cuisses', 'm'], ['Squat', 'm'], ['Squat gobelet', 'h'], ['Squat sans charge', 'c']],
-  hanches: ['Se pencher, dos droit', ['Soulevé de terre roumain', 'm'], ['Soulevé de terre roumain haltères', 'h'], ['Good morning sans charge', 'c']],
-  bassin: ['Monter le bassin', ['Hip thrust', 'm'], ['Hip thrust haltère', 'h'], ['Pont fessier', 'c']],
-  fentes: ['Une jambe à la fois', ['Fentes guidées', 'm'], ['Fentes haltères', 'h'], ['Fentes bulgares', 'h'], ['Fentes', 'c']],
-  ischios: ['Ramener les talons', ['Leg curl', 'm'], ['Leg curl haltère', 'h'], ['Leg curl glissé au sol', 'c']],
-  mollets: ['Monter sur la pointe des pieds', ['Mollets machine', 'm'], ['Mollets haltères', 'h'], ['Mollets debout', 'c']],
-  devant: ['Pousser devant soi', ['Chest press', 'm'], ['Développé couché', 'm'], ['Développé couché haltères', 'h'], ['Pompes', 'c'], ['Pompes sur les genoux', 'c']],
-  incline: ['Pousser vers le haut, incliné', ['Développé incliné machine', 'm'], ['Développé incliné haltères', 'h'], ['Pompes pieds surélevés', 'c']],
-  dessus: ['Pousser au-dessus de la tête', ['Développé épaules machine', 'm'], ['Développé épaules haltères', 'h'], ['Pompes piquées', 'c']],
-  cotes: ['Lever les bras sur les côtés', ['Élévations latérales poulie', 'm'], ['Élévations latérales', 'h'], ['Élévations latérales avec bouteilles', 'c']],
-  triceps: ['Tendre les bras', ['Extension triceps poulie', 'm'], ['Extension triceps haltère', 'h'], ['Dips sur chaise', 'c']],
-  haut: ['Tirer de haut en bas', ['Tirage vertical', 'm'], ['Traction assistée', 'm'], ['Traction', 'm'], ['Pull-over haltère', 'h'], ['Tirage au sol avec serviette', 'c']],
-  vers: ['Tirer vers soi', ['Tirage horizontal', 'm'], ['Rowing haltère', 'h'], ['Rowing sous une table', 'c']],
-  arriere: ['Ouvrir les épaules vers l’arrière', ['Face pull', 'm'], ['Oiseau haltères', 'h'], ['Oiseau au sol', 'c']],
-  biceps: ['Plier les bras', ['Curl poulie', 'm'], ['Curl haltères', 'h'], ['Curl avec un sac', 'c']],
-  dos: ['Renforcer le bas du dos', ['Extension du dos', 'm'], ['Superman', 'c']],
-  abdos: ['Tenir le ventre', ['Crunch machine', 'm'], ['Gainage', 'c'], ['Dead bug', 'c']],
+  genoux: ['Plier les genoux', ['Presse à cuisses', 'm'], ['Squat', 'b'], ['Squat gobelet', 'h|k'], ['Squat élastique', 'e'], ['Squat sans charge', ''], ['Squat bulgare sans charge', '']],
+  hanches: ['Se pencher, dos droit', ['Soulevé de terre roumain', 'b'], ['Soulevé de terre roumain haltères', 'h'], ['Soulevé de terre roumain kettlebell', 'k'], ['Good morning élastique', 'e'], ['Good morning sans charge', '']],
+  bassin: ['Monter le bassin', ['Hip thrust', 'm|bn'], ['Hip thrust haltère', 'hn'], ['Pont fessier barre', 'b'], ['Pont fessier haltère', 'h'], ['Pont fessier élastique', 'e'], ['Pont fessier', ''], ['Pont fessier sur une jambe', '']],
+  fentes: ['Une jambe à la fois', ['Fentes guidées', 'm'], ['Fentes haltères', 'h'], ['Fentes bulgares', 'hn'], ['Fentes kettlebell', 'k'], ['Fentes barre', 'b'], ['Fentes', ''], ['Fentes arrière', '']],
+  ischios: ['Ramener les talons', ['Leg curl', 'm'], ['Leg curl haltère', 'h'], ['Leg curl élastique', 'e'], ['Leg curl aux sangles', 's'], ['Leg curl glissé au sol', '']],
+  mollets: ['Monter sur la pointe des pieds', ['Mollets machine', 'm'], ['Mollets haltères', 'h'], ['Mollets kettlebell', 'k'], ['Mollets barre', 'b'], ['Mollets debout', ''], ['Mollets sur une jambe', '']],
+  devant: ['Pousser devant soi', ['Chest press', 'm'], ['Développé couché', 'bn'], ['Développé couché haltères', 'hn'], ['Développé au sol haltères', 'h'], ['Développé au sol kettlebell', 'k'], ['Développé au sol barre', 'b'], ['Pompes aux anneaux', 's'], ['Développé pectoraux élastique', 'e'], ['Pompes', ''], ['Pompes sur les genoux', '']],
+  incline: ['Pousser vers le haut, incliné', ['Développé incliné machine', 'm'], ['Développé incliné haltères', 'hn'], ['Développé incliné barre', 'bn'], ['Développé incliné élastique', 'e'], ['Pompes pieds surélevés', '']],
+  dessus: ['Pousser au-dessus de la tête', ['Développé épaules machine', 'm'], ['Développé épaules haltères', 'h'], ['Développé militaire barre', 'b'], ['Développé épaules kettlebell', 'k'], ['Développé épaules élastique', 'e'], ['Pompes piquées', '']],
+  cotes: ['Lever les bras sur les côtés', ['Élévations latérales poulie', 'p'], ['Élévations latérales machine', 'm'], ['Élévations latérales', 'h'], ['Élévations latérales élastique', 'e'], ['Élévations latérales avec bouteilles', '']],
+  triceps: ['Tendre les bras', ['Extension triceps poulie', 'p'], ['Extension triceps haltère', 'h|k'], ['Dips aux barres', 'd'], ['Barre au front', 'bn'], ['Extension triceps élastique', 'e'], ['Extension triceps aux sangles', 's'], ['Dips sur chaise', '']],
+  haut: ['Tirer de haut en bas', ['Tirage vertical', 'p|m'], ['Traction assistée', 'm|te'], ['Traction', 't'], ['Tirage vertical élastique', 'e'], ['Pull-over haltère', 'h|k'], ['Tirage au sol avec serviette', '']],
+  vers: ['Tirer vers soi', ['Tirage horizontal', 'p|m'], ['Rowing haltère', 'h'], ['Rowing kettlebell', 'k'], ['Rowing barre', 'b'], ['Rowing aux sangles', 's'], ['Rowing élastique', 'e'], ['Rowing sous une table', ''], ['Rowing assis à la serviette', '']],
+  arriere: ['Ouvrir les épaules vers l’arrière', ['Face pull', 'p'], ['Oiseau machine', 'm'], ['Oiseau haltères', 'h'], ['Face pull élastique', 'e'], ['Face pull aux sangles', 's'], ['Oiseau au sol', '']],
+  biceps: ['Plier les bras', ['Curl poulie', 'p'], ['Curl machine', 'm'], ['Curl haltères', 'h'], ['Curl marteau', 'h'], ['Curl barre', 'b'], ['Curl kettlebell', 'k'], ['Curl élastique', 'e'], ['Curl aux sangles', 's'], ['Curl avec un sac', ''], ['Curl à la serviette', '']],
+  dos: ['Renforcer le bas du dos', ['Extension du dos', 'm'], ['Superman', ''], ['Bird dog', '']],
+  abdos: ['Tenir le ventre', ['Crunch machine', 'm'], ['Crunch poulie', 'p'], ['Relevé de jambes suspendu', 't'], ['Relevé de jambes aux barres', 'd'], ['Gainage', ''], ['Dead bug', '']],
 };
 const TYPES = {
   full: ['Full body', 'tout le corps', ['genoux', 'devant', 'vers', 'hanches', 'dessus', 'abdos']],
@@ -1650,17 +1699,18 @@ const TYPES = {
   pull: ['Pull', 'tirer : dos, arrière des épaules, biceps', ['haut', 'vers', 'arriere', 'biceps', 'dos']],
   jambes: ['Jambes', 'cuisses, fessiers, mollets', ['genoux', 'hanches', 'bassin', 'fentes', 'ischios', 'mollets']],
 };
-const MATERIEL = { m: 'En salle', h: 'Haltères', c: 'Sans matériel' };
-const split = { type: '', mat: '', pris: {} };
-try { const x = JSON.parse(localStorage.getItem('carnet-split') || '{}'); if (MATERIEL[x.mat]) split.mat = x.mat; } catch (e) { /* choix oublié, sans conséquence */ }
+const MATERIEL = [['t', 'Barre de traction'], ['h', 'Haltères'], ['k', 'Kettlebells'], ['b', 'Barre et disques'], ['n', 'Banc'], ['e', 'Élastiques'], ['s', 'Sangles, anneaux'], ['d', 'Barres à dips'], ['p', 'Poulies'], ['m', 'Machines']];
+const split = { type: '', mat: '*', pris: {} }; // mat : « * » = salle complète, '' = sans matériel, sinon les lettres de ce qu'elle a
+try { const x = JSON.parse(localStorage.getItem('carnet-split') || '{}'); if (typeof x.avec === 'string') split.mat = x.avec === '*' ? '*' : MATERIEL.map(m => m[0]).filter(l => x.avec.includes(l)).join(''); else if (x.mat) split.mat = { h: 'h', c: '' }[x.mat] ?? '*'; } catch (e) { /* choix oublié, sans conséquence */ }
+const faisable = besoin => split.mat === '*' || besoin.split('|').some(b => [...b].every(l => split.mat.includes(l)));
 const memeNom = x => plat(x).trim();
 // La dernière fois de chaque exercice, du plus récent au plus ancien.
 function dernieresFois() { const m = new Map(); E.exercices.slice().sort((a, b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0).forEach(x => { const k = memeNom(x[1]); if (!m.has(k)) m.set(k, x); }); return m; }
 // Les façons de faire un mouvement : celles qu'elle a déjà notées d'abord. Un exercice à elle rejoint le premier mouvement du même muscle.
 function facons(cle, liste, fois) {
   const connus = new Set(Object.values(MOUVEMENTS).flatMap(m => m.slice(1).map(x => memeNom(x[0])))), muscle = k => musclesDe(MOUVEMENTS[k][1][0])[0], siens = [];
-  if (split.mat !== 'c' && split.mat !== 'h' && liste.find(k => muscle(k) === muscle(cle)) === cle) fois.forEach((x, k) => { if (!connus.has(k) && musclesDe(x[1])[0] === muscle(cle)) siens.push(x[1]); });
-  const tous = MOUVEMENTS[cle].slice(1), filtre = tous.filter(x => !split.mat || x[1] === split.mat), l = [...siens.slice(0, 4), ...(filtre.length ? filtre : tous.filter(x => x[1] === 'c')).map(x => x[0])], rang = n => { const x = fois.get(memeNom(n)); return x ? x[0] : ''; };
+  if (split.mat === '*' && liste.find(k => muscle(k) === muscle(cle)) === cle) fois.forEach((x, k) => { if (!connus.has(k) && musclesDe(x[1])[0] === muscle(cle)) siens.push(x[1]); });
+  const l = [...siens.slice(0, 4), ...MOUVEMENTS[cle].slice(1).filter(x => faisable(x[1])).map(x => x[0])], rang = n => { const x = fois.get(memeNom(n)); return x ? x[0] : ''; };
   return l.map((n, i) => [n, rang(n), i]).sort((a, b) => a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : a[2] - b[2]).map(x => x[0]);
 }
 // Push, pull ou jambes : lequel attend depuis le plus longtemps ? Un repère, pas une consigne.
@@ -1676,7 +1726,10 @@ function dessinerChoix() {
   groupe('qs-types', Object.entries(TYPES).map(([k, x]) => [k, x[0]]), split.type, k => { split.type = split.type === k ? '' : k; split.pris = {}; $('qs-dit').textContent = ''; });
   const repere = enAttente(); $('qs-repere').textContent = repere; $('qs-repere').hidden = !repere;
   $('qs-suite').hidden = !t; if (!t) return;
-  groupe('qs-mat', Object.entries(MATERIEL), split.mat, k => { split.mat = split.mat === k ? '' : k; split.pris = {}; try { localStorage.setItem('carnet-split', JSON.stringify({ mat: split.mat })); } catch (e) { /* gardé jusqu'à la fermeture */ } });
+const poser = m => { split.mat = m; split.pris = {}; try { localStorage.setItem('carnet-split', JSON.stringify({ avec: m })); } catch (e) { /* gardé jusqu'à la fermeture */ } dessinerChoix(); };
+  $('qs-mat').replaceChildren(...[['*', 'Salle complète'], ['', 'Sans matériel'], ...MATERIEL].map(([k, nom], i) => { const seul = i < 2, b = mk('button', '', nom), oui = seul ? split.mat === k : split.mat !== '*' && split.mat.includes(k); b.setAttribute('aria-pressed', oui);
+    b.onclick = () => { const deja = split.mat === '*' ? '' : split.mat; poser(seul ? k : MATERIEL.map(m => m[0]).filter(l => l === k ? !oui : deja.includes(l)).join('')); $('qs-mat').children[i].focus({ preventScroll: true }); }; return b; }));
+  $('qs-avec').textContent = split.mat === '*' ? 'Salle complète' : MATERIEL.filter(m => split.mat.includes(m[0])).map(m => m[1]).join(', ') || 'Sans matériel';
   $('qs-quoi').textContent = t[1].charAt(0).toUpperCase() + t[1].slice(1) + '. Pour chaque mouvement, prends l’exercice que tu veux.';
   $('qs-liste').replaceChildren(...t[2].map(cle => {
     const l = facons(cle, t[2], fois), d = mk('div', 'mvt'), lab = mk('label', '', MOUVEMENTS[cle][0]), s = mk('select'), p = mk('p', 'detail');
@@ -1760,9 +1813,584 @@ function dessinerBadges() {
 // Accueil : le dernier jour de séance, tant qu'il date de deux jours au plus.
 function dessinerBravo() {
   const l = joursDeSeance(), j = l[l.length - 1], m = j && ecartJours(j, E.aujourdhui) <= 2 ? motBravo(j) : null; $('c-bravo').hidden = !m; if (!m) return;
-  const b = mk('button', 'lien', 'Voir mes badges'); b.type = 'button'; b.onclick = async () => { await montrer('entr'); if (onglet === 'entr') $('c-badges').scrollIntoView({ block: 'start' }); };
+  const b = mk('button', 'lien', 'Voir mes badges'); b.type = 'button'; b.onclick = async () => { partieSport = 'progres'; await montrer('entr'); if (onglet === 'entr') $('c-badges').scrollIntoView({ block: 'start' }); };
   $('ta4').textContent = j === E.aujourdhui ? 'Bravo !' : 'Bravo pour ' + (j === plus(E.aujourdhui, -1) ? 'hier' : enDate(j).toLocaleDateString('fr-FR', { weekday: 'long' })) + ' !'; $('bravo').replaceChildren(m, b);
 }
+
+// Carte « Anatomie », reprise du carnet d'origine (anatomie.js) : les vingt groupes du corps, leurs muscles et leurs chefs, leur rôle, et les séries notées.
+// mv : mouvements reconnus d'après le nom de l'exercice (MVT, plus bas) ; sug : autres idées. Le texte est fixe, aucun appel.
+const ANATOMIE = (() => {
+  const A = {
+    'Biceps': { lat: 'Loge antérieure du bras', m: [
+      { n: 'Biceps brachial', l: 'Biceps brachii', r: 'Fléchit le coude et tourne la paume vers le haut (supination) ; aide à lever le bras devant.', mv: ['Curl biceps', 'Curl marteau', 'Tirage vertical', 'Tractions', 'Rowing'], sub: [
+        { n: 'Chef long', l: 'Caput longum', r: 'Côté extérieur ; étiré quand le bras passe derrière le corps.', sug: ['Curl incliné haltères', 'Curl poulie bras en arrière'] },
+        { n: 'Chef court', l: 'Caput breve', r: 'Côté intérieur ; travaille le plus bras devant le corps.', mv: ['Curl pupitre'] },
+      ] },
+      { n: 'Brachial', l: 'Brachialis', r: 'Sous le biceps : fléchisseur pur du coude, quelle que soit la prise. Il « pousse » le biceps et épaissit le bras.', mv: ['Curl marteau', 'Curl inversé', 'Curl biceps', 'Tractions'], sug: ['Curl Zottman'] },
+      { n: 'Coraco-brachial', l: 'Coracobrachialis', r: 'Petit muscle haut du bras : amène le bras en avant et vers le corps.', mv: ['Écarté', 'Développé couché'] },
+    ] },
+    'Triceps': { lat: 'Loge postérieure du bras', m: [
+      { n: 'Triceps brachial', l: 'Triceps brachii', r: 'Étend le coude ; les deux tiers du volume du bras.', mv: ['Extension triceps', 'Dips', 'Développé couché', 'Développé épaules', 'Pompes'], sub: [
+        { n: 'Chef long', l: 'Caput longum', r: 'Seul chef qui croise l’épaule : le plus gros, étiré bras au-dessus de la tête.', mv: ['Extension au-dessus de la tête'], sug: ['Barre au front'] },
+        { n: 'Chef latéral', l: 'Caput laterale', r: 'Face externe, le « fer à cheval » vu de côté ; très sollicité dans les mouvements lourds.', mv: ['Extension à la poulie', 'Dips'] },
+        { n: 'Chef médial', l: 'Caput mediale', r: 'Sous les deux autres, actif dans toute extension du coude, surtout en fin de mouvement.', mv: ['Extension à la poulie'], sug: ['Extension en prise inversée'] },
+      ] },
+      { n: 'Anconé', l: 'Anconeus', r: 'Petit muscle du coude : aide l’extension et stabilise l’articulation.', mv: ['Extension triceps'] },
+    ] },
+    'Avant-bras / grip': { lat: 'Avant-bras et main', m: [
+      { n: 'Brachio-radial', l: 'Brachioradialis', r: 'Fléchit le coude en prise neutre ou en pronation ; le gros relief du dessus de l’avant-bras.', mv: ['Curl marteau', 'Curl inversé'] },
+      { n: 'Fléchisseurs du poignet et des doigts', l: 'Loge antérieure', r: 'Ferment la main et plient le poignet : la force de prise.', mv: ['Curl poignets', 'Suspension à la barre', 'Portés', 'Soulevé de terre'], sub: [
+        { n: 'Fléchisseur radial du carpe', l: 'Flexor carpi radialis' },
+        { n: 'Fléchisseur ulnaire du carpe', l: 'Flexor carpi ulnaris' },
+        { n: 'Long palmaire', l: 'Palmaris longus', r: 'Absent chez environ une personne sur six.' },
+        { n: 'Fléchisseur superficiel des doigts', l: 'Flexor digitorum superficialis' },
+        { n: 'Fléchisseur profond des doigts', l: 'Flexor digitorum profundus', r: 'Le muscle de la prise en crochet (suspension).' },
+        { n: 'Long fléchisseur du pouce', l: 'Flexor pollicis longus' },
+      ] },
+      { n: 'Extenseurs du poignet et des doigts', l: 'Loge postérieure', r: 'Relèvent le poignet et ouvrent la main ; équilibrent les fléchisseurs (prévention du « tennis elbow »).', mv: ['Curl poignets inversé', 'Curl inversé'], sug: ['Rouleau de poignet', 'Élastique autour des doigts'], sub: [
+        { n: 'Long et court extenseurs radiaux du carpe', l: 'Extensor carpi radialis longus et brevis' },
+        { n: 'Extenseur ulnaire du carpe', l: 'Extensor carpi ulnaris' },
+        { n: 'Extenseur des doigts', l: 'Extensor digitorum' },
+        { n: 'Extenseurs du petit doigt et de l’index', l: 'Extensor digiti minimi, extensor indicis' },
+        { n: 'Long abducteur, court et long extenseurs du pouce', l: 'Abductor pollicis longus, extensor pollicis brevis et longus' },
+      ] },
+      { n: 'Pronateurs et supinateur', l: 'Pronatores, supinator', r: 'Tournent l’avant-bras paume en bas (pronateurs) ou en haut (supinateur, avec le biceps).', mv: ['Curl biceps'], sug: ['Rotation d’avant-bras au marteau (levier)'], sub: [
+        { n: 'Rond pronateur', l: 'Pronator teres' },
+        { n: 'Carré pronateur', l: 'Pronator quadratus' },
+        { n: 'Supinateur', l: 'Supinator' },
+      ] },
+      { n: 'Muscles de la main', l: 'Musculi manus', r: 'Pince et serrage fin : éminences thénar (pouce) et hypothénar (petit doigt), interosseux, lombricaux.', mv: ['Portés', 'Suspension à la barre'], sug: ['Pince de disques'] },
+    ] },
+    'Pectoraux': { lat: 'Paroi antérieure du thorax', m: [
+      { n: 'Grand pectoral', l: 'Pectoralis major', r: 'Amène le bras vers l’avant et vers le corps, le tourne vers l’intérieur.', mv: ['Développé couché', 'Développé incliné', 'Écarté', 'Pompes', 'Dips'], sub: [
+        { n: 'Faisceau claviculaire (haut)', l: 'Pars clavicularis', r: 'Part de la clavicule ; travaille le plus banc incliné à 30-45°.', mv: ['Développé incliné', 'Écarté incliné'], sug: ['Écarté poulie de bas en haut'] },
+        { n: 'Faisceau sterno-costal (milieu)', l: 'Pars sternocostalis', r: 'La plus grosse partie ; banc plat, pompes, écartés.', mv: ['Développé couché', 'Écarté', 'Pompes'] },
+        { n: 'Faisceau abdominal (bas)', l: 'Pars abdominalis', r: 'Part de la gaine des abdos ; bras qui descendent vers le bas.', mv: ['Dips'], sug: ['Écarté poulie de haut en bas', 'Développé décliné'] },
+      ] },
+      { n: 'Petit pectoral', l: 'Pectoralis minor', r: 'Sous le grand pectoral : abaisse et avance l’omoplate. Raide, il enroule les épaules.', mv: ['Dips', 'Pompes'] },
+      { n: 'Dentelé antérieur', l: 'Serratus anterior', r: 'Sur les côtes, sous l’aisselle : plaque l’omoplate et la fait monter quand le bras se lève.', mv: ['Pompes', 'Développé épaules'], sug: ['Pompes « plus » (pousser au-delà en fin de pompe)', 'Coup de poing à la poulie'] },
+      { n: 'Subclavier', l: 'Subclavius', r: 'Minuscule, sous la clavicule : la stabilise. Pas d’exercice dédié.' },
+    ] },
+    'Épaules (avant)': { lat: 'Deltoïde, partie antérieure', m: [
+      { n: 'Deltoïde antérieur', l: 'Deltoideus, pars clavicularis', r: 'Lève le bras devant et le tourne vers l’intérieur ; très travaillé par tous les développés.', mv: ['Développé épaules', 'Développé incliné', 'Développé couché', 'Pompes', 'Dips'], sug: ['Élévation frontale'] },
+    ] },
+    'Épaules (latéral)': { lat: 'Deltoïde, partie moyenne', m: [
+      { n: 'Deltoïde moyen', l: 'Deltoideus, pars acromialis', r: 'Écarte le bras sur le côté : la largeur des épaules. Peu touché par les développés, il demande ses élévations.', mv: ['Élévation latérale', 'Tirage haut kettlebell', 'Développé épaules'], sug: ['Élévation latérale à la poulie', 'Tirage menton prise large'] },
+    ] },
+    'Épaules (arrière)': { lat: 'Deltoïde, partie postérieure', m: [
+      { n: 'Deltoïde postérieur', l: 'Deltoideus, pars spinalis', r: 'Ramène le bras vers l’arrière et le tourne vers l’extérieur ; souvent en retard sur l’avant.', mv: ['Oiseau', 'Face pull', 'Rowing', 'Rotation externe'], sug: ['Rowing coudes ouverts'] },
+    ] },
+    'Coiffe des rotateurs': { lat: 'Musculi rotatores', m: [
+      { n: 'Supra-épineux', l: 'Supraspinatus', r: 'Au-dessus de l’omoplate : lance l’écartement du bras et centre la tête de l’humérus. Le tendon le plus souvent abîmé.', mv: ['Élévation latérale'], sug: ['Élévation en « Y » pouces vers le haut'] },
+      { n: 'Infra-épineux', l: 'Infraspinatus', r: 'Sous l’épine de l’omoplate : principal rotateur externe.', mv: ['Rotation externe', 'Face pull'], sug: ['Rotation externe couché sur le côté'] },
+      { n: 'Petit rond', l: 'Teres minor', r: 'Collé à l’infra-épineux : rotation externe.', mv: ['Rotation externe', 'Face pull'] },
+      { n: 'Subscapulaire', l: 'Subscapularis', r: 'Face avant de l’omoplate, contre les côtes : rotation interne, le plus fort des quatre.', mv: ['Tirage vertical', 'Développé couché'], sug: ['Rotation interne à la poulie'] },
+    ] },
+    'Dos (largeur)': { lat: 'Grand dorsal et grand rond', m: [
+      { n: 'Grand dorsal', l: 'Latissimus dorsi', r: 'Le plus grand muscle du haut du corps : tire le bras vers le bas et l’arrière. Donne la forme en V.', mv: ['Tirage vertical', 'Tractions', 'Pull-over', 'Rowing'], sub: [
+        { n: 'Fibres hautes et latérales', r: 'Tirages verticaux, coudes qui descendent sur les côtés.', mv: ['Tirage vertical', 'Tractions'] },
+        { n: 'Fibres basses (lombaires et iliaques)', r: 'Rowing coudes serrés le long du corps, pullover.', mv: ['Pull-over', 'Rowing à un bras'] },
+      ] },
+      { n: 'Grand rond', l: 'Teres major', r: 'Le « petit assistant » du grand dorsal, sous l’aisselle.', mv: ['Tirage vertical', 'Tractions', 'Pull-over'] },
+    ] },
+    'Dos (épaisseur)': { lat: 'Muscles entre les omoplates', m: [
+      { n: 'Rhomboïdes', l: 'Rhomboidei', r: 'Rapprochent les omoplates : la posture et l’épaisseur du milieu du dos.', mv: ['Rowing', 'Face pull', 'Oiseau'], sub: [
+        { n: 'Grand rhomboïde', l: 'Rhomboideus major' },
+        { n: 'Petit rhomboïde', l: 'Rhomboideus minor' },
+      ] },
+      { n: 'Trapèze moyen', l: 'Trapezius, pars transversa', r: 'Travaille avec les rhomboïdes dans tous les rowings.', mv: ['Rowing'] },
+      { n: 'Dentelés postérieurs', l: 'Serratus posterior superior et inferior', r: 'Fines lames respiratoires sous les rhomboïdes et le grand dorsal. Pas d’exercice dédié.' },
+    ] },
+    'Trapèzes': { lat: 'Trapezius et élévateur de la scapula', m: [
+      { n: 'Trapèze', l: 'Trapezius', r: 'Grand losange de la nuque au milieu du dos : bouge et tient l’omoplate.', sub: [
+        { n: 'Supérieur', l: 'Pars descendens', r: 'Hausse les épaules ; tient les charges portées.', mv: ['Haussement d’épaules', 'Portés', 'Tirage haut kettlebell'] },
+        { n: 'Moyen', l: 'Pars transversa', r: 'Serre les omoplates.', mv: ['Rowing', 'Face pull', 'Oiseau'] },
+        { n: 'Inférieur', l: 'Pars ascendens', r: 'Abaisse l’omoplate et la fait tourner bras levé ; souvent faible.', mv: ['Tractions scapulaires', 'Tirage vertical'], sug: ['Élévation en « Y » sur banc incliné'] },
+      ] },
+      { n: 'Élévateur de la scapula', l: 'Levator scapulae', r: 'Sur le côté du cou : hausse l’omoplate. Raide, il tire sur la nuque.', mv: ['Haussement d’épaules'] },
+    ] },
+    'Cou': { lat: 'Musculi colli', m: [
+      { n: 'Sterno-cléido-mastoïdien', l: 'Sternocleidomastoideus', r: 'Le relief en V à l’avant du cou : fléchit et tourne la tête.', mv: ['Flexion du cou'] },
+      { n: 'Fléchisseurs profonds', l: 'Longus colli, longus capitis', r: 'Contre les vertèbres : tiennent le cou droit. Souvent faibles chez qui travaille sur écran.', sug: ['Rentré du menton (chin tuck)'] },
+      { n: 'Scalènes', l: 'Scaleni', r: 'Inclinent la tête sur le côté et lèvent les premières côtes.', sug: ['Flexion latérale du cou'], sub: [
+        { n: 'Scalène antérieur', l: 'Scalenus anterior' },
+        { n: 'Scalène moyen', l: 'Scalenus medius' },
+        { n: 'Scalène postérieur', l: 'Scalenus posterior' },
+      ] },
+      { n: 'Extenseurs de la nuque', l: 'Splenius, semispinalis', r: 'Redressent et tournent la tête vers l’arrière.', mv: ['Extension du cou'], sub: [
+        { n: 'Splénius de la tête et du cou', l: 'Splenius capitis et cervicis' },
+        { n: 'Semi-épineux de la tête', l: 'Semispinalis capitis' },
+        { n: 'Sous-occipitaux', l: 'Recti et obliqui capitis', r: 'Quatre petits muscles sous le crâne : les mouvements fins de la tête.' },
+      ] },
+    ] },
+    'Abdos': { lat: 'Paroi abdominale', m: [
+      { n: 'Grand droit', l: 'Rectus abdominis', r: 'Les « tablettes » : enroule le buste (crunch) et le bassin (relevé de jambes).', mv: ['Crunch', 'Relevé de jambes'], sub: [
+        { n: 'Partie haute', r: 'Le buste vient vers le bassin.', mv: ['Crunch'] },
+        { n: 'Partie basse', r: 'Le bassin vient vers le buste.', mv: ['Relevé de jambes'] },
+      ] },
+      { n: 'Oblique externe', l: 'Obliquus externus abdominis', r: 'Sur les côtés, fibres en V : rotation et inclinaison du buste ; résiste aux charges portées d’un côté.', mv: ['Gainage', 'Portés'], sug: ['Pallof press', 'Bûcheron à la poulie'] },
+      { n: 'Oblique interne', l: 'Obliquus internus abdominis', r: 'Sous l’externe, fibres croisées : tourne le buste avec l’oblique externe opposé.', mv: ['Gainage', 'Portés'], sug: ['Pallof press'] },
+      { n: 'Transverse', l: 'Transversus abdominis', r: 'Ceinture profonde : serre le ventre et protège le bas du dos. Ne se voit pas.', mv: ['Gainage'], sug: ['Dead bug', 'Vacuum'] },
+      { n: 'Pyramidal', l: 'Pyramidalis', r: 'Petit triangle au bas du grand droit ; absent chez une personne sur cinq.' },
+      { n: 'Ilio-psoas (fléchisseurs de hanche)', l: 'Iliopsoas', r: 'Relie la colonne et le bassin au fémur : lève la cuisse.', mv: ['Relevé de jambes'], sub: [
+        { n: 'Grand psoas', l: 'Psoas major' },
+        { n: 'Iliaque', l: 'Iliacus' },
+        { n: 'Petit psoas', l: 'Psoas minor', r: 'Absent chez environ la moitié des gens.' },
+      ] },
+    ] },
+    'Lombaires': { lat: 'Muscles du bas du dos', m: [
+      { n: 'Érecteurs du rachis', l: 'Erector spinae', r: 'Deux colonnes le long des vertèbres : redressent et tiennent le dos droit sous charge.', mv: ['Extension du dos', 'Soulevé de terre', 'Soulevé de terre roumain', 'Swing kettlebell'], sub: [
+        { n: 'Ilio-costal', l: 'Iliocostalis', r: 'Le plus externe.' },
+        { n: 'Longissimus', l: 'Longissimus', r: 'Le plus long, au milieu.' },
+        { n: 'Épineux', l: 'Spinalis', r: 'Le plus proche des vertèbres.' },
+      ] },
+      { n: 'Multifides', l: 'Multifidus', r: 'Petits faisceaux profonds vertèbre par vertèbre : stabilité fine du bas du dos.', mv: ['Extension du dos'], sug: ['Bird dog'] },
+      { n: 'Carré des lombes', l: 'Quadratus lumborum', r: 'Entre la dernière côte et le bassin : incline le buste, tient le bassin à niveau.', mv: ['Portés', 'Gainage'], sug: ['Flexion latérale haltère'] },
+    ] },
+    'Quadriceps': { lat: 'Loge antérieure de la cuisse', m: [
+      { n: 'Quadriceps fémoral', l: 'Quadriceps femoris', r: 'Étend le genou : le plus gros muscle du corps.', mv: ['Squat', 'Presse à cuisses', 'Leg extension'], sub: [
+        { n: 'Droit fémoral', l: 'Rectus femoris', r: 'Seul chef qui croise aussi la hanche (il la fléchit) : peu étiré au squat, il se travaille surtout au leg extension.', mv: ['Leg extension'], sug: ['Sissy squat'] },
+        { n: 'Vaste latéral', l: 'Vastus lateralis', r: 'Le plus volumineux, face externe : la « largeur » de la cuisse.', mv: ['Squat', 'Presse à cuisses', 'Leg extension'], sug: ['Hack squat'] },
+        { n: 'Vaste médial', l: 'Vastus medialis', r: 'La « goutte d’eau » au-dessus du genou, côté intérieur : stabilise la rotule. Squats profonds.', mv: ['Squat', 'Leg extension'], sug: ['Fentes arrière', 'Squat talons surélevés'] },
+        { n: 'Vaste intermédiaire', l: 'Vastus intermedius', r: 'Sous le droit fémoral, contre l’os.', mv: ['Squat', 'Presse à cuisses', 'Leg extension'] },
+      ] },
+      { n: 'Articulaire du genou', l: 'Articularis genus', r: 'Minuscule, sous le vaste intermédiaire : remonte la capsule du genou. Travaille avec lui.' },
+      { n: 'Sartorius (couturier)', l: 'Sartorius', r: 'Le plus long muscle du corps, en écharpe sur la cuisse : fléchit hanche et genou. Pas d’exercice dédié.' },
+    ] },
+    'Ischios': { lat: 'Loge postérieure de la cuisse', m: [
+      { n: 'Biceps fémoral', l: 'Biceps femoris', r: 'Face externe : fléchit le genou, étend la hanche, tourne la jambe vers l’extérieur.', mv: ['Leg curl', 'Soulevé de terre roumain'], sub: [
+        { n: 'Chef long', l: 'Caput longum', r: 'Croise hanche et genou : charnières de hanche (soulevé roumain) et leg curl. Le plus souvent claqué en sprint.', mv: ['Soulevé de terre roumain', 'Leg curl'], sug: ['Nordic curl'] },
+        { n: 'Chef court', l: 'Caput breve', r: 'Ne croise que le genou : seul le leg curl le travaille.', mv: ['Leg curl'] },
+      ] },
+      { n: 'Semi-tendineux', l: 'Semitendinosus', r: 'Face interne, long tendon : flexion du genou, surtout jambe tournée vers l’intérieur.', mv: ['Leg curl', 'Soulevé de terre roumain'], sug: ['Nordic curl'] },
+      { n: 'Semi-membraneux', l: 'Semimembranosus', r: 'Sous le semi-tendineux, plus profond : extension de hanche et flexion du genou.', mv: ['Leg curl', 'Soulevé de terre roumain'] },
+      { n: 'Grand adducteur, partie ischio-jambière', l: 'Adductor magnus, pars ischiocondylaris', r: 'Travaille comme un ischio dans les charnières de hanche ; décrit dans « Adducteurs ».', mv: ['Soulevé de terre roumain', 'Soulevé de terre'] },
+    ] },
+    'Fessiers': { lat: 'Région glutéale', m: [
+      { n: 'Grand fessier', l: 'Gluteus maximus', r: 'Le plus puissant du corps : étend la hanche (se relever, pousser, sauter).', mv: ['Hip thrust', 'Squat', 'Soulevé de terre', 'Kickback fessiers', 'Swing kettlebell', 'Presse à cuisses'], sub: [
+        { n: 'Fibres basses', r: 'Extension de hanche pure : hip thrust, soulevé, squat profond.', mv: ['Hip thrust', 'Soulevé de terre', 'Squat'] },
+        { n: 'Fibres hautes', r: 'Aident à écarter la cuisse.', mv: ['Kickback fessiers', 'Abduction de hanche'] },
+      ] },
+      { n: 'Pelvi-trochantériens', l: 'Rotateurs externes profonds', r: 'Six petits muscles sous le grand fessier : tournent la cuisse vers l’extérieur, centrent la hanche.', sug: ['Rotation externe de hanche à l’élastique', 'Clamshell'], sub: [
+        { n: 'Piriforme', l: 'Piriformis', r: 'Peut irriter le nerf sciatique quand il est raide.' },
+        { n: 'Obturateur interne', l: 'Obturator internus' },
+        { n: 'Obturateur externe', l: 'Obturator externus' },
+        { n: 'Jumeau supérieur', l: 'Gemellus superior' },
+        { n: 'Jumeau inférieur', l: 'Gemellus inferior' },
+        { n: 'Carré fémoral', l: 'Quadratus femoris' },
+      ] },
+    ] },
+    'Abducteurs': { lat: 'Muscles latéraux de la hanche', m: [
+      { n: 'Moyen fessier', l: 'Gluteus medius', r: 'Sur le côté de la hanche : écarte la cuisse et tient le bassin à niveau à chaque pas.', mv: ['Abduction de hanche'], sug: ['Marche latérale à l’élastique', 'Squat sur une jambe'] },
+      { n: 'Petit fessier', l: 'Gluteus minimus', r: 'Sous le moyen fessier : mêmes rôles, plus profond.', mv: ['Abduction de hanche'] },
+      { n: 'Tenseur du fascia lata', l: 'Tensor fasciae latae', r: 'À l’avant de la hanche : écarte et fléchit la cuisse, tend la bandelette ilio-tibiale.', mv: ['Abduction de hanche'] },
+    ] },
+    'Adducteurs': { lat: 'Loge interne de la cuisse', m: [
+      { n: 'Grand adducteur', l: 'Adductor magnus', r: 'Le plus gros : ramène la cuisse et, par sa partie arrière, étend la hanche.', mv: ['Adduction de hanche', 'Squat sumo', 'Soulevé de terre'], sub: [
+        { n: 'Partie adductrice', l: 'Pars adductoria', mv: ['Adduction de hanche'] },
+        { n: 'Partie ischio-jambière', l: 'Pars ischiocondylaris', mv: ['Soulevé de terre roumain', 'Soulevé de terre'] },
+      ] },
+      { n: 'Long adducteur', l: 'Adductor longus', r: 'Le relief à l’intérieur du haut de la cuisse : souvent touché au foot.', mv: ['Adduction de hanche'], sug: ['Gainage Copenhague'] },
+      { n: 'Court adducteur', l: 'Adductor brevis', mv: ['Adduction de hanche'] },
+      { n: 'Pectiné', l: 'Pectineus', r: 'Ramène et fléchit la cuisse.', mv: ['Adduction de hanche'] },
+      { n: 'Gracile (droit interne)', l: 'Gracilis', r: 'Long et fin, croise aussi le genou.', mv: ['Adduction de hanche'] },
+    ] },
+    'Mollets': { lat: 'Jambe', m: [
+      { n: 'Triceps sural', l: 'Triceps surae', r: 'Pousse sur la pointe du pied (marcher, courir, sauter) ; se termine par le tendon d’Achille.', mv: ['Mollets debout', 'Mollets assis'], sub: [
+        { n: 'Gastrocnémien (jumeaux)', l: 'Gastrocnemius, caput mediale et laterale', r: 'Deux chefs qui croisent le genou : travaillent jambe tendue.', mv: ['Mollets debout'] },
+        { n: 'Soléaire', l: 'Soleus', r: 'Sous les jumeaux, ne croise pas le genou : travaille genou plié. Gros moteur en course.', mv: ['Mollets assis'] },
+      ] },
+      { n: 'Plantaire', l: 'Plantaris', r: 'Petit muscle au long tendon, avec les jumeaux ; absent chez certains.', mv: ['Mollets debout'] },
+      { n: 'Poplité', l: 'Popliteus', r: 'Derrière le genou : le « déverrouille » en début de flexion.', mv: ['Leg curl'] },
+      { n: 'Tibial antérieur', l: 'Tibialis anterior', r: 'Devant le tibia : relève le pied. Amortit la course et protège des périostites.', sug: ['Relevé de pointes contre un mur (tibia raise)'] },
+      { n: 'Fibulaires', l: 'Fibularis longus et brevis', r: 'Face externe de la jambe : tournent le pied vers l’extérieur, protègent la cheville des entorses.', sug: ['Éversion à l’élastique', 'Équilibre sur une jambe'] },
+      { n: 'Muscles profonds et voûte plantaire', l: 'Tibialis posterior, flexor digitorum et hallucis longus', r: 'Tiennent l’arche du pied ; utiles si la voûte plantaire fait mal.', mv: ['Mollets debout'], sug: ['Montées sur pointes lentes, orteils libres', '« Pied court » (short foot)'], sub: [
+        { n: 'Tibial postérieur', l: 'Tibialis posterior' },
+        { n: 'Long fléchisseur des orteils', l: 'Flexor digitorum longus' },
+        { n: 'Long fléchisseur de l’hallux', l: 'Flexor hallucis longus' },
+      ] },
+    ] },
+  };
+  const Z = [
+    // Face
+    ['F', 'trap-sf', 'Trapèzes', [[5.2,31],[8,35.6],[15,38],[20,39.6],[11,40.8],[4.4,39]]],
+    ['F', 'scal', 'Cou', [[4.7,30],[5.3,33.4],[6.2,36.8],[4.4,38.6],[2.6,38.6],[4,34.4]]],
+    ['F', 'scm', 'Cou', [[4.8,25],[4.8,29],[3.6,34],[1.5,39.4],[0.5,38.6],[1.6,33],[3,27]]],
+    ['F', 'pec-h', 'Pectoraux', [[0.6,43],[7,41.6],[14.6,42.2],[19,46],[20,50.2],[12,48.6],[5,47.6],[0.6,48]], -6],
+    ['F', 'pec-m', 'Pectoraux', [[0.6,48.6],[5,48.2],[12,49.2],[20.2,50.8],[19.6,55.4],[14,57.2],[7,57.4],[0.6,56.4]], -8],
+    ['F', 'pec-b', 'Pectoraux', [[0.6,57],[7,58],[14,57.8],[19.4,56],[17.2,60.6],[10,63.6],[2.6,62.4],[0.6,60]], -14],
+    ['F', 'obl', 'Abdos', [[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]]],
+    ['F', 'dent', 'Pectoraux', [[20.8,62.4],[21.6,66],[17,69.4],[14.2,68.6],[16.6,65]]],
+    ['F', 'dent', 'Pectoraux', [[20.6,67.4],[20,71.4],[16.2,74],[13.6,73.2],[16.4,70.2]]],
+    ['F', 'dent', 'Pectoraux', [[19.4,72.6],[18.4,76.6],[15.4,78.8],[13,77.8],[15.8,75]]],
+    ['F', 'd-a', 'Épaules (avant)', [[15.2,41.2],[20,39.6],[23.2,44],[24.2,52],[22.6,60],[20.8,54],[19.4,46.4]]],
+    ['F', 'd-l', 'Épaules (latéral)', [[20.6,38.6],[26,41],[30.4,51],[30,62],[26.6,63.4],[23.6,60.8],[25,52],[24,44]]],
+    ['F', 'subsc', 'Coiffe des rotateurs', [[19.2,55.8],[20.9,55.6],[21.8,59.6],[21.6,62.4],[19.6,61.8],[18.2,60]]],
+    ['F', 'corac', 'Biceps', [[20.8,57.6],[22.4,59.4],[23.8,63.2],[24.2,67],[22.4,64.4]]],
+    ['F', 'bic-c', 'Biceps', [[22.4,59.4],[24.2,62.4],[26.6,67],[28.8,72],[30.2,77],[28.2,77.4],[25.6,71.6],[24,66]]],
+    ['F', 'bic-l', 'Biceps', [[24.6,61.6],[27.2,64.4],[29.6,69],[31.6,76.6],[30.6,77.2],[28.9,71.4],[26.8,66.4]]],
+    ['F', 'tri-la', 'Triceps', [[28,63.6],[31.6,63],[35.6,72],[36.4,75.2],[33.4,72.4],[30.6,67.2]]],
+    ['F', 'brach', 'Biceps', [[30.4,67.4],[32.2,71.4],[35.2,75.2],[32.9,77.2],[31.9,75.6],[30.8,71.6]]],
+    ['F', 'flex', 'Avant-bras / grip', [[27.4,78.6],[31.2,78],[34,85],[37.4,92.8],[38.8,101],[36,102],[31.6,93]]],
+    ['F', 'brrad', 'Avant-bras / grip', [[32.2,77.4],[36,75.6],[39.6,83],[41,91],[40.6,97],[38,92],[34.6,84]]],
+    ['F', 'ext', 'Avant-bras / grip', [[40.4,85],[42,92],[42.6,99],[40.6,101.8],[40.8,96],[41.4,91]]],
+    ['F', 'main', 'Avant-bras / grip', [[36.8,103.8],[42.6,103.2],[44,109],[43.6,114],[41.8,114.6],[39.6,112.4],[37.6,113.6],[37,110]]],
+    ['F', 'rect-h', 'Abdos', [[0.5,65],[6,65.6],[6.6,71.4],[0.5,71.6]], 90],
+    ['F', 'rect-h', 'Abdos', [[0.5,72.6],[6.6,72.4],[6.6,79],[0.5,79.4]], 90],
+    ['F', 'rect-h', 'Abdos', [[0.5,80.4],[6.6,80],[6.8,87],[0.5,87.6]], 90],
+    ['F', 'rect-b', 'Abdos', [[0.5,88.6],[6.8,88],[6.8,95],[4.4,102.6],[0.5,105]], 90],
+    ['F', 'tfl', 'Abducteurs', [[16.8,98],[21.4,100],[23,110],[20.4,116],[18.2,108]]],
+    ['F', 'add', 'Adducteurs', [[1.2,107],[5.2,110.6],[7.4,117],[7.2,128],[4,138],[1.4,122]]],
+    ['F', 'rf', 'Quadriceps', [[13.4,109],[16.2,104],[17,113],[15.8,126],[13.2,142],[10.8,136],[9.6,123],[10.8,115]]],
+    ['F', 'vl', 'Quadriceps', [[17.5,110],[20.4,117],[23,120],[20.6,138],[16.8,145.8],[14,145.2],[14.4,138],[16.8,125]]],
+    ['F', 'vm', 'Quadriceps', [[8.4,127],[10.2,137],[12,144],[9,147.8],[5.8,147],[6.4,139],[7.4,132]]],
+    ['F', 'psoas', 'Abdos', [[6.6,98.6],[11,100],[9.8,104.4],[7,110],[4.8,108],[5.6,103]]],
+    ['F', 'sart', 'Quadriceps', [[15,99.8],[16.6,101.6],[12.8,109],[9.4,118.6],[7.4,130],[5,145],[3.8,144],[5.4,129],[7.4,117],[11,107.4]]],
+    ['F', 'gastro', 'Mollets', [[3.6,152],[7.4,153],[8.2,162],[7.2,173],[4.6,168]]],
+    ['F', 'tib', 'Mollets', [[9.2,153],[12.4,153.8],[13,163],[11.4,176],[9.8,186],[8.8,184],[9.8,170],[9,161]]],
+    ['F', 'fib', 'Mollets', [[13.4,152.6],[17.4,151.4],[17.8,162],[15.2,174],[12.8,183],[12.4,176],[14,164]]],
+    // Dos
+    ['B', 'nuque', 'Cou', [[0.4,23.6],[4.8,24],[5,30.6],[0.4,31]]],
+    ['B', 'trap-s', 'Trapèzes', [[0.4,31.8],[5.2,31.8],[8,35.8],[15,37.8],[21,40.4],[13,42.4],[0.4,42]], 14],
+    ['B', 'trap-m', 'Trapèzes', [[0.4,42.7],[13,43.1],[20.4,41.2],[17,45],[8,49.4],[0.4,52]], -8],
+    ['B', 'trap-i', 'Trapèzes', [[0.4,52.8],[7.8,50.2],[6.4,57],[3.4,66],[0.4,73]], -62],
+    ['B', 'elev', 'Trapèzes', [[4.4,27.4],[5.3,32],[7.6,35.6],[9.6,37.4],[7,37.4],[4.4,33.4]]],
+    ['B', 'rhom', 'Dos (épaisseur)', [[8.6,50],[11.4,48.4],[11.4,56],[8.8,61],[5.8,62],[7.4,56]], 40],
+    ['B', 'supra', 'Coiffe des rotateurs', [[12.4,44.8],[17.2,43.4],[20.2,43],[18.4,45.6],[12.6,47.2]]],
+    ['B', 'infra', 'Coiffe des rotateurs', [[12.2,48],[18,46.6],[21,51.6],[20.4,54],[14,56.4],[11.9,55.4]], -10],
+    ['B', 'pr', 'Coiffe des rotateurs', [[13.4,57.1],[20.6,54.8],[21.6,56.6],[15.4,59.4],[12.6,59.2]]],
+    ['B', 'grond', 'Dos (largeur)', [[12.4,60],[16,60.1],[21.8,57.5],[22.2,60.6],[17.6,63.4],[12,62.8]]],
+    ['B', 'lat', 'Dos (largeur)', [[11.6,63.4],[17.6,64.1],[22,61.6],[22,66],[19.6,74],[15.6,85],[8,90.6],[5.6,86],[6.2,76],[7.8,67]], -62],
+    ['B', 'd-p', 'Épaules (arrière)', [[17.6,42],[22,39.8],[25,45],[26,54],[24.6,61],[21.8,55],[19.2,48]]],
+    ['B', 'd-l', 'Épaules (latéral)', [[22.6,38.6],[27.6,41],[31,52],[30.6,62.4],[26.4,62.6],[27,53],[25.8,45]]],
+    ['B', 'tri-lo', 'Triceps', [[21,59],[24.2,62.4],[27.4,68.6],[29.4,76],[26.4,76],[22.4,67]]],
+    ['B', 'tri-la', 'Triceps', [[25.4,63.4],[31.4,62.6],[36,73],[33.8,75.6],[31,72.4],[28.2,67.4]]],
+    ['B', 'tri-me', 'Triceps', [[28.4,69.4],[30.8,73.4],[33.4,76.6],[30.6,77.8]]],
+    ['B', 'anc', 'Triceps', [[33,77.8],[36.4,75.6],[37.8,80],[35.6,82]]],
+    ['B', 'ext', 'Avant-bras / grip', [[27.4,78.8],[31.6,78.8],[34,86],[38,96],[38.6,101],[36,102],[31.6,93]]],
+    ['B', 'ext', 'Avant-bras / grip', [[32.8,80],[35.6,83],[38.6,80.4],[41.2,88],[42.4,98],[40,102],[38,93],[35,86]]],
+    ['B', 'erect', 'Lombaires', [[0.4,74.4],[3.8,67.6],[5.2,73],[4.6,87],[6,92],[5.2,99.4],[0.4,101.4]], 90],
+    ['B', 'ql', 'Lombaires', [[6.4,91.4],[9.6,91.4],[9.8,95.6],[7,97.4]]],
+    ['B', 'obl', 'Abdos', [[10.4,91],[16,86],[18,84],[20,97],[13,95.8],[10.4,96]]],
+    ['B', 'gmed', 'Abducteurs', [[7.4,98.6],[13,96.8],[22,98],[22.6,107],[15.6,104],[8.6,101.2]], 40],
+    ['B', 'gmax', 'Fessiers', [[0.4,102.8],[7.6,102],[15,105],[23,109],[22.6,116],[14,121],[5,120.6],[0.4,117]], 32],
+    ['B', 'pelvi', 'Fessiers', [[5.4,112],[13,109.8],[20.4,110.6],[20,113.6],[13,114],[5.8,115.6]]],
+    ['B', 'add-b', 'Adducteurs', [[0.6,119],[3.4,121.8],[4,132],[3.4,141],[1.6,136],[0,124]]],
+    ['B', 'semi', 'Ischios', [[4.4,122],[9.6,122.4],[10,134],[8.6,149],[5,147.4],[4.6,134]]],
+    ['B', 'bf', 'Ischios', [[10.8,122.4],[17,120.6],[23,118],[21,136],[16,148],[13.8,150],[11.4,138]]],
+    ['B', 'popl', 'Mollets', [[7.6,149],[13,148.8],[13.4,151.2],[10.2,154.6],[7,151.4]]],
+    ['B', 'gastro', 'Mollets', [[3,151.6],[7.6,152.6],[9.9,156],[10,163],[8,173],[4,170]]],
+    ['B', 'gastro', 'Mollets', [[10.6,156],[13,152.4],[18,150.4],[18.4,162],[15.4,172],[11.8,173],[10.8,163]]],
+    ['B', 'sol', 'Mollets', [[6,172],[8.8,174.6],[10.4,170],[12.2,174.4],[16,173],[12.6,185],[10,189],[7.6,184]]],
+  ];
+  // Muscle (nom dans A) → clés de zones, par groupe. Un chef sans entrée prend les zones de son muscle, un muscle sans entrée celles du groupe.
+  // Muscle renommé dans A = renommer ici aussi, sinon il prend tout le groupe.
+  const ZM = {
+    'Biceps': { 'Biceps brachial': 'bic-l bic-c', 'Chef long': 'bic-l', 'Chef court': 'bic-c', 'Brachial': 'brach', 'Coraco-brachial': 'corac' },
+    'Triceps': { 'Triceps brachial': 'tri-lo tri-la tri-me', 'Chef long': 'tri-lo', 'Chef latéral': 'tri-la', 'Chef médial': 'tri-me', 'Anconé': 'anc' },
+    'Avant-bras / grip': { 'Brachio-radial': 'brrad', 'Fléchisseurs du poignet et des doigts': 'flex', 'Extenseurs du poignet et des doigts': 'ext', 'Pronateurs et supinateur': 'flex', 'Muscles de la main': 'main' },
+    'Pectoraux': { 'Grand pectoral': 'pec-h pec-m pec-b', 'Faisceau claviculaire (haut)': 'pec-h', 'Faisceau sterno-costal (milieu)': 'pec-m', 'Faisceau abdominal (bas)': 'pec-b', 'Petit pectoral': 'pec-m', 'Dentelé antérieur': 'dent', 'Subclavier': 'pec-h' },
+    'Épaules (avant)': { 'Deltoïde antérieur': 'd-a' },
+    'Épaules (latéral)': { 'Deltoïde moyen': 'd-l' },
+    'Épaules (arrière)': { 'Deltoïde postérieur': 'd-p' },
+    'Coiffe des rotateurs': { 'Supra-épineux': 'supra', 'Infra-épineux': 'infra', 'Petit rond': 'pr', 'Subscapulaire': 'subsc' },
+    'Dos (largeur)': { 'Grand dorsal': 'lat', 'Grand rond': 'grond' },
+    'Dos (épaisseur)': { 'Rhomboïdes': 'rhom', 'Trapèze moyen': 'trap-m', 'Dentelés postérieurs': 'rhom' },
+    'Trapèzes': { 'Trapèze': 'trap-s trap-sf trap-m trap-i', 'Supérieur': 'trap-s trap-sf', 'Moyen': 'trap-m', 'Inférieur': 'trap-i', 'Élévateur de la scapula': 'elev' },
+    'Cou': { 'Sterno-cléido-mastoïdien': 'scm', 'Fléchisseurs profonds': 'scm', 'Scalènes': 'scal', 'Extenseurs de la nuque': 'nuque' },
+    'Abdos': { 'Grand droit': 'rect-h rect-b', 'Partie haute': 'rect-h', 'Partie basse': 'rect-b', 'Oblique externe': 'obl', 'Oblique interne': 'obl', 'Transverse': 'rect-h rect-b obl', 'Pyramidal': 'rect-b', 'Ilio-psoas (fléchisseurs de hanche)': 'psoas' },
+    'Lombaires': { 'Érecteurs du rachis': 'erect', 'Multifides': 'erect', 'Carré des lombes': 'ql' },
+    'Quadriceps': { 'Quadriceps fémoral': 'rf vl vm', 'Droit fémoral': 'rf', 'Vaste latéral': 'vl', 'Vaste médial': 'vm', 'Vaste intermédiaire': 'rf', 'Articulaire du genou': 'vm', 'Sartorius (couturier)': 'sart' },
+    'Ischios': { 'Biceps fémoral': 'bf', 'Semi-tendineux': 'semi', 'Semi-membraneux': 'semi', 'Grand adducteur, partie ischio-jambière': 'add-b' },
+    'Fessiers': { 'Grand fessier': 'gmax', 'Pelvi-trochantériens': 'pelvi' },
+    'Abducteurs': { 'Moyen fessier': 'gmed', 'Petit fessier': 'gmed', 'Tenseur du fascia lata': 'tfl' },
+    'Adducteurs': { 'Grand adducteur': 'add add-b', 'Partie adductrice': 'add', 'Partie ischio-jambière': 'add-b', 'Long adducteur': 'add', 'Court adducteur': 'add', 'Pectiné': 'add', 'Gracile (droit interne)': 'add' },
+    'Mollets': { 'Triceps sural': 'gastro sol', 'Gastrocnémien (jumeaux)': 'gastro', 'Soléaire': 'sol', 'Plantaire': 'gastro', 'Poplité': 'popl', 'Tibial antérieur': 'tib', 'Fibulaires': 'fib', 'Muscles profonds et voûte plantaire': 'sol' },
+  };
+  const zonesOf = (g) => [...new Set(Z.filter((z) => z[2] === g).map((z) => z[1]))].join(' ');
+  const zKeys = (g, n, parent) => ((ZM[g] || {})[n] || parent || zonesOf(g));
+  const sv = (t, a) => svgE(t, a || {}); // défini plus bas dans la page
+  // Dessin commun avec la carte du corps (carte.js, SILHOUETTE.gravure) : contour, courbes, fibres gravées, tête du coach.
+  const cote = (els, mirror) => { const g = sv('g', mirror ? { transform: 'scale(-1 1)' } : {}); g.append(...els); return g; };
+  const deux = (make) => [cote(make(), false), cote(make(), true)];
+  const estBras = (z) => z[3].every(([x]) => x > 20.5) && z[3].some(([x]) => x > 27);
+  let nId = 0;
+  // Un schéma pour une région : les zones de ses groupes seulement. Renvoie le bloc ; relie survol et toucher dans les deux sens.
+  const anatFig = (gs, list) => {
+    const GR = SILHOUETTE.gravure, sil = GR.SIL;
+    const aside = mk('div', 'an-fig');
+    const figs = mk('div', 'corps an-figs');
+    const cap = mk('p', 'an-cap', 'Touche un muscle');
+    const mine = Z.filter((z) => gs.includes(z[2]));
+    // cadrage sur la région, même cadre face et dos (boîte des zones,
+    // côté droit). Tout sur le côté (bras) = un bras seul ; sinon les deux côtés. Bords coupés en fondu (classes fh, fs), sauf tête et pieds.
+    const P = mine.flatMap((z) => z[3]);
+    const x0 = Math.min(...P.map((q) => q[0])), xm = Math.max(...P.map((q) => q[0]));
+    const cou = Math.min(...P.map((q) => q[1])) < 30;
+    const y0 = cou ? 0 : Math.max(0, Math.min(...P.map((q) => q[1])) - 6), yb = Math.max(...P.map((q) => q[1])) + 6, y1 = yb > 175 ? 201 : yb;
+    const solo = x0 > 15, bras = solo || xm > 25, x1 = xm + 3.5;
+    const vb = P.length ? `${solo ? x0 - 6 : -x1} ${y0} ${solo ? x1 - x0 + 6 : 2 * x1} ${y1 - y0}` : '-47 1 94 201';
+    const fade = [y0 > 0 ? 'fh' : '', y1 < 200 ? 'fs' : ''].join('');
+    // Contour : corps entier, sans les bras (tronc, jambes) ou bras seul.
+    const iB = sil.findIndex(([x]) => x > 20), iA = sil.findIndex(([x, y]) => x === 20.4 && y === 57);
+    const trace = solo ? sil.slice(iB - 1, iA + 1) : bras ? sil : [...sil.slice(0, iB), [20.6, 40.4], [21.6, 46], ...sil.slice(iA)];
+    const co = GR.curve(trace, .16, true), silD = solo ? co + 'Z' : co + 'L-0.4 106.5L-0.4 19Z';
+    ['F', 'B'].forEach((s) => {
+      const svg = sv('svg', { viewBox: vb, role: 'img', 'aria-label': s === 'F' ? 'Schéma, face' : 'Schéma, dos' });
+      if (fade) svg.setAttribute('class', fade);
+      const id = `an-clip-${nId++}`, clip = sv('clipPath', { id });
+      clip.append(sv('path', { d: silD }), sv('path', { d: silD, transform: 'scale(-1 1)' }));
+      const defs = sv('defs'); defs.append(clip);
+      svg.append(defs, ...deux(() => [GR.pen(silD, 'sk')]));
+      // Dans l'ordre du dessin : muscles hors région à l'encre seule, ceux de la région au lavis et actifs.
+      const corps = sv('g', { 'clip-path': `url(#${id})` });
+      Z.filter((z) => z[0] === s && (solo ? z[3].every(([x]) => x > 14) : bras || !estBras(z))).forEach(([, k, g, f, a]) => [false, true].forEach((m) => {
+        const d = GR.curve(f, .12), moi = gs.includes(g), el = GR.pen(d, moi ? 'z' : 'cx');
+        if (moi) { el.dataset.z = k; el.dataset.g = g; }
+        corps.append(cote([el, ...GR.fibres(f, a)], m));
+      }));
+      svg.append(corps, ...deux(() => [GR.pen(co, 'co'), ...GR.LN[s].filter((d) => (bras || parseFloat(d.slice(1)) < 30) && (!solo || parseFloat(d.slice(1)) > 30)).map((d) => GR.pen(d, 'ln'))]));
+      if (cou) svg.append(GR.tete(s));
+      const w = mk('div', 'an-sv');
+      w.append(svg, mk('span', null, s === 'F' ? 'Face' : 'Dos'));
+      figs.append(w);
+    });
+    aside.append(figs, cap);
+    const clear = () => {
+      aside.querySelectorAll('.z.on').forEach((e) => e.classList.remove('on'));
+      list.querySelectorAll('.hl').forEach((e) => e.classList.remove('hl'));
+      cap.textContent = 'Touche un muscle';
+      aside.classList.remove('act');
+    };
+    const light = (keys) => { const K = new Set(keys.split(' ')); aside.querySelectorAll('.z').forEach((e) => { if (K.has(e.dataset.z)) e.classList.add('on'); }); aside.classList.add('act'); };
+    // Liste → schéma : groupe (en-tête) ou muscle (tuile, chef). La tuile survolée se surligne.
+    const fromList = (t) => {
+      const d = t.closest && t.closest('details.an-g');
+      if (!d || !list.contains(d)) return clear();
+      const li = t.closest('li.an-m');
+      clear();
+      d.classList.add('hl');
+      if (li && d.contains(li)) {
+        li.classList.add('hl');
+        light(li.dataset.z || zonesOf(d.dataset.g));
+        cap.textContent = `${d.dataset.g} · ${li.dataset.n || ''}`;
+      } else {
+        light(zonesOf(d.dataset.g));
+        cap.textContent = d.dataset.g;
+      }
+    };
+    list.addEventListener('pointerover', (ev) => fromList(ev.target));
+    list.addEventListener('focusin', (ev) => fromList(ev.target));
+    // Schéma → liste : la zone, son groupe et, s'il est ouvert, les muscles qu'elle couvre ; un clic ouvre le groupe.
+    const fromZone = (z) => {
+      clear();
+      const k = z.dataset.z, g = z.dataset.g;
+      light(k);
+      const d = [...list.querySelectorAll('details.an-g')].find((x) => x.dataset.g === g);
+      const L = d ? [...d.querySelectorAll('li.an-m')].filter((li) => (li.dataset.z || '').split(' ').includes(k)) : [];
+      if (d) d.classList.add('hl');
+      L.forEach((li) => li.classList.add('hl'));
+      const best = L.find((li) => li.dataset.z === k) || L[0];
+      cap.textContent = best ? `${g} · ${best.dataset.n}` : g;
+      return d;
+    };
+    figs.addEventListener('pointerover', (ev) => { const z = ev.target.closest('.z'); if (z) fromZone(z); });
+    figs.addEventListener('click', (ev) => {
+      const z = ev.target.closest('.z'); if (!z) return;
+      const d = fromZone(z);
+      if (d && !d.open) { d.open = true; fromZone(z); }
+      if (d && matchMedia('(max-width: 45.9rem)').matches) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    // Au doigt, le survol s'arrête dès qu'on lève le doigt : on garde la sélection jusqu'au toucher suivant.
+    const leave = (ev) => { if (ev.pointerType !== 'touch') clear(); };
+    list.addEventListener('pointerleave', leave);
+    figs.addEventListener('pointerleave', leave);
+    return aside;
+  };
+
+
+  // Mouvement -> comment le reconnaître dans le nom d'un exercice (sans accents ni majuscules), et ce qui l'exclut.
+  const MVT = {
+    'Curl biceps': [/curl|biceps/, /leg|ischio|nordic|marteau|hammer|inverse|reverse|poignet|wrist|glisse|\bcou\b/], 'Curl pupitre': [/pupitre|preacher|concentr|larry/], 'Curl marteau': [/marteau|hammer/], 'Curl inversé': [/curl inverse|reverse curl/],
+    'Curl poignets': [/poignet|wrist/, /inverse|reverse/], 'Curl poignets inversé': [/(poignet|wrist).*(inverse|reverse)|reverse wrist/],
+    'Tirage vertical': [/tirage (vertical|haut|poitrine|nuque|au sol|poulie haute)|lat pull|pull.?down/, /kettlebell/], 'Tractions': [/traction|pull.?up|chin.?up/, /scapul/], 'Tractions scapulaires': [/scapul/], 'Pull-over': [/pull.?over/],
+    'Rowing': [/\brow|tirage (horizontal|bas|assis|buste|machine)|t.?bar/, /menton|upright/], 'Rowing à un bras': [/rowing.*(un bras|haltere|unilateral)|(dumbbell|one arm|single arm).*row/],
+    'Développé couché': [/developpe.*couche|chest press|bench/, /incline/], 'Développé incliné': [/(developpe|press).*incline|incline.*(developpe|press)/], 'Développé épaules': [/(developpe|press).*(epaule|militaire|nuque)|(shoulder|overhead|military) press|arnold|pompes? piquee|pike push/],
+    'Écarté': [/ecarte|\bfly\b|butterfly|pec deck/, /reverse|inverse/], 'Écarté incliné': [/(ecarte|fly).*incline|incline.*(ecarte|fly)/], 'Pompes': [/pompe|push.?up/, /piquee|pike/], 'Dips': [/\bdips?\b/],
+    'Extension triceps': [/triceps|pushdown|barre au front/, /mollet/], 'Extension au-dessus de la tête': [/(triceps|extension).*(tete|nuque|haltere)|overhead triceps/], 'Extension à la poulie': [/triceps.*(poulie|corde)|pushdown/],
+    'Élévation latérale': [/elevations? laterale|lateral raise/], 'Tirage haut kettlebell': [/tirage haut kettlebell|high pull/], 'Oiseau': [/oiseau|rear delt|reverse fly|arriere d.epaule/], 'Face pull': [/face ?pull|tirage (vers le )?visage/], 'Rotation externe': [/rotation externe|external rotation/], 'Haussement d’épaules': [/shrug|haussement/],
+    'Portés': [/marche (du fermier|de la valise)|farmer|suitcase/], 'Suspension à la barre': [/suspension|dead ?hang/], 'Flexion du cou': [/flexion.*\bcou\b|neck curl/], 'Extension du cou': [/extension.*\bcou\b|neck extension/],
+    'Soulevé de terre': [/souleve de terre|deadlift/, /roumain|romanian/], 'Soulevé de terre roumain': [/roumain|romanian|\brdl\b|good ?morning/], 'Extension du dos': [/extensions? (du |de )?(dos|buste)|back extension|hyperextension|lombaire|superman/], 'Swing kettlebell': [/swing|\bclean\b|epaule kettlebell|snatch/, /lateral/],
+    'Crunch': [/crunch|sit.?up/], 'Relevé de jambes': [/releve.*(jambe|genou)|(leg|knee) raise/], 'Gainage': [/gainage|planche|plank|dead ?bug|bird ?dog|pallof/],
+    'Hip thrust': [/hip ?thrust|releve de bassin|pont fessier|glute bridge/], 'Kickback fessiers': [/kick ?back/, /triceps/], 'Squat': [/squat|fente|lunge|step.?up|\bhack\b/], 'Squat sumo': [/sumo/], 'Presse à cuisses': [/presse a (cuisse|jambe)|leg press/], 'Leg extension': [/leg extension|extensions? (des |de )?(jambe|quadri)/], 'Leg curl': [/leg curl|ischio|nordic/],
+    'Abduction de hanche': [/abduct|clamshell|coquillage|(ecart|ouverture).*(hanche|jambe)/], 'Adduction de hanche': [/adduct/], 'Mollets debout': [/mollet|calf/, /assis|seated/], 'Mollets assis': [/(mollet|calf).*(assis|seated)|seated calf/],
+  };
+  const DIT = { 'Squat': 'Squat, fentes' }, est = (mv, nom) => { const [oui, non] = MVT[mv], t = plat(nom); return oui.test(t) && !(non && non.test(t)); };
+  const REGIONS = [['Bras', ['Triceps', 'Biceps', 'Avant-bras / grip']], ['Haut du corps', ['Pectoraux', 'Épaules (avant)', 'Épaules (latéral)', 'Dos (largeur)', 'Dos (épaisseur)', 'Épaules (arrière)', 'Coiffe des rotateurs', 'Trapèzes', 'Cou']],
+    ['Tronc', ['Abdos', 'Lombaires']], ['Jambes', ['Quadriceps', 'Ischios', 'Abducteurs', 'Adducteurs', 'Mollets', 'Fessiers']]];
+  const PER = [[28, '4 semaines'], [91, '3 mois'], [0, 'Tout']], ouverts = new Set();
+  let per = 28, faite = null; // faite : ce qui est déjà dessiné, pour ne pas refaire les gravures à chaque appui
+  const seriesDe = n => nb(n) + (n >= 2 ? ' séries' : ' série'), ilya = j => { const n = ecartJours(j, E.aujourdhui); return !n ? 'aujourd’hui' : n === 1 ? 'hier' : 'il y a ' + n + ' j'; };
+  function dessiner() {
+    const cle = per + E.aujourdhui; if (faite && faite.cle === cle && faite.exos === E.exercices) return; faite = { cle, exos: E.exercices };
+    $('an-duree').replaceChildren(...PER.map(([n, nom]) => { const b = mk('button', '', nom); b.setAttribute('aria-pressed', per === n); b.onclick = () => { per = n; dessiner(); }; return b; }));
+    // Par exercice : séries de la période, dernière fois sur tout l'historique.
+    const debut = per ? plus(E.aujourdhui, 1 - per) : '', X = new Map();
+    E.exercices.filter(x => x[0] <= E.aujourdhui).forEach(x => { const k = plat(x[1]).trim(), o = X.get(k) || { nom: x[1], n: 0, der: '', jours: new Set() }; if (x[0] > o.der) { o.der = x[0]; o.nom = x[1]; } if (x[0] >= debut) { o.n += +x[2] || 1; o.jours.add(x[0]); } X.set(k, o); });
+    const tous = [...X.values()], som = l => l.reduce((a, o) => a + o.n, 0), dern = l => l.reduce((a, o) => o.der > a ? o.der : a, '');
+    const muscle = (m, g, parent, dedans) => {
+      const li = mk('li', 'an-m' + (dedans ? ' sub' : '')), h = mk('div', 'h'), nom = mk('div', 'nmw'), mv = m.mv || [], l = mv.map(k => [k, tous.filter(o => est(k, o.nom))]).map(([k, o]) => [k, som(o), o]), faits = l.filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+      li.dataset.n = m.n; li.dataset.z = zKeys(g, m.n, parent); nom.append(mk('span', 'nm', m.n)); if (m.l) nom.append(mk('i', 'lat', m.l)); h.append(nom);
+      const miens = [...new Set(l.flatMap(x => x[2]))]; if (som(miens)) h.append(mk('span', 'cnt', seriesDe(som(miens)))); else if (dern(miens)) h.append(mk('span', 'ago', ilya(dern(miens))));
+      li.append(h); if (m.r) li.append(mk('p', 'r', m.r));
+      if (faits.length) { const c = mk('div', 'an-cs'); c.append(...faits.map(([k, n]) => { const s = mk('span', 'an-c', (DIT[k] || k) + ' '); s.append(mk('b', '', nb(n))); return s; })); li.append(c); }
+      const idees = [...l.filter(x => !x[1]).map(x => DIT[x[0]] || x[0]), ...(m.sug || [])]; if (idees.length) { const p = mk('p', 'an-sug'); p.append(mk('b', '', faits.length ? 'Aussi : ' : 'Pour le travailler : '), idees.slice(0, 5).join(', ')); li.append(p); }
+      if (m.sub) { const u = mk('ul', 'an-tree'); u.append(...m.sub.map(x => muscle(x, g, li.dataset.z, true))); li.append(u); }
+      return li;
+    };
+    $('anatomie').replaceChildren(...REGIONS.flatMap(([region, gs]) => {
+      const boite = mk('div', 'an-reg'), liste = mk('div', 'an-list');
+      liste.append(...gs.map(g => {
+        const G = A[g], d = mk('details', 'an-g'), s = mk('summary'), tt = mk('span', 'tt'), miens = tous.filter(o => musclesDe(o.nom).includes(g)).sort((a, b) => b.n - a.n || (a.der < b.der ? 1 : -1)), n = som(miens), der = dern(miens);
+        d.dataset.g = g; d.open = ouverts.has(g); d.ontoggle = () => { if (d.open) ouverts.add(g); else ouverts.delete(g); };
+        tt.append(mk('b', '', g), mk('i', 'lat', G.lat)); s.append(tt, mk('span', 'v', n ? seriesDe(n) + (der ? ', ' + ilya(der) : '') : der ? 'dernière fois ' + ilya(der) : '')); d.append(s);
+        const u = mk('ul', 'an-tree top'); u.append(...G.m.map(m => muscle(m, g))); d.append(u);
+        if (miens.length) { const e = mk('ul', 'an-ex'); e.append(...miens.map(o => { const li = mk('li'); li.append(mk('span', '', o.nom), mk('span', 'rl', musclesDe(o.nom)[0] === g ? 'principal' : 'aide'), mk('span', 'v', o.n ? seriesDe(o.n) + ', ' + ilya(o.der) : ilya(o.der))); return li; })); d.append(mk('p', 'rubr', 'Tes exercices pour ce groupe'), e); }
+        return d;
+      }));
+      boite.append(anatFig(gs, liste), liste); return [mk('h3', '', region), boite];
+    }));
+  }
+  return { dessiner, A, MVT, est, Z, zonesOf, zKeys };
+})();
+
+// ---- Évolution des séances, reprise du carnet d'origine (evolution.js), et objectifs.
+// Force d'une série = charge × (1 + répétitions / 30), répétitions plafonnées à 12. Sans charge : les répétitions seules, plafonnées à 30.
+// Chaque exercice n'est comparé qu'à lui-même : une presse et un curl ne se mélangent jamais. Les exercices assistés ne comptent pas.
+const EVO = { LARGE: 8, FORT: .12, MINI: 3 }, BAS = ['Quadriceps', 'Ischios', 'Fessiers', 'Mollets', 'Abducteurs', 'Adducteurs']; // lissage en jours ; au-delà de 12 % d'écart, une série pèse moins ; fois minimum pour comparer
+let vueEvo = 'tout';
+const moyenneDe = l => l.reduce((a, x) => a + x, 0) / l.length;
+// Une entrée par exercice et par jour : { d, e, f }, f = meilleure force du jour.
+function forces() {
+  const M = new Map(), der = new Map();
+  E.exercices.filter(x => x[0] <= E.aujourdhui).forEach(x => {
+    const k = plat(x[1]).trim(), c = +x[4] || 0, n = +x[3] || 0; if (/assist/.test(k) || (!c && !n)) return;
+    const m = musclesDe(x[1])[0]; if (vueEvo !== 'tout' && (!m || BAS.includes(m) !== (vueEvo === 'bas'))) return;
+    const e = k + (c ? '' : ' sans charge'), f = c ? c * (1 + Math.min(n || 10, 12) / 30) : 1 + Math.min(n, 30) / 30, cle = e + '|' + x[0];
+    if (!M.has(cle) || f > M.get(cle).f) M.set(cle, { d: x[0], e, f });
+  });
+  const P = [...M.values()].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  // Charge presque doublée ou divisée par deux d'une fois à l'autre : autre machine ou autre façon de noter, la suite est comptée à part.
+  P.forEach(p => { const q = der.get(p.e) || { n: 0, f: p.f }, r = p.f / q.f; if (r < .55 || r > 1.8) q.n++; q.f = p.f; der.set(p.e, q); p.s = p.e + '#' + q.n; });
+  return P;
+}
+// Courbe de force : log f = niveau de l'exercice + courbe commune lissée. On alterne les deux jusqu'à ce que plus rien ne bouge. 100 = les trois premières semaines.
+function tendanceForce(P0) {
+  const n = new Map(); P0.forEach(p => n.set(p.s, (n.get(p.s) || 0) + 1));
+  const P = P0.filter(p => n.get(p.s) >= EVO.MINI); if (P.length < 20) return null;
+  const x = P.map(p => Math.round(enDate(p.d).getTime() / 864e5)), y = P.map(p => Math.log(p.f)), D = [...new Set(x)], k = u => Math.exp(-.5 * (u / EVO.LARGE) ** 2);
+  if (D.length < 5) return null;
+  let b = new Map(D.map(d => [d, 0])), w = P.map(() => 1), a = new Map();
+  for (let tour = 0; tour < 200; tour++) {
+    const sa = new Map(), sd = new Map(), ajoute = (m, c, u, v) => { const o = m.get(c) || [0, 0]; o[0] += u; o[1] += v; m.set(c, o); };
+    P.forEach((p, i) => ajoute(sa, p.s, w[i] * (y[i] - b.get(x[i])), w[i])); a = new Map([...sa].map(([s, o]) => [s, o[0] / o[1]]));
+    P.forEach((p, i) => ajoute(sd, x[i], w[i] * (y[i] - a.get(p.s)), w[i]));
+    const suite = new Map(D.map(d => { let u = 0, v = 0; sd.forEach((o, q) => { const z = k(d - q); u += z * o[0]; v += z * o[1]; }); return [d, u / v]; })), moy = moyenneDe(x.map(d => suite.get(d)));
+    let bouge = 0; D.forEach(d => { const v = suite.get(d) - moy; bouge = Math.max(bouge, Math.abs(v - b.get(d))); suite.set(d, v); }); b = suite;
+    w = P.map((p, i) => Math.min(1, EVO.FORT / Math.max(1e-9, Math.abs(y[i] - a.get(p.s) - b.get(x[i]))))); if (bouge < 1e-5) break;
+  }
+  const d0 = Math.min(...x), ref = moyenneDe(x.filter(d => d < d0 + 21).map(d => b.get(d))), G = new Map();
+  P.forEach((p, i) => { const o = G.get(p.d) || [0, 0, x[i]]; o[0] += w[i] * (y[i] - a.get(p.s)); o[1] += w[i]; G.set(p.d, o); });
+  return [...G].map(([d, o]) => ({ d, point: 100 * Math.exp(o[0] / o[1] - ref), ligne: 100 * Math.exp(b.get(o[2]) - ref) }));
+}
+// Chaque séance par rapport à la meilleure des quatre fois d'avant, exercice par exercice. Il en faut deux de comparables.
+function performances(P) {
+  const H = new Map(), jours = new Map(); P.forEach(p => { if (!jours.has(p.d)) jours.set(p.d, []); jours.get(p.d).push(p); });
+  return [...jours].map(([d, l]) => { const r = l.filter(p => H.has(p.s)).map(p => p.f / Math.max(...H.get(p.s).slice(-4))); l.forEach(p => H.set(p.s, [...(H.get(p.s) || []), p.f])); return [d, r.length >= 2 ? 100 * moyenneDe(r) : null]; }).filter(x => x[1] !== null);
+}
+// Barres de part et d'autre de 100. Au-delà du cadre, la barre s'arrête au bord et le chiffre écrit reste le vrai.
+function barresPerf(l) {
+  const fig = mk('figure', 'graph'), cap = mk('figcaption'), val = mk('output'), cadre = mk('div', 'perf'), bouts = mk('div', 'bouts'), haut = l.filter(x => Math.round(x[1]) >= 100).length;
+  const repos = haut + ' sur ' + l.length + ' à 100 % ou plus'; val.textContent = repos; cap.append(mk('b', '', 'Chaque séance'), val);
+  const boutons = l.map(([d, v]) => {
+    const b = mk('button'), i = mk('i', v >= 99.5 ? 'plus' : ''), h = Math.max(1.5, Math.min(20, Math.abs(v - 100)) * 2.5), t = long(d) + ' : ' + nb(Math.round(v)) + ' %';
+    i.style.height = h + '%'; i.style[v >= 99.5 ? 'bottom' : 'top'] = '50%'; b.append(i); b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', false);
+    b.onclick = () => { const deja = b.getAttribute('aria-pressed') === 'true'; boutons.forEach(x => x.setAttribute('aria-pressed', x === b && !deja)); val.textContent = deja ? repos : t; }; return b;
+  });
+  cadre.append(...boutons); bouts.append(mk('span', '', long(l[0][0])), mk('span', '', long(l[l.length - 1][0]))); fig.append(cap, cadre, bouts); return fig;
+}
+function dessinerEvolution() {
+  const jours = joursDeSeance(), z = $('evolution'); $('c-evo').hidden = !jours.length; if (!jours.length) return;
+  $('evo-vues').replaceChildren(...[['tout', 'Tout'], ['haut', 'Haut'], ['bas', 'Bas']].map(([k, nom]) => { const b = mk('button', '', nom); b.setAttribute('aria-pressed', vueEvo === k); b.onclick = () => { vueEvo = k; dessinerEvolution(); }; return b; }));
+  const P = forces(), F = tendanceForce(P), perf = performances(P).slice(-30), dl = mk('dl', 'tuiles'), signe = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+  // Douze semaines, du lundi au dimanche.
+  const lundi = lundiDe(E.aujourdhui), sem = [...Array(12)].map((_, i) => plus(lundi, 7 * (i - 11))), S = sem.map(d => jours.filter(j => j >= d && j < plus(d, 7)).length);
+  dl.append(tuile('Séances', nb(jours.length), 'depuis le ' + long(jours[0]), 'prot'));
+  if (F) {
+    const fin = F[F.length - 1], avant = F.filter(q => q.d <= plus(fin.d, -28)).pop(); dl.append(tuile('Force depuis tes débuts', '≈ ' + signe(Math.round(fin.ligne - 100)), '%', 'kcal'));
+    if (avant) { const e = Math.round((fin.ligne / avant.ligne - 1) * 100); dl.append(tuile('Force sur 4 semaines', Math.abs(e) <= 3 ? 'stable' : signe(e), Math.abs(e) <= 3 ? '' : '%', 'lip')); }
+  }
+  const l = [dl], fs = mk('figure', 'graph'), cap = mk('figcaption'), val = mk('output'), ba = mk('div', 'barres'), max = Math.max(...S, 3), repos = 'douze semaines';
+  fs.style.setProperty('--c', 'var(--prot)'); val.textContent = repos; cap.append(mk('b', '', 'Séances par semaine'), val);
+  const bs = S.map((n, i) => { const b = mk('button', n ? '' : 'rien'), t = 'semaine du ' + long(sem[i]) + ' : ' + n + (n > 1 ? ' séances' : ' séance'), x = mk('i'); x.style.setProperty('--h', n / max * 100 + '%'); b.append(x); b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', false); b.onclick = () => { const deja = b.getAttribute('aria-pressed') === 'true'; bs.forEach(y => y.setAttribute('aria-pressed', y === b && !deja)); val.textContent = deja ? repos : t; }; return b; });
+  ba.append(...bs); const bouts = mk('div', 'bouts'); bouts.append(mk('span', '', long(sem[0])), mk('span', '', 'cette semaine')); fs.append(cap, ba, bouts); if (vueEvo === 'tout') l.push(fs);
+  if (F) l.push(courbe('Force, 100 = tes débuts', F.map(q => [q.d, q.point]), x => String(Math.round(x)), 'kcal', new Map(F.map(q => [q.d, q.ligne])), [], 0));
+  if (perf.length >= 3) l.push(barresPerf(perf));
+  if (F || perf.length >= 3) l.push(mk('p', 'note lire-m', 'Force : un point par séance, la ligne est la tendance. En dessous, chaque séance est comparée à ta meilleure des quatre fois d’avant, exercice par exercice. Une séance sous 100 % n’est pas ratée : fatigue, repas, sommeil, ça bouge.'));
+  else l.push(mk('p', 'note', 'La courbe de force se dessine après quelques semaines, quand les mêmes exercices reviennent avec leur charge ou leurs répétitions.'));
+  z.replaceChildren(...l);
+}
+
+// ---- Objectifs : des barres pleines à l'encre, vertes une fois l'objectif atteint. Jamais de poids ni de calories.
+// E.objectifs = { seances: n ou '', exos: [[nom, 'kg' ou 'reps', but]…] } ; absent avec un script d'avant la 0.26.
+function jauge(nom, dit, part, bas) {
+  const d = mk('div', 'jauge' + (part >= 1 ? ' fait' : '')), t = mk('p', 't'), b = mk('div', 'barre'), i = mk('i'); i.style.width = Math.max(0, Math.min(1, part)) * 100 + '%'; b.append(i);
+  t.append(mk('span', '', nom), mk('b', '', dit)); d.append(t, b); if (bas) d.append(mk('p', 'detail', bas)); return d;
+}
+// Le mieux noté pour un exercice, avec la première date où le but est atteint.
+function mieux([nom, sorte, but]) {
+  const k = plat(nom).trim(), i = sorte === 'kg' ? 4 : 3, l = E.exercices.filter(x => plat(x[1]).trim() === k && +x[i] > 0 && x[0] <= E.aujourdhui), max = Math.max(0, ...l.map(x => +x[i]));
+  return { max, le: max >= but ? l.filter(x => +x[i] >= but).map(x => x[0]).sort()[0] : '' };
+}
+function jaugesSport() {
+  const o = E.objectifs; if (!o) return [];
+  const lundi = lundiDe(E.aujourdhui), n = joursDeSeance().filter(j => j >= lundi).length;
+  return [o.seances && jauge('Séances cette semaine', n + ' sur ' + o.seances, n / o.seances, ''),
+    ...o.exos.map(x => { const m = mieux(x), u = x[1] === 'kg' ? ' kg' : ' répétitions'; return jauge(x[0], (m.max ? nb(m.max) : '0') + ' sur ' + nb(x[2]) + u, m.max / x[2], m.le ? 'Atteint le ' + long(m.le) : m.max ? '' : 'Pas encore noté'); })].filter(Boolean);
+}
+// Sur les sept derniers jours finis, en moyenne des jours notés ; il en faut trois.
+function jaugesRepas() {
+  const h = [...Array(7)].map((_, i) => jourDe(plus(E.aujourdhui, -1 - i))).filter(x => x.repas); if (h.length < 3) return [];
+  return [['Protéines', 1, E.cibles.prot, ' g'], ['Fruits et légumes', 2, E.cibles.fruit, ' portions']].filter(x => x[2]).map(([nom, i, c, u]) => { const m = moyenneDe(h.map(x => x.v[i])); return jauge(nom, nb(i === 1 ? Math.round(m) : m) + ' sur ' + nb(c) + u, m / c, 'Moyenne de ' + h.length + ' jours notés'); });
+}
+function dessinerObjMoment() { const l = [...jaugesSport(), ...jaugesRepas()]; $('c-objmoment').hidden = !l.length; $('objmoment').replaceChildren(...l); }
+let numObj = 0, objTouche = false, exosObj = null;
+function ligneObjectif(x) {
+  const n = ++numObj, d = mk('div', 'exo'), champ = (nom, cle, e) => { const c = mk('div'), l = mk('label', '', nom); e.id = 'ob' + n + cle; l.htmlFor = e.id; e.dataset.x = cle; c.append(l, e); return c; };
+  const a = mk('input'), b = mk('input'), s = mk('select'), r = mk('button', 'lien', 'Retirer cet objectif');
+  a.setAttribute('list', 'noms'); a.autocomplete = b.autocomplete = 'off'; a.value = x ? x[0] : ''; b.inputMode = 'decimal'; b.value = x ? String(x[2]).replace('.', ',') : '';
+  [['kg', 'kg'], ['reps', 'répétitions']].forEach(([v, t]) => { const o = mk('option', '', t); o.value = v; s.append(o); }); s.value = x ? x[1] : 'kg';
+  r.onclick = () => { d.remove(); objTouche = true; $('ob-plus').hidden = false; }; d.append(champ('Exercice', 'nom', a), champ('J’aimerais arriver à', 'but', b), champ('En', 'sorte', s), r); d.classList.add('obj'); $('ob-exos').append(d); $('ob-plus').hidden = $('ob-exos').children.length >= 5; return d;
+}
+function dessinerObjectifs() {
+  const o = E.objectifs; $('c-objectifs').hidden = !o; if (!o) return;
+  const l = jaugesSport(); $('ob-barres').replaceChildren(...(l.length ? l : [mk('p', 'note', 'Choisis ce qui te fait envie : un nombre de séances par semaine, une charge, un nombre de répétitions. Rien n’est obligatoire.')]));
+  if (!l.length && exosObj === null) $('ob-regler').open = true;
+  if (exosObj !== o && !objTouche) { exosObj = o; $('ob-seances').value = o.seances || ''; $('ob-exos').replaceChildren(); $('ob-plus').hidden = false; o.exos.forEach(ligneObjectif); }
+}
+$('ob-plus').onclick = () => ligneObjectif().querySelector('input').focus();
+$('fo').oninput = () => { objTouche = true; $('gob').textContent = 'Garder ces objectifs'; };
+$('fo').onsubmit = async e => {
+  e.preventDefault(); const b = $('gob');
+  try {
+    const exos = [...$('ob-exos').children].map(d => { const c = k => d.querySelector('[data-x=' + k + ']'); return { nom: c('nom').value.trim(), sorte: c('sorte').value, but: lireNombre(c('but')) }; }).filter(x => x.nom || x.but);
+    if (exos.some(x => !x.nom || !x.but)) throw new Error('Il manque le nom ou le chiffre d’un objectif.');
+    if (exos.some(x => x.sorte === 'kg' && /assist/.test(plat(x.nom)))) throw new Error('Pour un exercice assisté, moins d’aide veut dire plus de force : choisis plutôt des répétitions.');
+    message('', 'msgo'); const seances = lireNombre($('ob-seances')); b.disabled = true; b.textContent = 'Un instant…';
+    E.objectifs = await appeler('garderObjectifs', { seances, exos }); objTouche = false; dessiner(); b.textContent = 'C’est gardé';
+  } catch (x) { b.textContent = 'Garder ces objectifs'; message(erreur(x), 'msgo'); }
+  b.disabled = false;
+};
 
 // Bannières des fêtes : reprises du carnet d'origine (mêmes images, mêmes dates). Le jour J, seulement sur l'accueil.
 const FETE_OU = {"nouvelan": 1, "rois": 1, "truffe": 1, "pizza": 1, "chandeleur": 1, "valentin": 1, "citron": 1, "carnaval": 1, "record": 1, "jalon": 1, "grandmeres": 2, "sommeil": 2, "printemps": 2, "foret": 2, "heure": 2, "paques": 2, "avril": 2, "sport": 2, "sante": 2, "livre": 2, "mai1": 3, "mai8": 3, "rire": 3, "transhumance": 3, "cannes": 3, "abeilles": 3, "gardians": 3, "voisins": 3, "meres": 3, "velo": 4, "ocean": 4, "sang": 4, "peres": 4, "musique": 4, "saintjean": 4, "avignon": 5, "chocolat": 5, "juillet14": 5, "lavande": 5, "lune": 5, "tour": 5, "chat": 5, "etoiles": 5, "aout15": 5, "chien": 5, "rentree": 6, "patrimoine": 6, "vendanges": 6, "cafe": 6, "pain": 6, "halloween": 6, "toussaint": 6, "nov11": 6, "coeur": 6, "olives": 6, "avent": 6, "hiver": 6, "noel": 6, "vendredi13": 6}; // nom -> numéro du fichier « Fetes… »
@@ -2022,7 +2650,7 @@ function dessinerMois() {
     if (s) { b.append(mk('i', 's')); l.push('séance'); }
     if (peses.has(j)) { b.append(mk('i', 'p')); l.push('pesée'); }
     b.setAttribute('aria-label', long(j) + (l.length ? ' : ' + l.join(', ') : ', rien de noté'));
-    b.onclick = async () => { partie = 'jour'; await montrer(s && !h.repas ? 'entr' : 'nutri'); if (j !== E.jour) allerAu(j); };
+    b.onclick = async () => { partie = 'jour'; partieSport = 'seance'; await montrer(s && !h.repas ? 'entr' : 'nutri'); if (j !== E.jour) allerAu(j); };
     return b;
   }));
   $('cle-p').hidden = !suit('poids');
@@ -2113,6 +2741,8 @@ async function montrer(o) {
   document.querySelectorAll('.onglets button').forEach(b => { const oui = b.dataset.v === o; b.setAttribute('aria-selected', oui); b.tabIndex = oui ? 0 : -1; $('p-' + b.dataset.v).hidden = !oui; });
   dessiner(); window.scrollTo(0, 0);
 }
+// La planche d'anatomie reste collée sous les onglets : elle a besoin de leur hauteur.
+new ResizeObserver(l => document.body.style.setProperty('--onglets', Math.round(l[0].target.offsetHeight) + 'px')).observe(document.querySelector('.onglets'));
 document.querySelectorAll('.onglets button').forEach((b, i, l) => {
   b.setAttribute('aria-selected', !i); b.tabIndex = i ? -1 : 0;
   b.onclick = () => montrer(b.dataset.v);
@@ -2345,16 +2975,48 @@ async function lireAssiette() {
   assietteEnCours = false;
   if (onglet === 'nutri' && partie === 'assiette') dessiner();
 }
+// ---- Marché de saison et repas dehors, repris du carnet d'origine, comptés d'après les repas notés.
+// [nom, mois de pleine saison en France (calendrier simplifié), l = légume ou f = fruit, mots sans accents]
+const SAISONS = [
+  ['Asperge', [4, 5, 6], 'l', /asperge/], ['Aubergine', [6, 7, 8, 9], 'l', /aubergine|ratatouille|moussaka/], ['Betterave', [10, 11, 12, 1, 2, 3], 'l', /betterave/], ['Carotte', [10, 11, 12, 1, 2, 3], 'l', /carotte/],
+  ['Champignons', [9, 10, 11, 12], 'l', /champignon/], ['Chou, brocoli, chou-fleur', [10, 11, 12, 1, 2, 3], 'l', /brocoli|\bchoux?\b(?! a la creme)|chou.fleur/], ['Concombre', [6, 7, 8, 9], 'l', /concombre|tzatziki/], ['Courge, potimarron', [9, 10, 11, 12, 1], 'l', /potimarron|butternut|potiron|\bcourges?\b/],
+  ['Courgette', [6, 7, 8, 9], 'l', /courgette|ratatouille/], ['Endive', [11, 12, 1, 2, 3], 'l', /endive/], ['Épinard', [3, 4, 5, 9, 10, 11], 'l', /epinard/], ['Haricots verts', [6, 7, 8, 9], 'l', /haricots? verts?/], ['Laitue', [4, 5, 6, 7, 8, 9], 'l', /laitue|salade verte/],
+  ['Mâche', [11, 12, 1, 2, 3], 'l', /\bmache\b/], ['Navet', [11, 12, 1, 2, 3], 'l', /navet/], ['Petits pois', [5, 6], 'l', /petits pois/], ['Poireau', [10, 11, 12, 1, 2, 3], 'l', /poireau/], ['Poivron', [7, 8, 9], 'l', /poivron|ratatouille/], ['Radis', [3, 4, 5, 6], 'l', /radis/], ['Tomate', [6, 7, 8, 9], 'l', /tomate|ratatouille/],
+  ['Abricot', [6, 7, 8], 'f', /abricot/], ['Cerise', [5, 6, 7], 'f', /cerise(?!s? tomate)/], ['Clémentine, orange', [11, 12, 1, 2], 'f', /clementine|mandarine|\boranges?\b(?! presse)/], ['Figue', [8, 9], 'f', /\bfigues?\b/], ['Fraise', [4, 5, 6], 'f', /fraise/], ['Framboise, myrtille', [6, 7, 8, 9], 'f', /framboise|myrtille/],
+  ['Kiwi', [11, 12, 1, 2, 3, 4], 'f', /kiwi/], ['Melon, pastèque', [6, 7, 8, 9], 'f', /melon|pasteque/], ['Pêche, nectarine', [6, 7, 8, 9], 'f', /\bpeches?\b|nectarine/], ['Poire', [9, 10, 11, 12, 1, 2, 3], 'f', /\bpoires?\b/], ['Pomme', [9, 10, 11, 12, 1, 2, 3, 4], 'f', /\bpommes?\b(?! de terre| vapeur| noisette)/], ['Prune', [7, 8, 9], 'f', /\bprunes?\b|mirabelle|quetsche/], ['Raisin', [9, 10], 'f', /raisin(?! sec)/],
+];
+const MOIS_IDEE = ['un wok de chou, de carottes et de poireau, avec des nouilles', 'un gratin d’endives, ou une salade de mâche, betterave et noix', 'des épinards frais dans un curry, ajoutés à la dernière minute', 'des asperges vertes poêlées avec deux œufs', 'des petits pois dans un risotto ou un curry', 'une salade de concombre et de tomates avec des pois chiches',
+  'des aubergines et des courgettes rôties au four : c’est leur moment', 'une ratatouille en grande quantité, dont la moitié au congélateur pour cet hiver', 'des aubergines et des tomates rôties, les dernières de l’année', 'une courge rôtie avec du riz et un yaourt grec', 'un curry de courge et de chou-fleur', 'une soupe de courge au curry, avec du pain grillé'];
+const enPhrase = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0] || '', minuscule = t => t[0].toLowerCase() + t.slice(1);
+// jours = { jour: tout ce qui a été mangé, sans accents }
+function dessinerMarche(jours) {
+  const m = +E.aujourdhui.slice(5, 7), apres = m % 12 + 1, debut = plus(E.aujourdhui, -28), J = Object.keys(jours).filter(j => j > debut && j <= E.aujourdhui), nomMois = i => new Date(2026, i - 1, 15, 12).toLocaleDateString('fr-FR', { month: 'long' });
+  const S = SAISONS.filter(x => x[1].includes(m)).map(x => [...x, J.filter(j => x[3].test(jours[j])).length]), vus = S.filter(x => x[4]), arrivent = SAISONS.filter(x => !x[1].includes(m) && x[1].includes(apres)).map(x => minuscule(x[0]));
+  const t = mk('table', 'saison'), th = mk('thead'), tb = mk('tbody'), h = mk('tr'); h.append(mk('td'));
+  [...'JFMAMJJASOND'].forEach((l, i) => { const c = mk('th', i + 1 === m ? 'ce' : '', l); c.scope = 'col'; c.setAttribute('aria-label', nomMois(i + 1)); h.append(c); }); th.append(h);
+  [['l', 'Légumes'], ['f', 'Fruits']].forEach(([g, nom]) => {
+    const l = S.filter(x => x[2] === g); if (!l.length) return; const r = mk('tr', 'g'), c = mk('th', '', nom); c.colSpan = 13; c.scope = 'colgroup'; r.append(c); tb.append(r);
+    l.forEach(x => { const r = mk('tr'), n = mk('th', '', x[0]); n.scope = 'row'; r.append(n); for (let i = 1; i < 13; i++) { const c = mk('td', (x[1].includes(i) ? 's' : '') + (i === m ? ' ce' : '')); if (i === m && x[4]) { const p = mk('i', '', String(x[4])); p.title = 'noté ' + x[4] + (x[4] > 1 ? ' jours' : ' jour'); c.append(p); } r.append(c); } tb.append(r); });
+  });
+  t.append(th, tb); const cles = mk('p', 'cles saison-cles'); [['s', 'pleine saison'], ['ce', 'ce mois-ci'], ...(vus.length ? [['p', 'jours où tu en as mangé, sur 28']] : [])].forEach(([k, d]) => { const x = mk('span'); x.append(mk('i', k), d); cles.append(x); });
+  const e = mk('div', 'etal'), p = mk('p'); p.append(mk('b', '', 'L’idée du mois : '), MOIS_IDEE[m - 1] + '.'); e.append(p); if (arrivent.length) { const q = mk('p'); q.append(mk('b', '', 'En ' + nomMois(apres) + ' arrivent : '), enPhrase(arrivent) + '.'); e.append(q); }
+  return [vus.length ? mk('p', 'note', 'Déjà dans tes repas ce mois-ci : ' + enPhrase(vus.map(x => minuscule(x[0]))) + '.') : mk('p', 'note', 'Ce qui est bon, et souvent moins cher, en ' + nomMois(m) + '.'), t, cles, e];
+}
+// Seulement ce qui est écrit : un repas sans précision n'est pas supposé fait à la maison.
+const LIEUX = [['À emporter ou livré', /\blivre(?:e|s|es)?\b|livraison|a emporter|\buber|deliveroo/], ['Restaurant', /restaurant|\bresto\b|brasserie|creperie|trattoria|bistrot/], ['Restauration rapide', /\bkfc\b|\bmcdo|mcdonald|burger king|\bquick\b|fast.?food/], ['Cantine', /cantine|\bself\b/], ['Chez d’autres', /chez (un|une|des|mes|ma|mon) |en famille|\binvite/]];
+function repasDehors(P) { const n = {}; P.forEach(t => { const l = LIEUX.find(x => x[1].test(t)); if (l) n[l[0]] = (n[l[0]] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1]); }
+
 function dessinerAssiette() {
-  const z = $('n-assiette'), carte = (titre, ...x) => { const c = mk('section'); c.append(mk('h2', '', titre), ...x.filter(Boolean)); return c; };
+  const z = $('n-assiette'), carte = (titre, fl, ...x) => { const c = mk('section'); c.dataset.fl = fl; c.append(mk('h2', '', titre), ...x.filter(Boolean)); return c; };
   if (!assiette) {
-    if (!assietteRatee) { z.replaceChildren(carte('Tes aliments', mk('p', 'vide attente', 'Lecture de tes repas'))); lireAssiette(); return; }
+    if (!assietteRatee) { z.replaceChildren(carte('Tes aliments', 'tomate', mk('p', 'vide attente', 'Lecture de tes repas'))); lireAssiette(); return; }
     const b = mk('button', 'choix', 'Réessayer'); b.onclick = () => { assietteRatee = ''; dessiner(); };
-    z.replaceChildren(carte('Tes aliments', mk('p', 'vide', assietteRatee), b)); return;
+    z.replaceChildren(carte('Tes aliments', 'tomate', mk('p', 'vide', assietteRatee), b)); return;
   }
   const jours = {}; assiette.forEach(([j, , t]) => { jours[j] = (jours[j] || '') + ' ; ' + t; });
   const J = Object.keys(jours), pc = (a, b) => Math.round(a / b * 100) + ' %', fois = n => n + ' jour' + (n > 1 ? 's' : '');
-  if (J.length < 5) { z.replaceChildren(carte('Tes aliments', mk('p', 'vide', 'Cette partie se remplit à partir de cinq jours notés. Il y en a ' + (J.length || 'zéro') + ' pour l’instant.'))); return; }
+  const marche = carte('Le marché de saison', 'artichaut', ...dessinerMarche(jours));
+  if (J.length < 5) { z.replaceChildren(marche, carte('Tes aliments', 'tomate', mk('p', 'vide', 'Cette partie se remplit à partir de cinq jours notés. Il y en a ' + (J.length || 'zéro') + ' pour l’instant.'))); return; }
   const barres = (l, max) => { const u = mk('ul', 'lignes'); u.append(...l.map(([nom, n, dit, c]) => { const li = mk('li'), i = mk('i'); i.style.width = Math.max(1, n / max * 100) + '%'; i.style.setProperty('--c', 'var(--' + c + ')'); const w = mk('span'); w.append(i); li.append(mk('span', '', nom), w, mk('span', '', dit)); return li; })); return u; };
   const C = { p: 'prot', v: 'fruit', f: 'fec', x: 'gluc' };
   const A = ALIMENTS.map(([nom, re, g]) => [nom, J.filter(j => re.test(jours[j])).length, g]).filter(a => a[1]).sort((a, b) => b[1] - a[1]), rares = A.slice(14).filter(a => a[1] <= 3), pas = mk('ul', 'pastilles');
@@ -2368,11 +3030,13 @@ function dessinerAssiette() {
   const M = Object.entries(K).sort((a, b) => b[1] - a[1]);
   const debut = plus(E.aujourdhui, -28), J28 = J.filter(j => j > debut), I = IDEES.map(x => [x, J28.filter(j => x[2].test(jours[j])).length]), ol = mk('ul', 'idees'), deja = I.filter(([x, n]) => n >= x[3]);
   ol.append(...I.filter(([x, n]) => n < x[3]).slice(0, 4).map(([x, n]) => { const li = mk('li'), t = mk('p', 't', x[0]); t.append(mk('small', '', n ? fois(n) + ' sur 28' : 'pas encore')); li.append(t, mk('p', 'detail', x[1])); return li; }));
-  z.replaceChildren(
-    carte('Tes aliments', mk('p', 'note', 'Ce qui revient le plus, en part de tes ' + J.length + ' jours notés depuis douze semaines.'), barres(A.slice(0, 14).map(a => [a[0], a[1], pc(a[1], J.length), C[a[2]]]), A.length ? A[0][1] : 1), rares.length && mk('h3', '', 'De temps en temps'), rares.length && pas),
-    ...(P.length ? [carte('Viande, poisson, œufs', mk('p', 'note', 'Part de tes ' + P.length + ' repas du midi et du soir. Un repas peut compter deux fois.'), barres(V.map(x => [x[0], x[1], pc(x[1], P.length), 'prot']), V[0][1]))] : []),
-    ...(M.length ? [carte('Cuisines du monde', mk('p', 'note', 'Nombre de repas dont la cuisine se reconnaît à ses mots.'), barres(M.map(x => [x[0], x[1], String(x[1]), 'gluc']), M[0][1]))] : []),
-    carte('À ajouter, sans rien retirer', mk('p', 'note', 'Des idées pour varier, si elles te font envie et te conviennent.'), ol, deja.length && mk('p', 'detail', 'Déjà dans tes habitudes : ' + deja.map(([x]) => x[0][0].toLowerCase() + x[0].slice(1)).join(', ') + '.')));
+  const D = repasDehors(P), nd = D.reduce((a, x) => a + x[1], 0);
+  z.replaceChildren(marche,
+    carte('Tes aliments', 'tomate', mk('p', 'note', 'Ce qui revient le plus, en part de tes ' + J.length + ' jours notés depuis douze semaines.'), barres(A.slice(0, 14).map(a => [a[0], a[1], pc(a[1], J.length), C[a[2]]]), A.length ? A[0][1] : 1), rares.length && mk('h3', '', 'De temps en temps'), rares.length && pas),
+    ...(P.length ? [carte('Viande, poisson, œufs', 'fenouil', mk('p', 'note', 'Part de tes ' + P.length + ' repas du midi et du soir. Un repas peut compter deux fois.'), barres(V.map(x => [x[0], x[1], pc(x[1], P.length), 'prot']), V[0][1]))] : []),
+    ...(M.length ? [carte('Cuisines du monde', 'citronnier', mk('p', 'note', 'Nombre de repas dont la cuisine se reconnaît à ses mots.'), barres(M.map(x => [x[0], x[1], String(x[1]), 'gluc']), M[0][1]))] : []),
+    ...(nd ? [carte('Repas pris ailleurs', 'figuier', mk('p', 'note', nd + ' de tes ' + P.length + ' repas du midi et du soir, d’après tes mots (« restaurant », « livré », « cantine », « chez des amis »). Ce que tu ne précises pas n’est pas compté.'), barres(D.map(x => [x[0], x[1], String(x[1]), 'lip']), D[0][1]))] : []),
+    carte('À ajouter, sans rien retirer', 'fraisier', mk('p', 'note', 'Des idées pour varier, si elles te font envie et te conviennent.'), ol, deja.length && mk('p', 'detail', 'Déjà dans tes habitudes : ' + deja.map(([x]) => x[0][0].toLowerCase() + x[0].slice(1)).join(', ') + '.')));
 }
 
 // ---- Les deux formulaires du jour : s = séance, m = mesures
@@ -2436,7 +3100,7 @@ async function allerAu(jour) {
   // Ce qui est écrit n'est jamais perdu en changeant de jour : on l'enregistre d'abord.
   for (const f of ['s', 'm', 'c']) {
     if ($(F[f].bouton).disabled) { $('cal').value = E.jour; return; }
-    if (F[f].modifie && !await garder(f)) { if (f !== 's') partieCorps = f === 'c' ? 'cycle' : 'mesures'; montrer(f === 's' ? 'entr' : 'corps'); return; }
+    if (F[f].modifie && !await garder(f)) { if (f === 's') versSeance(); else { partieCorps = f === 'c' ? 'cycle' : 'mesures'; montrer('corps'); } return; }
   }
   const moi = ++demande, t = performance.now();
   $('avant').disabled = $('apres').disabled = $('noter').disabled = true;
@@ -2489,7 +3153,7 @@ $('recharger').onclick = async e => {
   if (reste && !prevenu) { e.preventDefault(); prevenu = true; setTimeout(() => { prevenu = false; }, 8000); message('Tu as commencé à écrire quelque chose qui n’est pas encore noté. Touche encore la flèche pour recharger quand même.', 'msgrech'); return; }
   if (change.length || DISTANT) e.preventDefault();
   b.classList.add('va');
-  for (const f of change) if (!await garder(f)) { b.classList.remove('va'); if (f !== 's') partieCorps = f === 'c' ? 'cycle' : 'mesures'; montrer(f === 's' ? 'entr' : 'corps'); return; }
+  for (const f of change) if (!await garder(f)) { b.classList.remove('va'); if (f === 's') versSeance(); else { partieCorps = f === 'c' ? 'cycle' : 'mesures'; montrer('corps'); } return; }
   if (DISTANT) { location.replace(url); return; }
   if (change.length) window.open(url, '_top');
   // Toujours là après sept secondes : le navigateur a refusé. Un lien ordinaire marche partout.
