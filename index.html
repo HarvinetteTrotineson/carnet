@@ -144,7 +144,7 @@ blockquote{margin:0;padding-left:.9rem;border-left:3px double var(--rubrique);fo
 .corps figure{margin:0;text-align:center}.corps svg{display:block;width:100%;height:auto}.corps figcaption{margin-top:.4rem;font:400 .95rem var(--titres)}
 .corps .sk{fill:#f1e5c6}.corps :is(.co,.fb,.ln){fill:none;stroke:var(--cc-encre);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .corps .co{stroke-width:.6}.corps .fb{stroke-width:.16;opacity:.62}.corps .fb.g{stroke-width:.3;opacity:.72}.corps .ln{stroke-width:.28;opacity:.85}
-.bu .t{fill:var(--f,#f1e5c6)}.bu .l{fill:none;stroke:#43291a;stroke-width:.42;stroke-linecap:round}.an-fig .bu{pointer-events:none}.an-fig .bu :is(.t,.fb){display:none}
+.bu .t{fill:#f0dca6}.bu .c{fill:none;stroke:#43291a;stroke-width:.3}.corps .bu .fb:not(.g){stroke-width:.13;opacity:.5}.bu .l{fill:none;stroke:#43291a;stroke-width:.42;stroke-linecap:round}.an-fig .bu{pointer-events:none}.an-fig .bu :is(.t,.fb,.c){display:none}
 .corps .te{pointer-events:none;fill:none;stroke:var(--cc-encre);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .corps .te .w{fill:#f1e5c6;stroke-width:5}.corps .te .wf{fill:#f1e5c6;stroke:none}.corps .te .l{stroke-width:5}.corps .te .hf{fill:#fbf6e6;stroke:none}.corps .te .w2{fill:#faf3df;stroke-width:1.5}
 .corps .te .h{fill:#fbf6e6;stroke-width:2.6}.corps .te .f{stroke-width:1.7;opacity:.75}.corps .te .g{stroke-width:4.5}.corps .te .v{fill:#d59a82;stroke-width:2.2}.corps .te .n{fill:var(--cc-encre);stroke:none}.corps .te .b{fill:#8c7353;stroke-width:5}.corps .te .b2{fill:#5f4530;stroke-width:3}.corps .te .c{stroke-width:2;opacity:.7}
@@ -1464,6 +1464,7 @@ const SILHOUETTE = (() => {
     ['Cou',[.5,26],[4.6,26],[5,32],[3.4,37],[.5,39]],
     ['Trapèzes',[5.2,31],[8,35.6],[15,38],[20,39.6],[11,40.8],[4.4,39]],
     ['Pectoraux',[.5,43],[7,41.6],[14.6,42.2],[19,46],[20.3,53],[17.4,60.4],[10,63.6],[2.6,62.4],[.5,59]],
+    ['Pectoraux',[20.8,62.4],[21.6,66],[17,69.4],[14.2,68.6],[16.6,65]],['Pectoraux',[20.6,67.4],[20,71.4],[16.2,74],[13.6,73.2],[16.4,70.2]],['Pectoraux',[19.4,72.6],[18.4,76.6],[15.4,78.8],[13,77.8],[15.8,75]],
     ['Épaules (avant)',[15.2,41.2],[20,39.6],[23.2,44],[24.2,52],[22.6,60],[20.8,54],[19.4,46.4]],
     ['Épaules (latéral)',[20.6,38.6],[26,41],[30.4,51],[30,62],[26.6,63.4],[23.6,60.8],[25,52],[24,44]],
     ['Biceps',[21.4,58.5],[24,62],[27.4,64.8],[30.2,70],[31.4,76.6],[28.4,77.4],[25.6,72],[22.4,65]],
@@ -1475,10 +1476,11 @@ const SILHOUETTE = (() => {
     ['Abdos',[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]],
     ['Abducteurs',[16.8,98],[21.4,100],[23,112],[20,119],[17.8,109]],
     ['Adducteurs',[1.2,107],[6,107],[8,118],[7.4,128],[4,138],[1,122]],
-    ['Quadriceps',[7.2,106],[13.6,101],[16.4,111],[15.6,126],[12,141.6],[9.4,130],[8.8,116]],
-    ['Quadriceps',[17.3,111],[20,120],[23,120],[20.4,139],[14.6,145.4],[14,139],[16.8,125]],
-    ['Quadriceps',[8.3,127.6],[10.2,137],[11.4,144],[8.2,147.4],[3.6,146],[3.6,138.6],[6.8,133]],
-    ['Mollets',[13,152],[18,151],[18,166],[13.8,178],[12.4,166]],['Mollets',[3.6,152],[7.8,153],[8.8,164],[8,177],[3.6,168]]],
+    ['Quadriceps',[13.4,109],[16.2,104],[17,113],[15.8,126],[13.2,142],[10.8,136],[9.6,123],[10.8,115]],
+    ['Quadriceps',[17.5,110],[20.4,117],[23,120],[20.6,138],[16.8,145.8],[14,145.2],[14.4,138],[16.8,125]],
+    ['Quadriceps',[8.4,127],[10.2,137],[12,144],[9,147.8],[5.8,147],[6.4,139],[7.4,132]],
+    ['Quadriceps',[15,99.8],[16.6,101.6],[12.8,109],[9.4,118.6],[7.4,130],[5,145],[3.8,144],[5.4,129],[7.4,117],[11,107.4]],
+    ['Mollets',[3.6,152],[7.4,153],[8.2,162],[7.2,173],[4.6,168]],['Mollets',[9.2,153],[12.4,153.8],[13,163],[11.4,176],[9.8,186],[8.8,184],[9.8,170],[9,161]],['Mollets',[13.4,152.6],[17.4,151.4],[17.8,162],[15.2,174],[12.8,183],[12.4,176],[14,164]]],
   B: [
     ['Cou',[.4,23.6],[5,24],[5.4,30.6],[.4,31]],
     ['Trapèzes',[.4,31.8],[5.2,31.4],[8,35.6],[15,37.8],[21,40.4],[13,43.6],[.4,45]],
@@ -1506,12 +1508,24 @@ const SILHOUETTE = (() => {
   };
   // Sens des fibres quand ce n'est pas la longueur du muscle
   const SENS = { F: { Pectoraux: -14, Abdos: 90 }, B: { 'Dos (épaisseur)': 32, Fessiers: 32, 'Trapèzes': -8, 'Coiffe des rotateurs': -22, 'Dos (largeur)': -62 } };
-  // Silhouette féminine : le dessin d'origine est resserré ou élargi selon la hauteur (épaules et taille plus fines, hanches plus larges). Bras à part.
-  // Tout passe par là, contour, muscles et traits : les zones restent les mêmes, à leur place.
+  // Silhouette féminine : à chaque hauteur, les bords du dessin d'origine (tronc, bras, jambe) sont amenés sur de nouveaux bords.
+  // Tout passe par là, contour, muscles et traits : les zones restent les mêmes, à leur place. Listes : [hauteur, bord].
   const entre = (T, y) => { const i = T.findIndex(t => t[0] >= y); if (i <= 0) return T[i ? T.length - 1 : 0][1]; const [a, u] = T[i - 1], [b, v] = T[i]; return u + (v - u) * (y - a) / (b - a); };
-  const LARGEUR = [[19, .72], [32, .76], [38, .85], [57, .87], [62, .9], [68, .87], [74, .84], [80, .83], [84, .845], [88, .88], [95, .95], [103, 1.01], [112, 1.04], [124, 1.01], [136, .97], [146, .94], [161, .93], [184, .88], [199, .9]];
-  const AISSELLE = [[57, 20.4], [61.6, 21.1], [69, 21.8], [77, 22.4], [84, 23.2], [92, 25], [99, 27.6], [122, 30]]; // au-delà : le bras
-  const fem = ([x, y]) => [Math.round((y > 57 && x > entre(AISSELLE, y) ? .87 : entre(LARGEUR, y)) * x * 100) / 100, y];
+  const bord = (a, b) => SIL.slice(SIL.findIndex(p => p[1] === a), SIL.findIndex(p => p[1] === b) + 1).map(([x, y]) => [y, x]);
+  const HAUT = [[19, .7], [32, .73], [36, .76], [38.6, .785], [39.8, .81], [43, .82], [50, .832], [57, .83]]; // tête et buste : simple facteur
+  const TRONC = [bord(57, 197), [[57, 16.9], [63, 16.7], [71, 15.1], [78, 13.6], [84, 13.6], [90, 15.1], [97, 17.7], [104, 19.6], [111, 20.3], [118, 20], [124, 19.1], [136, 16.1], [146, 13.4], [153, 13.6], [161, 13.9], [172, 12], [182, 10.3], [188, 10.2], [193, 12], [197, 12.9]]];
+  const BRAS = [[bord(58, 115), [[57, 24.2], [66, 26], [73, 28], [81, 30.4], [89, 32.2], [98, 33.9], [103, 35], [109, 36.2], [115, 36.2]]],
+    [bord(115.4, 57).reverse(), [[57, 16.9], [61.6, 18.7], [69, 20.9], [77, 23.4], [84, 25.7], [92, 28.4], [99, 30.8], [104, 31.6], [111, 31.2], [115.4, 32.2]]]];
+  const JAMBE = [bord(198, 106.5).reverse(), [[106.5, 0], [112, .5], [124, 1.3], [136, 2.9], [146, 4.7], [154, 4.4], [162, 4.3], [173, 5.4], [184, 6.4], [192, 5.9], [198, 6.4]]];
+  const fem = ([x, y]) => {
+    const r = v => [Math.round(v * 100) / 100, y], de = (a, b, c, d) => c + (x - a) * (d - c) / (b - a);
+    if (y <= 57) return r(x * entre(HAUT, y));
+    const t = entre(TRONC[0], y), T = entre(TRONC[1], y), i = entre(BRAS[1][0], y);
+    if (y < 120 && x > (t + i) / 2) return r(de(i, entre(BRAS[0][0], y), entre(BRAS[1][1], y), entre(BRAS[0][1], y)));
+    if (y <= 106.5) return r(x * T / t);
+    const l = entre(JAMBE[0], y), L = entre(JAMBE[1], y);
+    return r(x < l ? x * L / l : de(l, t, L, T));
+  };
   const femD = d => d.replace(/([MLQ])([^A-Za-z]*)/g, (m, c, r) => c + r.trim().split(' ').map(Number).reduce((l, v, k, t) => k % 2 ? l : l.concat(fem([v, t[k + 1]])), []).join(' '));
   // Courbe lisse passant par les points
   const curve = (P, u, ouvert) => {
@@ -1525,13 +1539,12 @@ const SILHOUETTE = (() => {
   };
   // Le bord intérieur dépasse un peu l'axe du corps pour que les deux moitiés se rejoignent sans trait
   const SILF = SIL.map(fem); Object.values(Z).forEach(l => l.forEach(z => { for (let i = 1; i < z.length; i++) z[i] = fem(z[i]); })); Object.keys(LN).forEach(k => { LN[k] = LN[k].map(femD); });
-// Poitrine, une moitié (l'autre est le miroir) : volume, contour, tailles gravées
-  const BUSTE = {
-    t: 'M5 50Q1.6 56 1.7 60.4Q2.2 67.6 9.8 67.8Q17.2 67.4 17.7 59.6Q17.8 54 15.4 48Z',
-    l: 'M2.6 55.6Q1.5 58.4 1.7 60.8Q2.4 67.6 9.8 67.8Q17.2 67.4 17.7 59.6Q17.8 55.4 16.4 51',
-    o: 'M2.4 62.2Q4.2 66.9 9.8 67Q15.6 66.8 17.2 61.2M3 62.6Q4.8 66 9.8 66.2Q14.8 66 16.6 61.4M3.8 62.8Q5.6 65.2 9.8 65.4Q14 65.2 16 61.2M5 63Q6.8 64.4 9.9 64.6Q13.2 64.4 15.3 61.2',
-    f: 'M6.6 62.6Q8.2 63.7 10 63.7Q12.6 63.6 14.5 61M8.4 62.2Q10.4 62.9 13.4 60.8M16.6 53.4Q17.4 57 16.5 60.4M15.8 53Q16.6 56.6 15.8 59.8M15 53.4Q15.7 56.4 15 59M2.8 57.4Q2.2 59.4 2.6 61.4M3.6 57.4Q3 59.4 3.5 61.6',
-  };
+// Glande mammaire posée sur le pectoral, une moitié (l'autre est le miroir) : contour qui remonte vers l'aisselle, lobules, ombre
+  const SEIN = [[14.6, 49], [16.5, 53], [16.8, 58], [15.6, 62.6], [12.7, 65.4], [9.2, 66.2], [5.6, 65.2], [3, 62.4], [2.2, 58.9], [3, 55.1], [6.2, 51.7], [10.6, 49.5]], BUSTE = { t: curve(SEIN, .16),
+    l: 'M2.6 56Q2 58.4 2.3 60.2Q3.2 66.2 9.2 66.2Q15.8 66 16.8 58Q16.8 54.6 15.8 51.4', o: 'M3.4 61.8Q5.2 65.4 9.2 65.6Q13.6 65.4 15.9 60.6M4.4 62.6Q6.2 64.9 9.3 65Q13 64.8 15.2 61.2M5.8 63.4Q7.4 64.4 9.4 64.4Q12.2 64.2 14.3 61.8' };
+  BUSTE.f = [[.17, 3], [.46, 8], [.76, 13]].flatMap(([k, n]) => d3.range(0, n, 1).map(i => {
+    const u = ((i + k * 3 + .22 * Math.sin(i * 5 + k * 9)) / n % 1) * 12, a = SEIN[Math.floor(u)], b = SEIN[(Math.floor(u) + 1) % 12], v = u % 1, q = k * (1 + .07 * Math.sin(i * 7.3)), X = 9.5 + (a[0] + (b[0] - a[0]) * v - 9.5) * q, Y = 58.7 + (a[1] + (b[1] - a[1]) * v - 58.7) * q;
+    return curve(d3.range(0, 7, 1).map(m => { const r = 1.12 + .2 * Math.sin(m * 2.6 + i * 3.1 + k * 20), w = m * .8976; return [+(X + r * Math.cos(w)).toFixed(2), +(Y + r * Math.sin(w)).toFixed(2)]; }), .2); })).join('');
   const silD = curve(SILF, 0.16, true) + 'L-0.4 106.5L-0.4 19Z';
   const FLIP = { transform: 'scale(-1 1)' };
   const deux = (make) => [sv('g', {}, ...make()), sv('g', FLIP, ...make())];
@@ -1590,8 +1603,8 @@ const SILHOUETTE = (() => {
       ['c', 'M76 78C74 56 88 44 104 46C120 48 126 62 122 76C118 90 102 94 92 86C84 78 88 64 100 63C108 63 112 70 108 76M72 66C76 48 92 40 108 41M80 92C92 101 112 100 124 88'],
     ],
   };
-  const buste = () => sv('g', { class: 'bu' }, ...deux(() => [pen(BUSTE.t, 't'), pen(BUSTE.f, 'fb'), pen(BUSTE.o, 'fb g'), pen(BUSTE.l, 'l')]));
-  const tete = (s) => sv('g', { class: 'te', transform: 'translate(-10.5 1.4) scale(.105)', 'aria-hidden': 'true' }, ...TETE[s].map(([c, d]) => pen(d, c)));
+  const buste = () => sv('g', { class: 'bu' }, ...deux(() => [pen(BUSTE.t, 't'), pen(BUSTE.f, 'fb'), pen(BUSTE.o, 'fb g'), pen(BUSTE.t, 'c'), pen(BUSTE.l, 'l')]));
+  const tete = (s) => sv('g', { class: 'te', transform: 'translate(-10.5 2.6) scale(.105)', 'aria-hidden': 'true' }, ...TETE[s].map(([c, d]) => pen(d, c)));
   const figure = (s) => {
     const by = d3.group(Z[s], (z) => z[0]);
     const svg = sv('svg', { viewBox: '-47 1 94 201', role: 'group', 'aria-label': s === 'F' ? 'Corps vu de face' : 'Corps vu de dos' },
@@ -1601,7 +1614,7 @@ const SILHOUETTE = (() => {
     const g = sv('g', { 'clip-path': `url(#cc-clip-${s})` });
     by.forEach((L, mu) => {
       const D = L.map(([, ...p]) => curve(p, 0.12));
-      const m = sv('g', { class: 'm', tabindex: 0, role: 'button' }, ...deux(() => D.flatMap((d) => [pen(d, 'b')])), ...deux(() => L.flatMap(([, ...p]) => fibres(p, (SENS[s] || {})[mu]))));
+      const m = sv('g', { class: 'm', tabindex: 0, role: 'button' }, ...deux(() => D.flatMap((d) => [pen(d, 'b')])), ...deux(() => L.flatMap(([, ...p]) => fibres(p, mu === 'Abdos' && s === 'F' && p[0][0] > 5 ? 122 : mu === 'Pectoraux' && p[0][1] > 60 ? 150 : (SENS[s] || {})[mu]))));
       m.dataset.mu = mu;
       g.append(m);
     });
@@ -2015,7 +2028,7 @@ const ANATOMIE = (() => {
     ['F', 'pec-h', 'Pectoraux', [[0.6,43],[7,41.6],[14.6,42.2],[19,46],[20,50.2],[12,48.6],[5,47.6],[0.6,48]], -6],
     ['F', 'pec-m', 'Pectoraux', [[0.6,48.6],[5,48.2],[12,49.2],[20.2,50.8],[19.6,55.4],[14,57.2],[7,57.4],[0.6,56.4]], -8],
     ['F', 'pec-b', 'Pectoraux', [[0.6,57],[7,58],[14,57.8],[19.4,56],[17.2,60.6],[10,63.6],[2.6,62.4],[0.6,60]], -14],
-    ['F', 'obl', 'Abdos', [[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]]],
+    ['F', 'obl', 'Abdos', [[8,66],[14,64.4],[21,64],[18,78],[17,87],[19,95],[13.4,98.6],[8,97],[7.7,82]], 122],
     ['F', 'dent', 'Pectoraux', [[20.8,62.4],[21.6,66],[17,69.4],[14.2,68.6],[16.6,65]]],
     ['F', 'dent', 'Pectoraux', [[20.6,67.4],[20,71.4],[16.2,74],[13.6,73.2],[16.4,70.2]]],
     ['F', 'dent', 'Pectoraux', [[19.4,72.6],[18.4,76.6],[15.4,78.8],[13,77.8],[15.8,75]]],
