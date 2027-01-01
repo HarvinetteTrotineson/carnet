@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#191a2b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carnet">
-<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="decor.css?v=0.28">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="stylesheet" href="decor.css?v=0.29">
 <script>/* iPhone : sans manifeste, l'icône de l'écran d'accueil garde le lien complet. Android : le manifeste ouvre en plein écran, et le lien est déjà en mémoire. */
 if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.append(l); }</script>
 <title>Carnet de bord</title>
@@ -366,19 +366,80 @@ header{padding:30px max(30px,calc(50% - 21rem))}
 .themes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
 .themes button{display:grid;align-content:start;justify-items:center;gap:.45rem;padding:.45rem .45rem .55rem;border:1px solid var(--fil);border-radius:4px;background:var(--clair);color:var(--ink);font:700 1rem/1.2 'Philosopher',var(--texte)}
 .themes i{display:grid;place-items:center;width:100%;height:64px;border-radius:2px;box-shadow:inset 0 0 0 1px #2a160b,inset 0 0 0 3px #b88a3e,inset 0 0 0 4px #2a160b;background:var(--bois)}
-.themes i::before{content:'';width:46%;height:28px;border-radius:2px;background:linear-gradient(160deg,rgba(255,248,224,.6),rgba(196,152,88,.42)),var(--pap);box-shadow:0 0 0 1px #2a160b,0 0 0 2px #b88a3e,0 0 0 3px #2a160b}
+.themes i::before{content:'';width:46%;height:28px;border-radius:2px;background:linear-gradient(160deg,rgba(255,248,224,.6),rgba(196,152,88,.42)),#f3e6c8;box-shadow:0 0 0 1px #2a160b,0 0 0 2px #b88a3e,0 0 0 3px #2a160b}
 .themes [data-th=pierre] i{box-shadow:inset 0 0 0 1px #453d33,inset 2px 2px 0 1px rgba(255,252,242,.7);background:var(--mat)}
 .themes [data-th=pierre] i::before{background:var(--dal);box-shadow:inset 1px 1px 0 #fffdf5,inset -1px -2px 0 rgba(105,86,58,.5),0 0 0 1px #6a5a45,0 2px 3px 1px rgba(80,62,38,.42)}
 .themes [aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .themes [aria-pressed=true]::after{content:'Choisi';font:600 .875rem/1 var(--texte);color:var(--ink2)}
+/* ===== Thème « Moderne » : lignes fines, plans translucides bleus et violets, assortis au fond « plans de lumière » ===== */
+.moderne{color-scheme:dark;--pap:#22234a;--clair:#2c2d5a;--ink:#eceaff;--ink2:#bbb6e0;--fil:rgba(165,158,235,.3);--rubrique:#c3b5ff;--titres:'Instrument Sans',Arial,sans-serif;--papier:none;--trame:none;--creuse:rgba(165,158,235,.18);
+--kcal:#f3c078;--prot:#f5a488;--gluc:#bfb0ff;--lip:#8fdcc4;--fec:#8ccbf5;--fruit:#a8dc9a;--f-kcal:#f3c078;--f-prot:#f5a488;--f-gluc:#bfb0ff;--f-lip:#8fdcc4;--f-fec:#8ccbf5;--f-fruit:#a8dc9a;--rien:#cfcbee;--trait:transparent;--liser:0 0 transparent;--facettes:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAwIDY0JyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSdub25lJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3YnIHgxPScwJyB4Mj0nMScgeTE9JzAnIHkyPScwLjMnPjxzdG9wIHN0b3AtY29sb3I9JyM3YTYyYzgnIHN0b3Atb3BhY2l0eT0nMC42Jy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjN2E2MmM4JyBzdG9wLW9wYWNpdHk9JzAnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0nYicgeDE9JzEnIHgyPScwJyB5MT0nMScgeTI9JzAuMyc+PHN0b3Agc3RvcC1jb2xvcj0nIzNmODZiOCcgc3RvcC1vcGFjaXR5PScwLjU1Jy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjM2Y4NmI4JyBzdG9wLW9wYWNpdHk9JzAnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0naScgeDE9JzAnIHgyPScwLjknIHkxPScxJyB5Mj0nMCc+PHN0b3Agc3RvcC1jb2xvcj0nIzVhNWZkMCcgc3RvcC1vcGFjaXR5PScwLjUnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM1YTVmZDAnIHN0b3Atb3BhY2l0eT0nMCcvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9J00tMjAgMEgyNTBMMTUwIDY0SC0yMFonIGZpbGw9J3VybCgjdiknLz48cGF0aCBkPSdNMTkwIDBINDcwTDU2MCA2NEgxMzBaJyBmaWxsPSd1cmwoI2kpJy8+PHBhdGggZD0nTTQyMCAwSDc2MEw2NDAgNjRINTIwWicgZmlsbD0ndXJsKCN2KScvPjxwYXRoIGQ9J003MDAgMEg5ODBMMTA2MCA2NEg2NDBaJyBmaWxsPSd1cmwoI2IpJy8+PHBhdGggZD0nTTkzMCAwSDEyMjBWNjRIMTAzMFonIGZpbGw9J3VybCgjaSknLz48cGF0aCBkPSdNMTEyMCAwSDEyMjBWNjRIMTA2MFonIGZpbGw9J3VybCgjYiknLz48L3N2Zz4=)}
+.moderne::before{background:var(--plans,none) 50% 50%/cover no-repeat}
+.moderne :focus-visible{outline-color:#fff}
+/* Bannière et menu */
+.moderne header::before{border:26px solid transparent;border-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4MCcgaGVpZ2h0PSc4MCcgdmlld0JveD0nMCAwIDgwIDgwJyBmaWxsPSdub25lJz48cGF0aCBmaWxsLXJ1bGU9J2V2ZW5vZGQnIGZpbGw9JyMyYjJiNTUnIGQ9J00wIDBIODBWODBIMFpNMjEgNkg1OUw3NCAyMVY1OUw1OSA3NEgyMUw2IDU5VjIxWicvPjxwYXRoIGQ9J00wIDZWMEg2TDAgNlpNODAgNlYwSDc0TDgwIDZaJyBmaWxsPScjOGQ4MGRjJy8+PHBhdGggZD0nTTAgMTNMMTMgME04MCAxM0w2NyAwJyBzdHJva2U9JyM3ZDc4YzQnIHN0cm9rZS1vcGFjaXR5PScuOCcvPjxwYXRoIGQ9J00wLjUgODBWMC41SDc5LjVWODAnIHN0cm9rZT0nIzdkNzhjNCcvPjxwYXRoIGQ9J00yMSA2LjVINTlMNzMuNSAyMVY1OUw1OSA3My41SDIxTDYuNSA1OVYyMVonIHN0cm9rZT0nI2I5YjBmOCcvPjwvc3ZnPg==) 26/26px stretch;background:none;box-shadow:none}
+.moderne header h1{font-weight:600;letter-spacing:-.01em}.moderne #fete{font-family:'Instrument Sans',Arial,sans-serif;font-weight:600}
+.moderne.fete[data-o=auj] header::after{bottom:6px}
+.moderne [data-v=auj],.moderne[data-o=nutri] .bois,.moderne [data-v=nutri]{--t:#b9a9ff}.moderne [data-v=entr],.moderne[data-o=entr] .bois{--t:#d3a6f5}.moderne [data-v=corps],.moderne[data-o=corps] .bois{--t:#8ccbf5}.moderne [data-v=bilans]{--t:#9db4ff}.moderne [data-v=lire]{--t:#93dbe4}
+.moderne .onglets{background:var(--facettes) 0 0/100% 100% no-repeat,linear-gradient(100deg,#2b2a55,#2e2956 45%,#243a5c);box-shadow:inset 1px 0 #7d78c4,inset -1px 0 #7d78c4,inset 0 -1px #7d78c4,0 8px 20px rgba(8,8,24,.45)}
+.moderne :is(.onglets,.bois) button{color:#e9e6ff;background:none;border-radius:3px;box-shadow:none;font-family:'Instrument Sans',Arial,sans-serif;font-weight:600;letter-spacing:0;transition:background-color .15s}
+.moderne .onglets button[aria-selected=true],.moderne[data-o] .bois button[aria-pressed=true]{color:#17172f;font-weight:600;background:linear-gradient(115deg,rgba(255,255,255,.34) 0 38%,transparent 38.3%),var(--t);box-shadow:none}
+.moderne .bois{border-radius:4px;background:#26264c;box-shadow:inset 0 0 0 1px #7d78c4,0 8px 18px rgba(8,8,24,.4)}
+.moderne .tiroir{border-radius:0 0 4px 4px;box-shadow:inset 0 2px 0 var(--t),inset 0 0 0 1px #7d78c4,0 8px 18px rgba(8,8,24,.4)}
+.moderne .onglets button[data-v]::after{width:1px!important;border:0!important;background:var(--t)!important}
+@media (hover:hover){.moderne .onglets button:not([aria-selected=true]):hover,.moderne .bois button:not([aria-pressed=true]):hover{background:rgba(200,192,255,.14);filter:none}}
+@media (max-width:639.98px){.moderne .onglets button{font-size:clamp(.5rem,2.45vw,.66rem);letter-spacing:-.03em}}
+@media (min-width:900px){.moderne #carnet:has(#navjour[hidden]) .tiroir::before,.moderne #carnet:has(#navjour[hidden]) .tiroir::after{top:50%;height:1px;background:linear-gradient(to left,#b9b0f8,transparent)}}
+@media (min-width:1100px){.moderne .onglets::before,.moderne .onglets::after{border:0;border-image:none;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyMDAgMzYnIHByZXNlcnZlQXNwZWN0UmF0aW89J25vbmUnIGZpbGw9J25vbmUnPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nYSc+PHN0b3Agc3RvcC1jb2xvcj0nI2I5YjBmOCcgc3RvcC1vcGFjaXR5PScuMDUnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNiOWIwZjgnIHN0b3Atb3BhY2l0eT0nLjc1Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGcgc3Ryb2tlPSd1cmwoI2EpJz48cGF0aCBkPSdNMCAxTDIwMCAxNy41TTAgOUwyMDAgMTcuOE0wIDI3TDIwMCAxOC4yTTAgMzVMMjAwIDE4LjUnIHZlY3Rvci1lZmZlY3Q9J25vbi1zY2FsaW5nLXN0cm9rZScvPjwvZz48L3N2Zz4=) 0 0/100% 100% no-repeat}.moderne .onglets::after{transform:scaleX(-1)}}
+/* La date et le pied de page : un filet à la place des brins */
+.moderne .cal span::before,.moderne .cal span::after{height:1px;background:linear-gradient(to left,#b9b0f8,transparent)}
+.moderne .nav{font-weight:600}.moderne main>.nav{color:#dcd7ff}
+.moderne .folio{padding-top:0;background:none;color:#bdb9dc;font:400 .9rem/1.3 'Instrument Sans',Arial,sans-serif}.moderne footer{color:#bdb9dc}
+/* Cartes : verre de nuit, un filet, une facette claire dans l'angle ; ni plante, ni grain, ni double cadre */
+.moderne main section,.moderne #reglages{border-radius:6px;background:linear-gradient(118deg,rgba(140,126,235,.13) 0 130px,transparent 130.5px),linear-gradient(112deg,rgba(96,140,225,.08) 0 270px,transparent 270.5px),linear-gradient(165deg,#292a57,#20224a 60%,#1f2a4c);box-shadow:inset 0 0 0 1px rgba(165,158,235,.34),0 10px 24px rgba(8,8,24,.35)}
+.moderne #reglages{outline:0}
+.moderne section::before,.moderne section.rameau::before{inset:0 auto auto 0;width:5.5rem;height:2px;border:0;outline:0;border-radius:6px 0 0 0;background:linear-gradient(to right,var(--rubrique),transparent);opacity:1}
+.moderne section::after{content:none}
+.moderne h2{border-bottom:1px solid var(--fil);font-weight:600;letter-spacing:-.01em}.moderne #reglages h2{font-weight:600}.moderne section .nav{border-bottom:1px solid var(--fil)}.moderne .nav h2{border:0}
+.moderne :is(h3,.total,.phrase,.pc-t,.tuiles dd,.carres b,.recette summary b,.an-g .tt b,.an-tree.top>.an-m>.h .nm,.saison .g th,.tete .gros,.bravo .dit,.medaille b,.sillon b){font-family:'Instrument Sans',Arial,sans-serif;font-weight:600;letter-spacing:-.01em}
+.moderne :is(.rubr,.pc-t,.rub){font-weight:600;font-variant-caps:normal;letter-spacing:0}
+.moderne :is(p.fig,.fig::before){font-family:'Instrument Sans',Arial,sans-serif;font-style:normal;font-variant-caps:normal}.moderne p.fig{font-size:.875rem}
+.moderne :is(.tuiles div,.carres>div){border:0;border-radius:5px;background:color-mix(in srgb,var(--c,#9db4ff) 15%,#20224a);box-shadow:inset 3px 0 0 var(--c,#9db4ff)}
+.moderne :is(input:not([type=file]),select,textarea,.choix,.moments button,.clics button,.q button){border-width:1px;border-color:rgba(165,158,235,.5)}
+.moderne textarea::placeholder,.moderne input::placeholder{color:#aaa5d2}
+.moderne .fort{border-color:transparent;background:linear-gradient(115deg,rgba(255,255,255,.34) 0 38%,transparent 38.3%),#b9a9ff;color:#17172f}
+.moderne .msg{color:#ffb0a6}.moderne .une a{color:#8ccbf5}
+.moderne .let{width:auto;height:auto;margin:.1rem .7rem 0 0;background:none;font-size:3.5rem;font-weight:600;line-height:.95;color:#cabfff}.moderne .let span{transform:none}
+.moderne :is(#fg,#t-bravo:not(:empty)){border-top:1px solid var(--fil)}.moderne #fd{border-bottom:1px solid var(--fil)}.moderne #liste h3{border-bottom:1px solid var(--fil)}.moderne blockquote{border-left:2px solid var(--rubrique)}
+.moderne .bulle .tete{border-color:#7d78c4;background-color:#3a3478}.moderne .bulle.moi button:not(.haut){background:#3a3478}
+/* Graphiques, silhouettes, calendrier */
+.moderne :is(.cyc .long,.vie,.frise .barre){background:var(--creuse)}.moderne .plan .gr{border-color:rgba(165,158,235,.2)}.moderne .plan .gr:first-child{border-color:var(--ink2)}
+.moderne .jauge .barre{border-color:var(--fil);background:var(--creuse)}.moderne .jauge .barre i{background:#b9a9ff}.moderne .jauge.fait .barre i{background:#a8dc9a}
+.moderne .medaille .piste2{stroke:var(--creuse)}
+.moderne .medaille.vide{--mc:#bdb9dc}
+.moderne .perf i{background:#8f84d8}.moderne .perf i.plus{background:#8fdcc4}
+.moderne .bande span{color:#17172f}
+.moderne .mois .un{background:rgba(185,169,255,.18)}.moderne .mois .plein{background:rgba(185,169,255,.38)}
+.moderne :is(.mois,.cles) i.r{background:#f3c078}.moderne :is(.mois,.cles) i.s{background:#f5a488}.moderne :is(.mois,.cles:not(.saison-cles)) i.p{background:#8ccbf5}
+.moderne :is(.saison td.s,.saison-cles i.s){background:#3f7466}.moderne .saison .ce{box-shadow:inset 1.5px 0 #f5a488,inset -1.5px 0 #f5a488}.moderne .saison-cles i.ce{border-color:#f5a488}
+.moderne .corps{--cc-encre:#2a2950}.moderne :is(.corps .sk,.corps .te .w,.corps .te .wf){fill:var(--rien)}.moderne .leg i{background:linear-gradient(90deg,var(--rien),#e79a6b,#c4452f)}
+.moderne .an-fig{border:0;border-radius:5px;background:#191a38;box-shadow:inset 0 0 0 1px var(--fil)}.moderne :is(.an-sv span,.an-cap){color:var(--ink2)}
+.moderne .an-fig .z{fill:#a99fe0}.moderne .an-fig.act .z{fill:#b9b4e0}.moderne .an-fig :is(.z.on),.moderne .an-fig.act .z.on{fill:#f0808a}
+.moderne .an-g{background:rgba(165,158,235,.06)}.moderne .an-tree.top>.an-m{border-color:var(--fil);background:rgba(165,158,235,.08)}.moderne .an-m>.an-tree{border-left-color:rgba(195,181,255,.4)}
+.moderne :is(.du:not(.lignes *),.mois .du){background:#4f6cc4}.moderne .fleuri .vu{outline-color:#b9a9ff}
+/* Échantillon */
+.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+@media (max-width:359px){.themes{gap:.4rem}.themes button{padding-inline:.25rem;font-size:.875rem}}
+.themes [data-th=moderne] i{box-shadow:inset 0 0 0 1px #7d78c4;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAwIDY0JyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSdub25lJz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J3YnIHgxPScwJyB4Mj0nMScgeTE9JzAnIHkyPScwLjMnPjxzdG9wIHN0b3AtY29sb3I9JyM3YTYyYzgnIHN0b3Atb3BhY2l0eT0nMC42Jy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjN2E2MmM4JyBzdG9wLW9wYWNpdHk9JzAnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0nYicgeDE9JzEnIHgyPScwJyB5MT0nMScgeTI9JzAuMyc+PHN0b3Agc3RvcC1jb2xvcj0nIzNmODZiOCcgc3RvcC1vcGFjaXR5PScwLjU1Jy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjM2Y4NmI4JyBzdG9wLW9wYWNpdHk9JzAnLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0naScgeDE9JzAnIHgyPScwLjknIHkxPScxJyB5Mj0nMCc+PHN0b3Agc3RvcC1jb2xvcj0nIzVhNWZkMCcgc3RvcC1vcGFjaXR5PScwLjUnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM1YTVmZDAnIHN0b3Atb3BhY2l0eT0nMCcvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9J00tMjAgMEgyNTBMMTUwIDY0SC0yMFonIGZpbGw9J3VybCgjdiknLz48cGF0aCBkPSdNMTkwIDBINDcwTDU2MCA2NEgxMzBaJyBmaWxsPSd1cmwoI2kpJy8+PHBhdGggZD0nTTQyMCAwSDc2MEw2NDAgNjRINTIwWicgZmlsbD0ndXJsKCN2KScvPjxwYXRoIGQ9J003MDAgMEg5ODBMMTA2MCA2NEg2NDBaJyBmaWxsPSd1cmwoI2IpJy8+PHBhdGggZD0nTTkzMCAwSDEyMjBWNjRIMTAzMFonIGZpbGw9J3VybCgjaSknLz48cGF0aCBkPSdNMTEyMCAwSDEyMjBWNjRIMTA2MFonIGZpbGw9J3VybCgjYiknLz48L3N2Zz4=) 0 0/260% 100%,linear-gradient(100deg,#2b2a55,#243a5c)}
+.themes [data-th=moderne] i::before{border-radius:3px;background:linear-gradient(115deg,rgba(255,255,255,.34) 0 38%,transparent 38.3%),#b9a9ff;box-shadow:none}
 
 </style>
 </head>
 <body data-o="auj" class="pierre">
-<script>try { if (localStorage.getItem('carnet-theme') === 'noyer') document.body.classList.remove('pierre'); } catch (e) { /* la pierre reste */ }</script>
+<script>try { const t = localStorage.getItem('carnet-theme'); if (t === 'noyer' || t === 'moderne') document.body.classList.replace('pierre', t); } catch (e) { /* la pierre reste */ }</script>
 <header><h1 id="titre">Carnet de bord</h1><p id="date"></p><p id="fete" hidden></p><a id="recharger" role="button" aria-label="Recharger la page" title="Recharger la page" target="_top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3.2v4.3h-4.3"/></svg></a><button type="button" id="regler" aria-haspopup="dialog" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M5.6 18.4l1.9-1.9M16.5 7.5l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/></svg></button></header>
-<dialog id="reglages" aria-labelledby="t-reg"><h2 id="t-reg">Thème</h2><p>La matière de la bannière et du menu, retenue sur cet appareil.</p>
-  <div class="themes" role="group" aria-label="Thème"><button type="button" data-th="pierre" aria-pressed="true"><i></i>Pierre taillée</button><button type="button" data-th="noyer" aria-pressed="false"><i></i>Noyer et laiton</button></div>
+<dialog id="reglages" aria-labelledby="t-reg"><h2 id="t-reg">Thème</h2><p>L’habillage du carnet, retenu sur cet appareil.</p>
+  <div class="themes" role="group" aria-label="Thème"><button type="button" data-th="pierre" aria-pressed="true"><i></i>Pierre taillée</button><button type="button" data-th="noyer" aria-pressed="false"><i></i>Noyer et laiton</button><button type="button" data-th="moderne" aria-pressed="false"><i></i>Moderne</button></div>
   <form method="dialog"><button class="fort">Fermer</button></form></dialog>
 <p class="msg" id="msgrech" role="status" style="color:#ffc9b8;margin:.6rem 1rem 0;text-align:center" hidden></p>
 <main id="porte" hidden>
@@ -1786,7 +1847,7 @@ function dessinerMuscles() {
   const plein = 12 * jourMuscles / 7; // rouge plein : douze séries par semaine, le haut du repère du carnet d'origine
   $('corps-figs').querySelectorAll('.m').forEach(g => {
     const k = g.dataset.mu, n = par[k] ? par[k].n : 0, t = Math.min(1, n / plein);
-    g.style.setProperty('--f', !n ? '#f1e5c6' : t < .5 ? 'color-mix(in lab,#e79a6b ' + Math.round(t * 200) + '%,#f1dfbd)' : 'color-mix(in lab,#c4452f ' + Math.round((t - .5) * 200) + '%,#e79a6b)');
+    g.style.setProperty('--f', !n ? 'var(--rien,#f1e5c6)' : t < .5 ? 'color-mix(in lab,#e79a6b ' + Math.round(t * 200) + '%,var(--rien,#f1dfbd))' : 'color-mix(in lab,#c4452f ' + Math.round((t - .5) * 200) + '%,#e79a6b)');
     g.setAttribute('aria-label', k + ' : ' + nb(n) + (n >= 2 ? ' séries' : ' série')); g.setAttribute('aria-pressed', muscle === k); g.classList.toggle('sel', muscle === k);
     g.onclick = () => { muscle = muscle === k ? '' : k; dessinerMuscles(); }; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.onclick(); } };
   });
@@ -3284,9 +3345,9 @@ function lien(t) { const m = String(t).match(/(?:^|#)([\w-]{20,})\/([a-z0-9-]{12
 // ---- Recharger toute la page, pour être sûr d'avoir la dernière version. Rien de saisi n'est perdu sans prévenir.
 // Chez Google la page vit dans un cadre : il faut rouvrir l'adresse entière, dans la fenêtre du dessus.
 const adresse = () => DISTANT ? location.pathname + '?v=' + Date.now() + location.hash : DEPART && /^https:/.test(DEPART.lien || '') ? DEPART.lien + (CODE ? '?code=' + encodeURIComponent(CODE) : '') : '';
-// ---- Réglages : pierre (par défaut) ou noyer, retenu sur cet appareil. La classe est déjà posée en tête de page, avant le premier affichage.
-const choixTheme = () => document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', document.body.classList.contains('pierre') === (b.dataset.th === 'pierre')));
-document.querySelectorAll('.themes button').forEach(b => b.onclick = () => { document.body.classList.toggle('pierre', b.dataset.th === 'pierre'); try { localStorage.setItem('carnet-theme', b.dataset.th); } catch (e) { /* gardé jusqu'à la fermeture */ } choixTheme(); });
+// ---- Réglages : pierre (par défaut), noyer ou moderne, retenu sur cet appareil. La classe est déjà posée en tête de page, avant le premier affichage.
+const THEMES = ['pierre', 'noyer', 'moderne'], choixTheme = () => document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', document.body.classList.contains(b.dataset.th)));
+document.querySelectorAll('.themes button').forEach(b => b.onclick = () => { document.body.classList.remove(...THEMES); document.body.classList.add(b.dataset.th); try { localStorage.setItem('carnet-theme', b.dataset.th); } catch (e) { /* gardé jusqu'à la fermeture */ } choixTheme(); });
 $('regler').onclick = () => { choixTheme(); $('reglages').showModal(); };
 $('reglages').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); }; // toucher à côté ferme
 let prevenu = false;
