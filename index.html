@@ -105,8 +105,8 @@ blockquote{margin:0;padding-left:.9rem;border-left:3px double var(--rubrique);fo
 .plat{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:0 .6rem}
 .plat .h{font-size:1.2rem;line-height:1.3;text-align:center}.plat .k{white-space:nowrap}
 .plat p{margin:0;overflow-wrap:anywhere}.plat .detail{margin-top:.1rem}
-.sous{display:flex;gap:.5rem}.sous button{flex:1 1 0;min-height:48px;padding:.3rem .5rem;border:1.3px solid #6d6a86;border-radius:3px;background:none;color:#f0dfb8;line-height:1.2}
-.sous button[aria-pressed=true]{background:#5b4796;border-color:#a99bd6;color:#fff7e6;font-weight:600}
+.bois{display:flex;gap:.5rem}.bois button{flex:1 1 0;min-height:48px;padding:.3rem .5rem;border:1.3px solid #6d6a86;border-radius:3px;background:none;color:#f0dfb8;line-height:1.2}
+.bois button[aria-pressed=true]{background:#5b4796;border-color:#a99bd6;color:#fff7e6;font-weight:600}
 .cal{position:relative;display:grid;place-items:center;min-height:44px}.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .cal:focus-within{outline:2px solid #f0dfb8;outline-offset:2px}.cal span::after{content:' ▾';font-size:.8em}
 /* Saisie : habituels, suggestions, panier */
@@ -209,7 +209,7 @@ footer p{margin:.2rem 0}
 .sillon{max-width:26rem;margin:0 auto .8rem}.sillon p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;line-height:1.15;color:#43291a}.sillon b{font:400 2rem/1.1 'Young Serif',serif}
 #y-liste summary{cursor:pointer;padding:.7rem 0;font-weight:600}
 .manque{margin:.3rem 0 0;padding-left:1.2rem}.manque li{margin:.35rem 0}#k-mesure .fort{margin-top:.8rem}
-.sous.quatre{flex-wrap:wrap}.sous.quatre button{flex-basis:40%}@media (min-width:46rem){.sous.quatre button{flex-basis:0}}
+.bois.quatre{flex-wrap:wrap}.bois.quatre button{flex-basis:40%}@media (min-width:46rem){.bois.quatre button{flex-basis:0}}
 #bilan small{display:block;font-weight:400;font-size:.8125rem;color:var(--ink2)}
 .mois{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}.mois .j{text-align:center;font-size:.8125rem;color:var(--ink2)}
 .mois .jour{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;min-height:48px;padding:.2rem 0;border:1.3px solid var(--fil);border-radius:3px;background:none;color:var(--ink)}.mois .jour b{flex:1 0 100%;font-weight:400;font-size:.9375rem;line-height:1.2}
@@ -237,7 +237,7 @@ footer p{margin:.2rem 0}
 #fete{margin:.35rem 0 0;color:#ffe9b8;font:400 1.05rem/1.2 'Young Serif',serif;text-shadow:0 0 3px #14142a,0 0 6px #14142a,0 1px 10px #14142a}
 body.fete[data-o=auj]{--sc:var(--fe-sc);--mm:var(--fe-mm)}body.fete[data-o=auj] header::after{width:var(--fw);height:var(--fh);right:var(--fr)}@media (min-width:46rem){body.fete[data-o=auj] header::after{width:calc(var(--fw)*1.15);height:calc(var(--fh)*1.15);right:max(4px,calc(50% - 23rem))}}
 /* Ce qui se rapproche du carnet d'origine : plis, barres gravées, anatomie, évolution, marché */
-[data-o=entr] .sous button[aria-pressed=true]{background:#a5401f;border-color:#e39a78}
+[data-o=entr] .bois button[aria-pressed=true]{background:#a5401f;border-color:#e39a78}
 .vide-nuit{margin:.6rem 0;text-align:center;color:#d9d3e6}
 .pli{margin:0 0 .8rem}.pli summary{cursor:pointer;padding:.7rem 0;font-weight:600}.pli summary span{font-weight:400}
 .jauge{margin:0 0 .95rem}.jauge .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin:0 0 .3rem}.jauge .t b{font-weight:600;font-variant-numeric:tabular-nums}.jauge .detail{margin:.2rem 0 0}.jauge .barre{height:12px;border:1px solid var(--ink);background:repeating-linear-gradient(115deg,transparent 0 3px,rgba(67,41,26,.16) 3px 4px)}.jauge .barre i{display:block;height:100%;background:var(--ink2)}.jauge.fait .barre i{background:#4f7a35}
@@ -269,27 +269,27 @@ header{padding:26px 26px}#recharger{top:20px;right:20px}
 body.fete[data-o=auj] header::after{bottom:9px}
 /* Menu : une case de papier en relief par onglet, la case active enfoncée, à sa couleur, logée dans un creux biseauté */
 [data-v=auj]{--t:#f3b651}[data-v=entr]{--t:#ee8768}[data-v=corps]{--t:#7fc4da}[data-v=nutri]{--t:#b9a9f0}[data-v=bilans]{--t:#8fcdb4}[data-v=lire]{--t:#a9cf7f}
-.onglets,.sous{--case:linear-gradient(160deg,rgba(255,248,224,.6),rgba(196,152,88,.42)),var(--papier,none) 0 0/300px,var(--pap);--creux:linear-gradient(rgba(60,30,10,.3),rgba(60,30,10,0) 50%),radial-gradient(circle at 50% 38%,rgba(255,246,214,.6),transparent 62%);border:0}
+.onglets,.bois{--case:linear-gradient(160deg,rgba(255,248,224,.6),rgba(196,152,88,.42)),var(--papier,none) 0 0/300px,var(--pap);--creux:linear-gradient(rgba(60,30,10,.3),rgba(60,30,10,0) 50%),radial-gradient(circle at 50% 38%,rgba(255,246,214,.6),transparent 62%);border:0}
 .onglets{--relief:inset 1px 1px 0 #fffbe9,inset -1px -2px 0 rgba(110,70,30,.5),0 0 0 1px #2a160b,0 0 0 2px #b88a3e,0 0 0 3px #2a160b,0 -1px 2px 4px rgba(20,8,2,.55),0 4px 0 1px rgba(255,205,140,.3);--enfonce:inset 1px 3px 6px rgba(40,18,6,.65),0 0 0 1px #2a160b,0 0 0 2px #ffd978,0 0 0 3px #2a160b,0 -1px 2px 4px rgba(20,8,2,.55),0 4px 0 1px rgba(255,205,140,.3);
 gap:6px;padding:7px 10px 10px;justify-content:center;background:var(--bois);box-shadow:inset 1px 0 #2a160b,inset -1px 0 #2a160b,inset 0 -1px #2a160b,inset 3px 0 #b88a3e,inset -3px 0 #b88a3e,inset 0 -3px #b88a3e,inset 4px 0 #2a160b,inset -4px 0 #2a160b,inset 0 -4px #2a160b,inset 0 -5px rgba(255,205,140,.25),0 2px 0 #0d0e1a,0 6px 12px rgba(0,0,0,.4)}
-:is(.onglets,.sous) button{border:0;border-radius:2px;color:#3a2417;background:var(--case);font-family:'Philosopher',var(--texte);font-weight:700}
+:is(.onglets,.bois) button{border:0;border-radius:2px;color:#3a2417;background:var(--case);font-family:'Philosopher',var(--texte);font-weight:700}
 .onglets button{box-shadow:var(--relief);align-content:start;gap:.14rem;padding:.24rem 0 .2rem;font-size:clamp(.58rem,2.95vw,.75rem);letter-spacing:-.01em}
 .onglets [data-v=auj]{flex-grow:1.2}
 .onglets svg{flex:none;width:1.4rem;height:1.4rem;opacity:.85}
 .onglets button::before{content:none}
 .onglets button[aria-selected=true]{color:#1f130b;font-weight:700;background:var(--creux),var(--t);box-shadow:var(--enfonce)}
 .onglets button[aria-selected=true] svg{opacity:1;transform:translateY(1px)}
-.sous{--t:#b9a9f0}[data-o=entr] .sous{--t:#ee8768}[data-o=corps] .sous{--t:#7fc4da}
+.bois{--t:#b9a9f0}[data-o=entr] .bois{--t:#ee8768}[data-o=corps] .bois{--t:#7fc4da}
 /* Sous-menu : un tiroir qui sort de sous le menu, dans son axe ; une languette à la couleur de l'onglet traverse le bois et file le long du tiroir */
-.sous{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(7.5rem,auto);width:fit-content;margin:0 auto;gap:6px;padding:8px;border-radius:9px;background:var(--bois2);box-shadow:inset 0 0 0 1px #2a160b,inset 0 0 0 2px #96702f,0 5px 10px rgba(0,0,0,.4)}
-.sous button{min-height:34px;padding:.15rem .8rem;font-size:.95rem;letter-spacing:.005em;box-shadow:inset 1px 1px 0 rgba(255,251,233,.9),inset -1px -2px 0 rgba(110,70,30,.45),0 0 0 1px #2a160b}
-.sous button[aria-pressed=true],[data-o=entr] .sous button[aria-pressed=true]{color:#1f130b;font-weight:700;background:var(--creux),var(--t);box-shadow:inset 1px 2px 5px rgba(40,18,6,.6),0 0 0 1px #2a160b,0 0 0 2px #d9ad58}
+.bois{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(7.5rem,auto);width:fit-content;margin:0 auto;gap:6px;padding:8px;border-radius:9px;background:var(--bois2);box-shadow:inset 0 0 0 1px #2a160b,inset 0 0 0 2px #96702f,0 5px 10px rgba(0,0,0,.4)}
+.bois button{min-height:34px;padding:.15rem .8rem;font-size:.95rem;letter-spacing:.005em;box-shadow:inset 1px 1px 0 rgba(255,251,233,.9),inset -1px -2px 0 rgba(110,70,30,.45),0 0 0 1px #2a160b}
+.bois button[aria-pressed=true],[data-o=entr] .bois button[aria-pressed=true]{color:#1f130b;font-weight:700;background:var(--creux),var(--t);box-shadow:inset 1px 2px 5px rgba(40,18,6,.6),0 0 0 1px #2a160b,0 0 0 2px #d9ad58}
 .tiroir{position:relative;padding-top:13px;border-radius:0 0 9px 9px;box-shadow:inset 0 7px 0 var(--t),inset 0 8px 0 #2a160b,inset 0 14px 8px -5px rgba(20,8,2,.6),inset 0 0 0 1px #2a160b,inset 0 0 0 2px #96702f,0 5px 10px rgba(0,0,0,.4);animation:tiroir .24s ease-out}
 .tiroir button:last-child{border-bottom-right-radius:5px}.tiroir button:first-child{border-bottom-left-radius:5px}
 body:not([data-o=entr]) #s-sport,body:not([data-o=corps]) #s-corps,body:not([data-o=nutri]) #s-nutri{display:none}
 :is([data-o=entr] .onglets [data-v=entr],[data-o=nutri] .onglets [data-v=nutri],[data-o=corps] .onglets:has(~#s-corps:not([hidden])) [data-v=corps])::after{content:'';position:absolute;z-index:1;bottom:-12px;left:50%;width:1.4rem;height:14px;border:solid #2a160b;border-width:0 1px;background:linear-gradient(rgba(60,30,10,.45),transparent 70%),var(--t);box-shadow:-1px 0 #d9ad58,1px 0 #d9ad58;transform:translateX(-50%)}
 @keyframes tiroir{from{transform:translateY(-60px)}}
-@media (max-width:639.98px){.sous{width:calc(100% - 28px);grid-auto-columns:1fr}main .sous{width:100%}.sous button{min-height:42px;padding-inline:.2rem;font-size:clamp(.82rem,3.9vw,1rem)}
+@media (max-width:639.98px){.bois{width:calc(100% - 28px);grid-auto-columns:1fr}main .bois{width:100%}.bois button{min-height:42px;padding-inline:.2rem;font-size:clamp(.82rem,3.9vw,1rem)}
 #s-nutri{grid-auto-flow:row;grid-template-columns:1fr 1fr}#s-nutri button{border-radius:2px}#s-nutri button:nth-child(3){border-bottom-left-radius:5px}#s-nutri button:nth-child(4){border-bottom-right-radius:5px}}
 @media (min-width:640px){
 .onglets{gap:7px;padding:7px 12px 11px}
@@ -309,12 +309,12 @@ body:not([data-o=entr]) #s-sport,body:not([data-o=corps]) #s-corps,body:not([dat
 @media (prefers-reduced-motion:reduce){.tiroir{animation:none}}
 /* Fond de page : le mistral en courbes, un seul dessin à la taille de l'écran, fixe derrière les cartes */
 body::before{content:'';position:fixed;z-index:-1;top:0;left:0;right:0;height:100vh;height:100lvh;background:var(--mistral,none) 0 0/100% 100% no-repeat;pointer-events:none}
-@media (hover:hover){:is(.onglets,.sous) button:hover{filter:brightness(1.05)}}
-:is(.onglets,.sous) button:focus-visible{outline:2px solid #3a2417;outline-offset:-4px}
+@media (hover:hover){:is(.onglets,.bois) button:hover{filter:brightness(1.05)}}
+:is(.onglets,.bois) button:focus-visible{outline:2px solid #3a2417;outline-offset:-4px}
 /* Le mot de Marcel-Marius : sa lettrine */
 .let{float:left;display:grid;place-items:center;width:62px;height:62px;margin:.2rem .6rem .1rem 0;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1OCA1OCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJz48cmVjdCB4PScxJyB5PScxJyB3aWR0aD0nNTYnIGhlaWdodD0nNTYnIGZpbGw9JyNmM2UzYjknIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScxLjUwMCcvPjxyZWN0IHg9JzQnIHk9JzQnIHdpZHRoPSc1MCcgaGVpZ2h0PSc1MCcgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9Jy42Jy8+PHBhdGggZD0nTTYgNTJDNCAzNCAxMiAyOCA4IDhNOCA1MEMyOCA1NCA0MCA0NiA1MSA1MCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzEuMicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDcgNDIpIHJvdGF0ZSgtMzUpJyBkPSdNMCAwQzMtNCA5LTQgMTIgMEM5IDQgMyA0IDAgME0xIDBIMTAnIGZpbGw9JyNhOWI0NzgnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScuNicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDcgMzIpIHJvdGF0ZSgyMDApJyBkPSdNMCAwQzMtNCA5LTQgMTIgMEM5IDQgMyA0IDAgME0xIDBIMTAnIGZpbGw9JyM4YzlhNWUnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScuNicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDkgMjQpIHJvdGF0ZSgtMzApJyBkPSdNMCAwQzMtNCA5LTQgMTIgMEM5IDQgMyA0IDAgME0xIDBIMTAnIGZpbGw9JyNhOWI0NzgnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScuNicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDkgMTUpIHJvdGF0ZSgyMDApJyBkPSdNMCAwQzMtNCA5LTQgMTIgMEM5IDQgMyA0IDAgME0xIDBIMTAnIGZpbGw9JyM4YzlhNWUnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScuNicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDggOSkgcm90YXRlKC01MCknIGQ9J00wIDBDMy00IDktNCAxMiAwQzkgNCAzIDQgMCAwTTEgMEgxMCcgZmlsbD0nI2E5YjQ3OCcgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9Jy42Jy8+PHBhdGggdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTggNTEpIHJvdGF0ZSgtNjApJyBkPSdNMCAwQzMtNCA5LTQgMTIgMEM5IDQgMyA0IDAgME0xIDBIMTAnIGZpbGw9JyM4YzlhNWUnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScuNicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDI4IDUwLjUpIHJvdGF0ZSg1MCknIGQ9J00wIDBDMy00IDktNCAxMiAwQzkgNCAzIDQgMCAwTTEgMEgxMCcgZmlsbD0nI2E5YjQ3OCcgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9Jy42Jy8+PHBhdGggdHJhbnNmb3JtPSd0cmFuc2xhdGUoMzYgNDkpIHJvdGF0ZSgtNTUpJyBkPSdNMCAwQzMtNCA5LTQgMTIgMEM5IDQgMyA0IDAgME0xIDBIMTAnIGZpbGw9JyM4YzlhNWUnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScuNicvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDQ2IDQ5KSByb3RhdGUoLTMwKScgZD0nTTAgMEMzLTQgOS00IDEyIDBDOSA0IDMgNCAwIDBNMSAwSDEwJyBmaWxsPScjYTliNDc4JyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nLjYnLz48Y2lyY2xlIGN4PScxNCcgY3k9JzQ1JyByPScyLjMnIGZpbGw9JyM5YzJmMjcnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScwLjUnLz48Y2lyY2xlIGN4PSc0MicgY3k9JzU0JyByPScyLjMnIGZpbGw9JyM5YzJmMjcnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScwLjUnLz48Y2lyY2xlIGN4PScxMycgY3k9JzIwJyByPScyLjMnIGZpbGw9JyM5YzJmMjcnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScwLjUnLz48L3N2Zz4=) center/contain no-repeat;font:400 39px/1 var(--titres);color:var(--rubrique)}
 .let span{transform:translate(2px,-3px)}
-#mot{display:flow-root;min-height:66px;padding:0 2.2rem 0 0;border:0}
+#mot{margin-right:2.2rem}#mot.orne{display:flow-root;min-height:66px;padding:0;border:0}
 /* Record : médaille à ruban */
 .med{display:grid;align-content:center;min-height:2.9rem;margin:.35rem 0;padding-left:2.75rem;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMCA0MCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJz48cGF0aCBkPSdNMTAgMjBMNiAzOEwxMSAzNC41MDBMMTQgMzlMMTYgMjJNMjAgMjBMMjQgMzhMMTkgMzQuNTAwTDE2IDM5TDE0IDIyJyBmaWxsPScjOWMyZjI3JyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nMC44Jy8+PGNpcmNsZSBjeD0nMjQuNCcgY3k9JzEzLjAnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzIzLjcnIGN5PScxNi42JyByPScyLjMnIGZpbGw9JyNlM2I2NGEnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScwLjYnLz48Y2lyY2xlIGN4PScyMS42JyBjeT0nMTkuNicgcj0nMi4zJyBmaWxsPScjZTNiNjRhJyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nMC42Jy8+PGNpcmNsZSBjeD0nMTguNicgY3k9JzIxLjcnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzE1LjAnIGN5PScyMi40JyByPScyLjMnIGZpbGw9JyNlM2I2NGEnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScwLjYnLz48Y2lyY2xlIGN4PScxMS40JyBjeT0nMjEuNycgcj0nMi4zJyBmaWxsPScjZTNiNjRhJyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nMC42Jy8+PGNpcmNsZSBjeD0nOC40JyBjeT0nMTkuNicgcj0nMi4zJyBmaWxsPScjZTNiNjRhJyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nMC42Jy8+PGNpcmNsZSBjeD0nNi4zJyBjeT0nMTYuNicgcj0nMi4zJyBmaWxsPScjZTNiNjRhJyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nMC42Jy8+PGNpcmNsZSBjeD0nNS42JyBjeT0nMTMuMCcgcj0nMi4zJyBmaWxsPScjZTNiNjRhJyBzdHJva2U9JyM0MzI5MWEnIHN0cm9rZS13aWR0aD0nMC42Jy8+PGNpcmNsZSBjeD0nNi4zJyBjeT0nOS40JyByPScyLjMnIGZpbGw9JyNlM2I2NGEnIHN0cm9rZT0nIzQzMjkxYScgc3Ryb2tlLXdpZHRoPScwLjYnLz48Y2lyY2xlIGN4PSc4LjQnIGN5PSc2LjQnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzExLjQnIGN5PSc0LjMnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzE1LjAnIGN5PSczLjYnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzE4LjYnIGN5PSc0LjMnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzIxLjYnIGN5PSc2LjQnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzIzLjcnIGN5PSc5LjQnIHI9JzIuMycgZmlsbD0nI2UzYjY0YScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNicvPjxjaXJjbGUgY3g9JzE1JyBjeT0nMTMnIHI9JzguNicgZmlsbD0nI2YwY2Y3Mycgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuOScvPjxjaXJjbGUgY3g9JzE1JyBjeT0nMTMnIHI9JzYuNicgZmlsbD0nbm9uZScgc3Ryb2tlPScjNDMyOTFhJyBzdHJva2Utd2lkdGg9JzAuNScvPjxwYXRoIGQ9J00xNSA4TDE2LjUwMCAxMS4zMDBMMjAgMTEuNzAwTDE3LjQwMCAxNEwxOC4xMDAgMTcuNTAwTDE1IDE1LjcwMEwxMS45MDAgMTcuNTAwTDEyLjYwMCAxNEwxMCAxMS43MDBMMTMuNTAwIDExLjMwMFonIGZpbGw9JyM5YzJmMjcnLz48L3N2Zz4=) left center/2.15rem 2.87rem no-repeat;color:var(--ink);line-height:1.3}
 /* Les plats : mêmes sens qu'avant, gravés */
@@ -343,7 +343,7 @@ p.fig{margin:.5rem auto .3rem;max-width:44ch;text-align:center;text-wrap:balance
 .fig::before{content:"Fig. " counter(fig) ". ";font-style:normal;font-variant-caps:small-caps}
 @media (min-width:46rem){
 header{padding:30px max(30px,calc(50% - 21rem))}
-.let{width:74px;height:74px;font-size:46px}#mot{min-height:80px}
+.let{width:74px;height:74px;font-size:46px}#mot.orne{min-height:80px}
 }
 
 </style>
@@ -371,9 +371,9 @@ header{padding:30px max(30px,calc(50% - 21rem))}
   <button type="button" role="tab" data-v="bilans" id="o-bilans" aria-controls="p-bilans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17v-4.5M12 17V9.5M17.5 17V6"/><path d="m4.5 8 4.5-3.5 3 1.5 5-3.5"/></svg>Bilans</button>
   <button type="button" role="tab" data-v="lire" id="o-lire" aria-controls="p-lire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h13v13.5a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3.5v9a1.8 1.8 0 0 1-1.8 2M7 8h7M7 11.5h3v4H7zM12.5 11.5H14M12.5 15.5H14"/></svg>À lire</button>
 </nav>
-<div class="sous tiroir" id="s-sport" role="group" aria-label="Partie de l’onglet Sport"><button type="button" data-p="seance" aria-pressed="true">Séance</button><button type="button" data-p="muscles" aria-pressed="false">Muscles</button><button type="button" data-p="progres" aria-pressed="false">Progrès</button></div>
-<div class="sous tiroir" id="s-corps" role="group" aria-label="Partie de l’onglet Mesures"><button type="button" id="s-mes" aria-pressed="true">Mesures</button><button type="button" id="s-cyc" aria-pressed="false">Cycle</button></div>
-<div class="sous tiroir" id="s-nutri" role="group" aria-label="Partie de l’onglet Nutrition"><button type="button" id="s-jour" aria-pressed="true">Au jour le jour</button><button type="button" id="s-assiette" aria-pressed="false">Dans ton assiette</button><button type="button" id="s-cuisine" aria-pressed="false">Quoi cuisiner</button><button type="button" id="s-cibles" aria-pressed="false">Mes cibles</button></div>
+<div class="bois tiroir" id="s-sport" role="group" aria-label="Partie de l’onglet Sport"><button type="button" data-p="seance" aria-pressed="true">Séance</button><button type="button" data-p="muscles" aria-pressed="false">Muscles</button><button type="button" data-p="progres" aria-pressed="false">Progrès</button></div>
+<div class="bois tiroir" id="s-corps" role="group" aria-label="Partie de l’onglet Mesures"><button type="button" id="s-mes" aria-pressed="true">Mesures</button><button type="button" id="s-cyc" aria-pressed="false">Cycle</button></div>
+<div class="bois tiroir" id="s-nutri" role="group" aria-label="Partie de l’onglet Nutrition"><button type="button" id="s-jour" aria-pressed="true">Au jour le jour</button><button type="button" id="s-assiette" aria-pressed="false">Dans ton assiette</button><button type="button" id="s-cuisine" aria-pressed="false">Quoi cuisiner</button><button type="button" id="s-cibles" aria-pressed="false">Mes cibles</button></div>
 <main>
 <div class="nav" id="navjour"><button id="avant" type="button" aria-label="Jour précédent">‹</button><label class="cal"><span id="jour" aria-live="polite"></span><input type="date" id="cal" aria-label="Choisir un jour"></label><button id="apres" type="button" aria-label="Jour suivant">›</button></div>
 <p class="msg" id="msgjour" role="alert" style="color:#ffc9b8;margin:0;text-align:center" hidden></p>
@@ -455,7 +455,7 @@ header{padding:30px max(30px,calc(50% - 21rem))}
       <p class="msg" id="msgm" role="alert" hidden></p>
       <p class="note" style="margin:.8rem 0 0">Au réveil, à jeun. Remplis seulement ce que tu as mesuré.</p>
     </form></section>
-  <div class="sous" id="durees" role="group" aria-label="Période des courbes"></div>
+  <div class="bois" id="durees" role="group" aria-label="Période des courbes"></div>
   <section data-fl="poirier" aria-labelledby="tc3" data-k="poids"><h2 id="tc3">Poids</h2><p class="note">Regarde la ligne plutôt que les points. <span id="leg-regles" hidden>Bandes rouges : tes règles. </span>D’un jour à l’autre, un kilo de plus ou de moins, c’est surtout de l’eau.</p><div id="g-poids"></div></section>
   <section data-fl="courge" aria-labelledby="tc4" data-k="ventre"><h2 id="tc4">Tour de ventre</h2><p class="note">À hauteur du nombril, à la fin d’une expiration normale, sans serrer.</p><div id="g-ventre"></div></section>
   <section data-fl="jasmin" aria-labelledby="tc5" id="c-mens"><h2 id="tc5">Mensurations</h2><p class="note">Écart depuis ta première mesure. Touche un tour pour voir sa courbe. Bras contracté et mollet au plus large, cuisse à mi-hauteur, hanches au plus large des fessiers, poitrine sous les aisselles.</p><div class="clics" id="tours"></div><div id="g-tours"></div></section>
@@ -709,10 +709,19 @@ function dessinerJour() {
   dessinerBravo(); dessinerObjMoment();
   const c = motDuCycle(); $('c-moncycle').hidden = !c;
   if (c) { const q = mk('p'), z = mk('span'), b = vers('Ouvrir', 'corps', 'y-avant'); q.innerHTML = '<svg aria-hidden="true"><use href="#s-' + c.signe + '"/></svg>'; z.append(mk('b', '', c.dans ? 'Règles dans ' + (c.sur ? '' : 'environ ') + nJours(c.dans) : 'Jour ' + c.jour), c.mot); q.append(z); b.className = 'lien'; b.onclick = async () => { partieCorps = 'cycle'; await montrer('corps'); }; $('moncycle').replaceChildren(q, b); }
-  // Lettrine : la première lettre du mot, ornée ; le folio est le jour de l'année.
-  const mot = MOTS[Math.floor(enDate(E.aujourdhui).getTime() / 864e5) % MOTS.length], let1 = mk('span', 'let'); let1.append(mk('span', '', mot[0])); $('mot').replaceChildren(let1, mot.slice(1));
+  // Le folio est le jour de l'année.
+  const mot = MOTS[Math.floor(enDate(E.aujourdhui).getTime() / 864e5) % MOTS.length], q = $('mot'); if (q.dataset.mot !== mot) { q.dataset.mot = mot; orner(); }
   $('folio').textContent = 'Fin du feuillet, page ' + Math.round((enDate(E.aujourdhui) - enDate(E.aujourdhui.slice(0, 4) + '-01-01')) / 864e5 + 1);
 }
+
+// Lettrine : la première lettre du mot, ornée, seulement si le texte nu occupe trois lignes ou plus à la largeur affichée.
+function orner() {
+  const q = $('mot'), mot = q.dataset.mot; if (!mot) return;
+  q.classList.remove('orne'); q.textContent = mot; if (!q.clientWidth) return;
+  const r = document.createRange(); r.selectNodeContents(q); if (Math.round(r.getBoundingClientRect().height / parseFloat(getComputedStyle(q).lineHeight)) < 3) return;
+  const l = mk('span', 'let'); l.append(mk('span', '', mot[0])); q.classList.add('orne'); q.replaceChildren(l, mot.slice(1));
+}
+{ let large = 0; new ResizeObserver(() => { const w = $('mot').offsetWidth; if (w !== large) { large = w; orner(); } }).observe($('mot')); if (document.fonts) document.fonts.ready.then(orner); }
 
 // ---- Nutrition
 function dessinerNutri() {
