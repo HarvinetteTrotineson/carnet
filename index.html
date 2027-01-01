@@ -32,7 +32,7 @@ body[data-o=lire]{--sc:var(--scene-lire);--mm:var(--marcel-lire)}
 header{position:relative;height:200px;padding:18px 20px;overflow:hidden;color:#f5eedf;background:var(--sc,none) 50% 100%/auto 100% no-repeat #2a2950}
 header::after{content:'';position:absolute;right:-12px;bottom:0;width:196px;height:176px;background:var(--mm,none) right bottom/auto 100% no-repeat}
 [data-o=entr] header::after{width:236px;right:-6px}
-[data-o=nutri] header::after{width:184px;height:190px;right:-20px}
+[data-o=nutri] header::after{width:226px;height:184px;right:-4px}[data-o=nutri] header p{max-width:calc(100% - 205px)}@media (max-width:359px){[data-o=nutri] header::after{height:160px}}
 [data-o=lire] header::after{right:2px}
 #recharger{position:absolute;z-index:2;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;border:1.3px solid rgba(255,243,223,.65);border-radius:50%;background:rgba(30,28,60,.55);color:#fff3df;cursor:pointer;-webkit-tap-highlight-color:transparent}#recharger[hidden]{display:none}#recharger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#recharger:focus-visible{outline:3px solid #fff3df;outline-offset:2px}#recharger.va svg{animation:tour 1s linear infinite}@keyframes tour{to{transform:rotate(360deg)}}
 header h1{position:relative;z-index:1;margin:0;font:400 1.75rem/1.15 var(--titres);text-shadow:0 1px 8px rgba(20,20,45,.65)}
@@ -201,7 +201,7 @@ th:first-child{text-align:left}thead th{font-weight:600;font-size:.875rem;color:
 .vide{margin:.6rem 0 .3rem;text-align:center;color:var(--ink2)}
 footer{max-width:44rem;margin:0 auto;padding:1.2rem 14px 2rem;color:#b7b4ca;font-size:.875rem;text-align:center}
 footer p{margin:.2rem 0}
-@media (min-width:46rem){header{height:236px;padding:24px max(24px,calc(50% - 21rem))}header::after,[data-o] header::after{right:max(4px,calc(50% - 23rem));height:206px;width:230px}[data-o=entr] header::after{width:276px}
+@media (min-width:46rem){header{height:236px;padding:24px max(24px,calc(50% - 21rem))}header::after,[data-o] header::after{right:max(4px,calc(50% - 23rem));height:206px;width:230px}[data-o=entr] header::after{width:276px}[data-o=nutri] header::after{width:252px;height:206px;right:max(4px,calc(50% - 23rem))}
 .onglets{justify-content:center;padding-inline:max(6px,calc(50% - 22rem))}.onglets button{font-size:.875rem}}
 @media (min-width:70rem){header{background-size:100% auto}}
 @media (prefers-reduced-motion:reduce){.onglets button::before{transition:none}.attente::after,#recharger.va svg{animation:none}}
